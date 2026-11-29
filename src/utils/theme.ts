@@ -650,7 +650,7 @@ updateTheme();
 
 export function mapLegacyThemeKey(key: string) {
   const legacyMapping: Record<string, string> = {
-    "background-color": "app-bg",
+    "background-color": "background",
     "pane-color": "pane-bg",
     "side-pane-color": "side-pane-bg",
     "header-background-color": "header-bg",
