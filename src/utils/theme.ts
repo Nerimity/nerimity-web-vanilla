@@ -1,6 +1,6 @@
 import { getLocalItem, setLocalItem } from "./localStorage";
 
-const ThemeType = {
+export const ThemeType = {
   PX: 0,
   COLOR: 1,
   FONT: 2,
@@ -574,6 +574,12 @@ export const CategoryThemes = [
     type: ThemeType.COLOR,
   },
   {
+    name: "font",
+    value: '"Segoe UI", Tahoma, Geneva, Verdana, sans-serif',
+    category: "Other",
+    type: ThemeType.FONT,
+  },
+  {
     name: "font-mono",
     value:
       '"SF Mono", "Cascadia Code", "Consolas", "Roboto Mono", "Menlo", "Monaco", "Courier New", monospace',
@@ -616,6 +622,8 @@ let currentTheme: Partial<Theme> = {
   ...DefaultTheme,
   ...getLocalItem("theme", DefaultTheme),
 }!;
+
+export const getCurrentTheme = () => currentTheme;
 
 export const updateTheme = (theme?: Partial<Theme>) => {
   if (theme) {

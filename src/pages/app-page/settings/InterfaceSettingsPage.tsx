@@ -1,10 +1,19 @@
 import { t } from "@lingui/core/macro";
 
 import { SettingsBlock } from "../../../components/SettingsBlock";
+import { Button } from "../../../components/ui/button";
+import { createColorPicker } from "../../../components/ui/ColorPicker";
 import { Dropdown } from "../../../components/ui/createDropdown";
+import { alert } from "../../../components/ui/modal";
 import { closestFromEvent } from "../../../utils/dom";
 import { getLocalItem, setLocalItem } from "../../../utils/localStorage";
-import { CategoryThemes, ThemeCategories } from "../../../utils/theme";
+import {
+  CategoryThemes,
+  getCurrentTheme,
+  ThemeCategories,
+  ThemeType,
+  updateTheme,
+} from "../../../utils/theme";
 import { type SettingsContext } from "./Settings";
 
 import style from "./interfaceSettingsPage.module.css";
@@ -85,7 +94,14 @@ const ColorSettings = (props: { signal: AbortSignal }) => {
 
   const el = (<div></div>) as HTMLDivElement;
 
+  let ac = new AbortController();
+
   const rerender = () => {
+    ac.abort();
+    ac = new AbortController();
+
+    const { signal } = ac;
+
     el.replaceChildren(
       <SettingsBlock.Group>
         <SettingsBlock.Root
@@ -100,8 +116,56 @@ const ColorSettings = (props: { signal: AbortSignal }) => {
           />
         </SettingsBlock.Root>
 
+        {expanded && (
+          <SettingsBlock.Root>
+            <Button
+              data-action="export"
+              label={t`Export`}
+              icon="content_copy"
+            />
+            <Button data-action="import" label={t`Import`} />
+          </SettingsBlock.Root>
+        )}
+
         {expanded &&
           sortedThemes.map((ct, i) => {
+            const getValue = () => getCurrentTheme()[ct.name];
+            const isDefaultValue = () => getValue() === ct.value;
+
+            const undoButtonEl = (
+              <Button icon="undo" data-action="undo" />
+            ) as HTMLDivElement;
+
+            const updateUndoVisibility = () => {
+              undoButtonEl.style.display = isDefaultValue() ? "none" : "flex";
+            };
+            updateUndoVisibility();
+
+            const colorPicker =
+              ct.type === ThemeType.COLOR
+                ? createColorPicker({
+                    signal,
+                    initialColor: () => getValue(),
+                    onChange(color) {
+                      const value = getCurrentTheme() as any;
+                      value[ct.name] = color;
+                      updateTheme(value);
+                      updateUndoVisibility();
+                    },
+                  })
+                : null;
+
+            undoButtonEl.addEventListener(
+              "click",
+              () => {
+                const value = getCurrentTheme() as any;
+                value[ct.name] = ct.value;
+                updateTheme(value);
+                rerender();
+              },
+              { signal },
+            );
+
             return (
               <>
                 {(i === 0 || ct.category !== sortedThemes[i - 1]?.category) && (
@@ -111,6 +175,9 @@ const ColorSettings = (props: { signal: AbortSignal }) => {
                 )}
                 <SettingsBlock.Root>
                   <SettingsBlock.Details title={dashesToTitleCase(ct.name)} />
+
+                  {undoButtonEl}
+                  {colorPicker?.el}
                 </SettingsBlock.Root>
               </>
             );
@@ -124,11 +191,31 @@ const ColorSettings = (props: { signal: AbortSignal }) => {
     expanded = !expanded;
     rerender();
   };
+
+  props.signal.addEventListener(
+    "abort",
+    () => {
+      ac.abort();
+    },
+    { once: true },
+  );
   el.addEventListener(
     "click",
     (e) => {
       if (closestFromEvent(e, `[data-type="root"]`)) {
         return toggleExpanded();
+      }
+      if (closestFromEvent(e, `[data-action="export"]`)) {
+        navigator.clipboard.writeText(
+          JSON.stringify(getLocalItem("theme", {})),
+        );
+        alert({ message: t`Copied to clipboard.`, alert: false });
+      }
+      if (closestFromEvent(e, `[data-action="import"]`)) {
+        const raw = prompt("Paste exported JSON theme");
+        if (!raw) return;
+        updateTheme(JSON.parse(raw));
+        rerender();
       }
     },
     { signal: props.signal },
