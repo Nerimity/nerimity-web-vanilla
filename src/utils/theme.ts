@@ -71,7 +71,7 @@ export const CategoryThemes = [
   },
   {
     name: "app-bg",
-    value: "var(--background)",
+    value: "black",
     category: "Surface",
     type: ThemeType.COLOR,
   },
@@ -650,7 +650,7 @@ updateTheme();
 
 export function mapLegacyThemeKey(key: string) {
   const legacyMapping: Record<string, string> = {
-    "background-color": "background",
+    "background-color": "app-bg",
     "pane-color": "pane-bg",
     "side-pane-color": "side-pane-bg",
     "header-background-color": "header-bg",
