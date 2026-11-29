@@ -1,7 +1,5 @@
 import { ph, t } from "@lingui/core/macro";
 
-import { DefaultTheme } from "./theme";
-
 const UserBadgeBits = {
   FOUNDER: 1 << 0,
   ADMIN: 1 << 1,
@@ -535,7 +533,7 @@ export const VerifiedBadge = {
   style: BadgeStyle.Basic,
   assets: {
     icon: "check",
-    color: DefaultTheme["primary-color"],
+    color: "var(--primary-color)",
   },
 } as BasicBadge;
 
