@@ -132,6 +132,10 @@ const ColorSettings = (props: { signal: AbortSignal }) => {
             const getValue = () => getCurrentTheme()[ct.name];
             const isDefaultValue = () => getValue() === ct.value;
 
+            const getVariable = () => getVarName(getValue()!);
+            const resolvedValue = () =>
+              getVariable() ? resolveVar(getValue()!) : getValue();
+
             const undoButtonEl = (
               <Button icon="undo" data-action="undo" />
             ) as HTMLDivElement;
@@ -145,7 +149,7 @@ const ColorSettings = (props: { signal: AbortSignal }) => {
               ct.type === ThemeType.COLOR
                 ? createColorPicker({
                     signal,
-                    initialColor: () => getValue(),
+                    initialColor: () => resolvedValue(),
                     onChange(color) {
                       const value = getCurrentTheme() as any;
                       value[ct.name] = color;
@@ -176,6 +180,9 @@ const ColorSettings = (props: { signal: AbortSignal }) => {
                 <SettingsBlock.Root>
                   <SettingsBlock.Details title={dashesToTitleCase(ct.name)} />
 
+                  {getVariable() && (
+                    <div>Inherrits {dashesToTitleCase(getVariable()!)}</div>
+                  )}
                   {undoButtonEl}
                   {colorPicker?.el}
                 </SettingsBlock.Root>
@@ -231,3 +238,20 @@ export function dashesToTitleCase(input: string): string {
 }
 
 export { getStrings, interfaceSettingsPage as create };
+
+function getVarName(value: string): string | null {
+  return value.match(/var\(\s*--([\w-]+)/)?.[1] ?? null;
+}
+
+function resolveVar(
+  value: string,
+  scope: Element = document.documentElement,
+): string {
+  const el = document.createElement("div");
+  el.style.display = "none";
+  el.style.setProperty("--_resolved", value);
+  scope.appendChild(el);
+  const result = getComputedStyle(el).getPropertyValue("--_resolved");
+  el.remove();
+  return result.trim();
+}
