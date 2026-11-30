@@ -260,7 +260,6 @@
 
 .themeItem {
   color: var(--text-color);
-  background: var(--explore-page-bg);
   .details {
     margin-top: 0;
   }

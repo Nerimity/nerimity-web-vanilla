@@ -10,3 +10,11 @@
   background-color: var(--surface-overlay-bg);
   font-weight: bold;
 }
+
+.inherit {
+  opacity: 0.6;
+  font-size: 10px;
+}
+.smallInput {
+  width: 60px;
+}

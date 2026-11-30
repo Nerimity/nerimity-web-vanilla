@@ -6,7 +6,7 @@ export const ThemeType = {
   FONT: 2,
 } as const;
 
-type ThemeType = (typeof ThemeType)[keyof typeof ThemeType];
+export type ThemeType = (typeof ThemeType)[keyof typeof ThemeType];
 
 export const CategoryThemes = [
   {
@@ -75,12 +75,7 @@ export const CategoryThemes = [
     category: "Surface",
     type: ThemeType.COLOR,
   },
-  {
-    name: "explore-page-bg",
-    value: "var(--background)",
-    category: "Surface",
-    type: ThemeType.COLOR,
-  },
+
   {
     name: "drawer-content-bg",
     value: "var(--background)",

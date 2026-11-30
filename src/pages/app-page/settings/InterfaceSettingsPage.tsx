@@ -4,6 +4,7 @@ import { SettingsBlock } from "../../../components/SettingsBlock";
 import { Button } from "../../../components/ui/button";
 import { createColorPicker } from "../../../components/ui/ColorPicker";
 import { Dropdown } from "../../../components/ui/createDropdown";
+import { Input } from "../../../components/ui/input";
 import { alert } from "../../../components/ui/modal";
 import { closestFromEvent } from "../../../utils/dom";
 import { getLocalItem, setLocalItem } from "../../../utils/localStorage";
@@ -140,10 +141,30 @@ const ColorSettings = (props: { signal: AbortSignal }) => {
               <Button icon="undo" data-action="undo" />
             ) as HTMLDivElement;
 
+            const inheritElement = (
+              <div class={style.inherit}>
+                Inherits {dashesToTitleCase(getVariable()! || "")}
+              </div>
+            ) as HTMLDivElement;
+
             const updateUndoVisibility = () => {
               undoButtonEl.style.display = isDefaultValue() ? "none" : "flex";
             };
+
+            const updateInheritVisibility = () => {
+              inheritElement.style.display = !getVariable() ? "none" : "flex";
+            };
+
             updateUndoVisibility();
+            updateInheritVisibility();
+
+            const update = (val: string) => {
+              const value = getCurrentTheme() as any;
+              value[ct.name] = val;
+              updateTheme(value);
+              updateUndoVisibility();
+              updateInheritVisibility();
+            };
 
             const colorPicker =
               ct.type === ThemeType.COLOR
@@ -151,13 +172,31 @@ const ColorSettings = (props: { signal: AbortSignal }) => {
                     signal,
                     initialColor: () => resolvedValue(),
                     onChange(color) {
-                      const value = getCurrentTheme() as any;
-                      value[ct.name] = color;
-                      updateTheme(value);
-                      updateUndoVisibility();
+                      update(color);
                     },
                   })
                 : null;
+
+            const inputEl = [ThemeType.FONT, ThemeType.PX].includes(
+              ct.type as any,
+            )
+              ? ((
+                  <Input
+                    value={resolvedValue()}
+                    class={ct.type === ThemeType.PX && style.smallInput}
+                  />
+                ) as HTMLDivElement)
+              : null;
+
+            inputEl?.addEventListener(
+              "input",
+              (e) => {
+                const target = e.target as HTMLInputElement;
+
+                update(target.value);
+              },
+              { signal },
+            );
 
             undoButtonEl.addEventListener(
               "click",
@@ -180,10 +219,10 @@ const ColorSettings = (props: { signal: AbortSignal }) => {
                 <SettingsBlock.Root>
                   <SettingsBlock.Details title={dashesToTitleCase(ct.name)} />
 
-                  {getVariable() && (
-                    <div>Inherrits {dashesToTitleCase(getVariable()!)}</div>
-                  )}
+                  {inheritElement}
+
                   {undoButtonEl}
+                  {inputEl}
                   {colorPicker?.el}
                 </SettingsBlock.Root>
               </>

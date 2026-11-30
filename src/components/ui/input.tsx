@@ -24,7 +24,7 @@ import { Skeleton } from "./skeleton";
 import style from "./input.module.css";
 
 interface InputProps {
-  class?: string | string[];
+  class?: any;
   prefix?: any;
   suffix?: any;
   label?: any;
