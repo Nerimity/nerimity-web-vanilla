@@ -203,12 +203,6 @@ export const CategoryThemes = [
     type: ThemeType.COLOR,
   },
   {
-    name: "header-bg-blur-disabled",
-    value: "var(--surface-bg)",
-    category: "Overlays",
-    type: ThemeType.COLOR,
-  },
-  {
     name: "tooltip-bg",
     value: "var(--surface-bg)",
     category: "Overlays",
@@ -221,19 +215,7 @@ export const CategoryThemes = [
     type: ThemeType.COLOR,
   },
   {
-    name: "chat-input-bg-blur-disabled",
-    value: "var(--input-background-color)",
-    category: "Input",
-    type: ThemeType.COLOR,
-  },
-  {
     name: "format-bar-bg",
-    value: "var(--input-background-color)",
-    category: "MarkupBar",
-    type: ThemeType.COLOR,
-  },
-  {
-    name: "format-bar-bg-blur-disabled",
     value: "var(--input-background-color)",
     category: "MarkupBar",
     type: ThemeType.COLOR,
@@ -649,13 +631,9 @@ export function mapLegacyThemeKey(key: string) {
     "pane-color": "app-bg",
     "side-pane-color": "side-pane-bg",
     "header-background-color": "header-bg",
-    "header-background-color-blur-disabled": "header-bg-blur-disabled",
     "tooltip-background-color": "tooltip-bg",
     "chat-input-background-color": "chat-input-bg",
-    "chat-input-background-color-blur-disabled": "chat-input-bg-blur-disabled",
     "chat-markup-bar-background-color": "format-bar-bg",
-    "chat-markup-bar-background-color-blur-disabled":
-      "format-bar-bg-blur-disabled",
     "message-hover-background-color": "message-hover-bg",
     "message-floating-options-background-color": "message-floating-options-bg",
     "primary-color-dark": "primary-color-dark",
