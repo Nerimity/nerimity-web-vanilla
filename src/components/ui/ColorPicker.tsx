@@ -6,7 +6,8 @@ import style from "./ColorPicker.module.css";
 interface ColorPickerProps {
   initialColor: () => string | undefined;
   signal: AbortSignal;
-  onChange: (color: string) => void;
+  onChange?: (color: string) => void;
+  onClose?: (color: string) => void;
   gradientTab?: boolean;
   gradientStopLimit?: number;
 }
@@ -43,9 +44,13 @@ export const createColorPicker = (props: ColorPickerProps) => {
         color: props.initialColor() || "black",
         gradientTab: props.gradientTab,
         triggerEl: colorPickerEl,
+
         gradientStopLimit: props.gradientStopLimit,
+        onClose(color) {
+          props.onClose?.(color);
+        },
         onChange: (color) => {
-          props.onChange(color);
+          props.onChange?.(color);
           update();
         },
       });

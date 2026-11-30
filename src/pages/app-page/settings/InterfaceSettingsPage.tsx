@@ -170,6 +170,7 @@ const ColorSettings = (props: { signal: AbortSignal }) => {
               ct.type === ThemeType.COLOR
                 ? createColorPicker({
                     signal,
+                    onClose: () => rerender(),
                     initialColor: () => resolvedValue(),
                     onChange(color) {
                       update(color);
