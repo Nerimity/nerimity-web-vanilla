@@ -22,3 +22,4 @@ dist-ssr
 *.sw?
 public/fonts/material-symbols.lock
 public/shiki-langs/
+public/locales
