@@ -106,7 +106,7 @@ const SuspendedBody = () => {
           <span class={style.dim}>Reason: </span>
           <span>
             {ph({
-              reason: data?.reason || t`Violating the Terms of Servie.`,
+              reason: data?.reason || t`Violating the Terms of Service.`,
             })}
           </span>
         </Trans>

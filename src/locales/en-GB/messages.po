@@ -382,7 +382,7 @@ msgstr ""
 
 #: src/components/drawer-left/serverChannelDrawer.tsx:63
 #: src/pages/app-page/createServerCustomizePane.tsx:82
-msgid "Customize"
+msgid "Customise"
 msgstr ""
 
 #: src/components/drawer-left/serverChannelDrawer.tsx:71
@@ -1203,7 +1203,7 @@ msgstr ""
 
 #: src/components/modals/createAuthErrorModal.tsx:109
 #: src/components/modals/createWarnModal.tsx:45
-msgid "Violating the Terms of Servie."
+msgid "Violating the Terms of Service."
 msgstr ""
 
 #: src/components/modals/createAuthErrorModal.tsx:125
@@ -1237,7 +1237,7 @@ msgid "You have been warned."
 msgstr ""
 
 #: src/components/modals/createWarnModal.tsx:63
-msgid "if you continue with this behavior, your account will be suspended."
+msgid "if you continue with this behaviour, your account will be suspended."
 msgstr ""
 
 #: src/components/modals/createWarnModal.tsx:89
@@ -1361,7 +1361,7 @@ msgid "Search {platform}..."
 msgstr ""
 
 #: src/components/ui/expression-picker/GifPicker.tsx:117
-msgid "Favorites"
+msgid "Favourites"
 msgstr ""
 
 #: src/components/ui/modal.tsx:866
@@ -2009,7 +2009,7 @@ msgid "{0, plural, =0 {<0>No</0> Use} one {<1>#</1> Use} other {<2>#</2> uses}}"
 msgstr ""
 
 #: src/pages/app-page/server-settings/roleServerSettingsPage.tsx:28
-msgid "Role Color"
+msgid "Role Colour"
 msgstr ""
 
 #: src/pages/app-page/server-settings/roleServerSettingsPage.tsx:29
@@ -2143,11 +2143,11 @@ msgid "24-Hour"
 msgstr ""
 
 #: src/pages/app-page/settings/InterfaceSettingsPage.tsx:26
-msgid "Customize Colors"
+msgid "Customise Colours"
 msgstr ""
 
 #: src/pages/app-page/settings/InterfaceSettingsPage.tsx:116
-msgid "Edit theme colors & import/export."
+msgid "Edit theme colours & import/export."
 msgstr ""
 
 #: src/pages/app-page/settings/InterfaceSettingsPage.tsx:124
@@ -2209,7 +2209,7 @@ msgid "Show a notice when a user DMs you for the first time."
 msgstr ""
 
 #: src/pages/app-page/settings/accountSettingsPage.tsx:205
-msgid "Customize your profile bio, colors and more."
+msgid "Customise your profile bio, colours and more."
 msgstr ""
 
 #: src/pages/app-page/settings/accountSettingsPage.tsx:215
@@ -2265,7 +2265,7 @@ msgid "Volume"
 msgstr ""
 
 #: src/pages/app-page/settings/notificationSettingsPage.tsx:24
-msgid "Customize Sounds"
+msgid "Customise Sounds"
 msgstr ""
 
 #: src/pages/app-page/settings/notificationSettingsPage.tsx:60
@@ -2366,15 +2366,15 @@ msgid "Clan Tag"
 msgstr ""
 
 #: src/pages/app-page/settings/profileSettingsPage.tsx:38
-msgid "Gradient Color 1"
+msgid "Gradient Colour 1"
 msgstr ""
 
 #: src/pages/app-page/settings/profileSettingsPage.tsx:39
-msgid "Gradient Color 2"
+msgid "Gradient Colour 2"
 msgstr ""
 
 #: src/pages/app-page/settings/profileSettingsPage.tsx:40
-msgid "Primary Color"
+msgid "Primary Colour"
 msgstr ""
 
 #: src/pages/app-page/settings/profileSettingsPage.tsx:41

@@ -1203,8 +1203,8 @@ msgstr "<0>Reason: </0><1>{reason}</1>"
 
 #: src/components/modals/createAuthErrorModal.tsx:109
 #: src/components/modals/createWarnModal.tsx:45
-msgid "Violating the Terms of Servie."
-msgstr "Violating the Terms of Servie."
+msgid "Violating the Terms of Service."
+msgstr "Violating the Terms of Service."
 
 #: src/components/modals/createAuthErrorModal.tsx:125
 #: src/components/modals/createWarnModal.tsx:52

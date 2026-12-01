@@ -42,7 +42,7 @@ const Body = ({ notice }: { notice: RawNotice }) => {
           <span class={style.dim}>Reason: </span>
           <span>
             {ph({
-              reason: notice?.content || t`Violating the Terms of Servie.`,
+              reason: notice?.content || t`Violating the Terms of Service.`,
             })}
           </span>
         </Trans>
