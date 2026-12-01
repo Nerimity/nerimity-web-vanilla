@@ -23,14 +23,14 @@ msgid "Warning"
 msgstr "Warning"
 
 #: src/components/Notice.tsx:14
-#: src/utils/date.ts:98
-#: src/utils/date.ts:121
-#: src/utils/date.ts:190
-#: src/utils/date.ts:218
-#: src/utils/date.ts:338
-#: src/utils/date.ts:375
-#: src/utils/date.ts:405
-#: src/utils/date.ts:451
+#: src/utils/date.ts:100
+#: src/utils/date.ts:123
+#: src/utils/date.ts:194
+#: src/utils/date.ts:222
+#: src/utils/date.ts:342
+#: src/utils/date.ts:379
+#: src/utils/date.ts:409
+#: src/utils/date.ts:455
 msgid "Error"
 msgstr "Error"
 
@@ -50,7 +50,7 @@ msgstr "Success"
 #: src/components/appHeader.tsx:44
 #: src/components/miniProfile.tsx:351
 #: src/components/sidebar.tsx:869
-#: src/pages/app-page/settings/Settings.ts:55
+#: src/pages/app-page/settings/Settings.ts:56
 #: src/pages/app-page/settings/accountSettingsPage.tsx:204
 msgid "Profile"
 msgstr "Profile"
@@ -72,7 +72,7 @@ msgstr "Mark Read"
 #: src/components/context-menus/ChannelContextMenu.tsx:140
 #: src/components/context-menus/ServerContextMenu.tsx:158
 #: src/pages/app-page/createHomePane.tsx:232
-#: src/pages/app-page/settings/Settings.ts:76
+#: src/pages/app-page/settings/Settings.ts:77
 msgid "Notifications"
 msgstr "Notifications"
 
@@ -634,7 +634,7 @@ msgstr "Webhook"
 
 #: src/components/message-pane/messageItem.tsx:209
 #: src/components/posts/PostItem.tsx:164
-#: src/utils/UserBadgeFlag.ts:518
+#: src/utils/UserBadgeFlag.ts:516
 msgid "Bot"
 msgstr "Bot"
 
@@ -1762,7 +1762,7 @@ msgid "Mutual Servers"
 msgstr "Mutual Servers"
 
 #: src/pages/app-page/profile-pane/createProfilePane.tsx:677
-#: src/pages/app-page/settings/Settings.ts:69
+#: src/pages/app-page/settings/Settings.ts:70
 msgid "Badges"
 msgstr "Badges"
 
@@ -2005,6 +2005,7 @@ msgid "{0, plural, =0 {No invites} one {# invite  } other {# invites}}"
 msgstr "{0, plural, =0 {No invites} one {# invite  } other {# invites}}"
 
 #: src/pages/app-page/server-settings/inviteSettingsPage.tsx:155
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:259
 msgid "Copied to clipboard."
 msgstr "Copied to clipboard."
 
@@ -2135,17 +2136,49 @@ msgstr "Also delete my posts and messages"
 msgid "Your posts and messages may take weeks to delete."
 msgstr "Your posts and messages may take weeks to delete."
 
-#: src/pages/app-page/settings/Settings.ts:48
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:23
+msgid "Time Format"
+msgstr "Time Format"
+
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:24
+msgid "12-Hour"
+msgstr "12-Hour"
+
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:25
+msgid "24-Hour"
+msgstr "24-Hour"
+
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:26
+msgid "Customize Colors"
+msgstr "Customize Colors"
+
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:116
+msgid "Edit theme colors & import/export."
+msgstr "Edit theme colors & import/export."
+
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:124
+msgid "Export"
+msgstr "Export"
+
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:127
+msgid "Import"
+msgstr "Import"
+
+#: src/pages/app-page/settings/Settings.ts:49
 msgid "Account"
 msgstr "Account"
 
-#: src/pages/app-page/settings/Settings.ts:62
+#: src/pages/app-page/settings/Settings.ts:63
 msgid "Sessions"
 msgstr "Sessions"
 
-#: src/pages/app-page/settings/Settings.ts:83
+#: src/pages/app-page/settings/Settings.ts:84
 msgid "Privacy"
 msgstr "Privacy"
+
+#: src/pages/app-page/settings/Settings.ts:91
+msgid "Interface"
+msgstr "Interface"
 
 #: src/pages/app-page/settings/UpdateDMNoticeModal.tsx:24
 msgid "Updating..."
@@ -2512,157 +2545,157 @@ msgstr "Mention Roles"
 msgid "Allow users to mention roles."
 msgstr "Allow users to mention roles."
 
-#: src/utils/UserBadgeFlag.ts:106
+#: src/utils/UserBadgeFlag.ts:104
 msgid "Avatar Border by {author} on {platform}, edited by {editor}"
 msgstr "Avatar Border by {author} on {platform}, edited by {editor}"
 
-#: src/utils/UserBadgeFlag.ts:108
+#: src/utils/UserBadgeFlag.ts:106
 msgid "Avatar Border by {author} on {platform}"
 msgstr "Avatar Border by {author} on {platform}"
 
-#: src/utils/UserBadgeFlag.ts:128
-#: src/utils/UserBadgeFlag.ts:146
-#: src/utils/UserBadgeFlag.ts:163
+#: src/utils/UserBadgeFlag.ts:126
+#: src/utils/UserBadgeFlag.ts:144
+#: src/utils/UserBadgeFlag.ts:161
 msgid "Deer"
 msgstr "Deer"
 
-#: src/utils/UserBadgeFlag.ts:133
+#: src/utils/UserBadgeFlag.ts:131
 msgid "Kawaii Pink Deer"
 msgstr "Kawaii Pink Deer"
 
-#: src/utils/UserBadgeFlag.ts:151
+#: src/utils/UserBadgeFlag.ts:149
 msgid "Emo Deer Antlers"
 msgstr "Emo Deer Antlers"
 
-#: src/utils/UserBadgeFlag.ts:168
+#: src/utils/UserBadgeFlag.ts:166
 msgid "Cute Deer Antlers"
 msgstr "Cute Deer Antlers"
 
-#: src/utils/UserBadgeFlag.ts:180
-#: src/utils/UserBadgeFlag.ts:197
+#: src/utils/UserBadgeFlag.ts:178
+#: src/utils/UserBadgeFlag.ts:195
 msgid "Goat"
 msgstr "Goat"
 
-#: src/utils/UserBadgeFlag.ts:184
+#: src/utils/UserBadgeFlag.ts:182
 msgid "Goat Horns"
 msgstr "Goat Horns"
 
-#: src/utils/UserBadgeFlag.ts:202
+#: src/utils/UserBadgeFlag.ts:200
 msgid "Kawaii Goat Ears"
 msgstr "Kawaii Goat Ears"
 
-#: src/utils/UserBadgeFlag.ts:215
+#: src/utils/UserBadgeFlag.ts:213
 msgid "Wolf"
 msgstr "Wolf"
 
-#: src/utils/UserBadgeFlag.ts:220
+#: src/utils/UserBadgeFlag.ts:218
 msgid "Wolfy Ears"
 msgstr "Wolfy Ears"
 
-#: src/utils/UserBadgeFlag.ts:232
-#: src/utils/UserBadgeFlag.ts:257
+#: src/utils/UserBadgeFlag.ts:230
+#: src/utils/UserBadgeFlag.ts:255
 msgid "Doggy"
 msgstr "Doggy"
 
-#: src/utils/UserBadgeFlag.ts:237
+#: src/utils/UserBadgeFlag.ts:235
 msgid "Shiba Inu Doggy"
 msgstr "Shiba Inu Doggy"
 
-#: src/utils/UserBadgeFlag.ts:261
+#: src/utils/UserBadgeFlag.ts:259
 msgid "Good Puppy Ears"
 msgstr "Good Puppy Ears"
 
-#: src/utils/UserBadgeFlag.ts:273
-#: src/utils/UserBadgeFlag.ts:290
+#: src/utils/UserBadgeFlag.ts:271
+#: src/utils/UserBadgeFlag.ts:288
 msgid "Bunny"
 msgstr "Bunny"
 
-#: src/utils/UserBadgeFlag.ts:278
+#: src/utils/UserBadgeFlag.ts:276
 msgid "Maid Bunny Ears"
 msgstr "Maid Bunny Ears"
 
-#: src/utils/UserBadgeFlag.ts:295
+#: src/utils/UserBadgeFlag.ts:293
 msgid "Floppy Bunny Ears"
 msgstr "Floppy Bunny Ears"
 
-#: src/utils/UserBadgeFlag.ts:307
-#: src/utils/UserBadgeFlag.ts:324
-#: src/utils/UserBadgeFlag.ts:341
-#: src/utils/UserBadgeFlag.ts:358
+#: src/utils/UserBadgeFlag.ts:305
+#: src/utils/UserBadgeFlag.ts:322
+#: src/utils/UserBadgeFlag.ts:339
+#: src/utils/UserBadgeFlag.ts:356
 msgid "Kitty"
 msgstr "Kitty"
 
-#: src/utils/UserBadgeFlag.ts:312
+#: src/utils/UserBadgeFlag.ts:310
 msgid "Kitty Maid Ears"
 msgstr "Kitty Maid Ears"
 
-#: src/utils/UserBadgeFlag.ts:329
+#: src/utils/UserBadgeFlag.ts:327
 msgid "Chesire Kitty Ears"
 msgstr "Chesire Kitty Ears"
 
-#: src/utils/UserBadgeFlag.ts:345
+#: src/utils/UserBadgeFlag.ts:343
 msgid "Arctic Kitty Ears"
 msgstr "Arctic Kitty Ears"
 
-#: src/utils/UserBadgeFlag.ts:362
+#: src/utils/UserBadgeFlag.ts:360
 msgid "Calico Kitty Ears"
 msgstr "Calico Kitty Ears"
 
-#: src/utils/UserBadgeFlag.ts:375
-#: src/utils/UserBadgeFlag.ts:392
+#: src/utils/UserBadgeFlag.ts:373
+#: src/utils/UserBadgeFlag.ts:390
 msgid "Foxy"
 msgstr "Foxy"
 
-#: src/utils/UserBadgeFlag.ts:379
+#: src/utils/UserBadgeFlag.ts:377
 msgid "Golden Foxy Ears"
 msgstr "Golden Foxy Ears"
 
-#: src/utils/UserBadgeFlag.ts:396
+#: src/utils/UserBadgeFlag.ts:394
 msgid "Brown Foxy Ears"
 msgstr "Brown Foxy Ears"
 
-#: src/utils/UserBadgeFlag.ts:411
+#: src/utils/UserBadgeFlag.ts:409
 msgid "Founder"
 msgstr "Founder"
 
-#: src/utils/UserBadgeFlag.ts:413
+#: src/utils/UserBadgeFlag.ts:411
 msgid "Creator of Nerimity"
 msgstr "Creator of Nerimity"
 
-#: src/utils/UserBadgeFlag.ts:443
+#: src/utils/UserBadgeFlag.ts:441
 msgid "Moderator"
 msgstr "Moderator"
 
-#: src/utils/UserBadgeFlag.ts:445
+#: src/utils/UserBadgeFlag.ts:443
 msgid "Moderator of Nerimity"
 msgstr "Moderator of Nerimity"
 
-#: src/utils/UserBadgeFlag.ts:459
+#: src/utils/UserBadgeFlag.ts:457
 msgid "Emo Supporter"
 msgstr "Emo Supporter"
 
-#: src/utils/UserBadgeFlag.ts:460
-#: src/utils/UserBadgeFlag.ts:475
+#: src/utils/UserBadgeFlag.ts:458
+#: src/utils/UserBadgeFlag.ts:473
 msgid "Supported this project by donating money"
 msgstr "Supported this project by donating money"
 
-#: src/utils/UserBadgeFlag.ts:474
+#: src/utils/UserBadgeFlag.ts:472
 msgid "Supporter"
 msgstr "Supporter"
 
-#: src/utils/UserBadgeFlag.ts:489
+#: src/utils/UserBadgeFlag.ts:487
 msgid "Contributor"
 msgstr "Contributor"
 
-#: src/utils/UserBadgeFlag.ts:490
+#: src/utils/UserBadgeFlag.ts:488
 msgid "Helped with this project in some way"
 msgstr "Helped with this project in some way"
 
-#: src/utils/UserBadgeFlag.ts:503
+#: src/utils/UserBadgeFlag.ts:501
 msgid "Palestine"
 msgstr "Palestine"
 
-#: src/utils/UserBadgeFlag.ts:519
+#: src/utils/UserBadgeFlag.ts:517
 msgid "This user is a bot"
 msgstr "This user is a bot"
 
@@ -2686,51 +2719,51 @@ msgstr "Join Voice"
 msgid "Enable joining voice channels in the channel. Server admins can still join voice channels."
 msgstr "Enable joining voice channels in the channel. Server admins can still join voice channels."
 
-#: src/utils/date.ts:91
+#: src/utils/date.ts:93
 msgid "Less than a minute ago"
 msgstr "Less than a minute ago"
 
-#: src/utils/date.ts:179
+#: src/utils/date.ts:183
 msgid "Today"
 msgstr "Today"
 
-#: src/utils/date.ts:196
+#: src/utils/date.ts:200
 msgid "Expired"
 msgstr "Expired"
 
-#: src/utils/date.ts:199
+#: src/utils/date.ts:203
 msgid "Expires in {minutes}m"
 msgstr "Expires in {minutes}m"
 
-#: src/utils/date.ts:202
+#: src/utils/date.ts:206
 msgid "Expires in {hours}h"
 msgstr "Expires in {hours}h"
 
-#: src/utils/date.ts:367
+#: src/utils/date.ts:371
 msgid "Yesterday at {time}"
 msgstr "Yesterday at {time}"
 
-#: src/utils/date.ts:371
+#: src/utils/date.ts:375
 msgid "{date} at {time}"
 msgstr "{date} at {time}"
 
-#: src/utils/date.ts:389
+#: src/utils/date.ts:393
 msgid "Invalid Timezone."
 msgstr "Invalid Timezone."
 
-#: src/utils/date.ts:436
+#: src/utils/date.ts:440
 msgid "now"
 msgstr "now"
 
-#: src/utils/date.ts:443
+#: src/utils/date.ts:447
 msgid "for {duration}"
 msgstr "for {duration}"
 
-#: src/utils/date.ts:445
+#: src/utils/date.ts:449
 msgid "in {duration}"
 msgstr "in {duration}"
 
-#: src/utils/date.ts:447
+#: src/utils/date.ts:451
 msgid "{duration} ago"
 msgstr "{duration} ago"
 
