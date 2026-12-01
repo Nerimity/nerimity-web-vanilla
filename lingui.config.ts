@@ -1,9 +1,9 @@
 import { defineConfig } from "@lingui/conf";
 
 export default defineConfig({
-  sourceLocale: "en",
-  locales: ["en"],
-  compileNamespace: "ts",
+  sourceLocale: "en-US",
+  locales: ["en-US", "en-GB"],
+  compileNamespace: "json",
   orderBy: "origin",
   macro: {
     jsxPackage: ["@lingui/react/macro", "@trans"],

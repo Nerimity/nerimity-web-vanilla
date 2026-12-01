@@ -1,0 +1,2794 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-01 13:13+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en-GB\n"
+
+#: src/components/FileInput.tsx:25
+msgid "Maximum file size allowed is {size} MB"
+msgstr ""
+
+#: src/components/Notice.tsx:9
+#: src/components/modals/createWarnModal.tsx:16
+msgid "Warning"
+msgstr ""
+
+#: src/components/Notice.tsx:14
+#: src/utils/date.ts:100
+#: src/utils/date.ts:123
+#: src/utils/date.ts:194
+#: src/utils/date.ts:222
+#: src/utils/date.ts:342
+#: src/utils/date.ts:379
+#: src/utils/date.ts:409
+#: src/utils/date.ts:455
+msgid "Error"
+msgstr ""
+
+#: src/components/Notice.tsx:19
+#: src/components/drawer-right/RightDrawer.tsx:26
+msgid "Info"
+msgstr ""
+
+#: src/components/Notice.tsx:24
+msgid "Caution"
+msgstr ""
+
+#: src/components/Notice.tsx:29
+msgid "Success"
+msgstr ""
+
+#: src/components/appHeader.tsx:44
+#: src/components/miniProfile.tsx:351
+#: src/components/sidebar.tsx:869
+#: src/pages/app-page/settings/Settings.ts:56
+#: src/pages/app-page/settings/accountSettingsPage.tsx:204
+msgid "Profile"
+msgstr ""
+
+#: src/components/appHeader.tsx:45
+msgid "Explore"
+msgstr ""
+
+#: src/components/appHeader.tsx:48
+#: src/components/sidebar.tsx:1014
+msgid "Home"
+msgstr ""
+
+#: src/components/context-menus/ChannelContextMenu.tsx:136
+#: src/components/context-menus/ServerContextMenu.tsx:147
+msgid "Mark Read"
+msgstr ""
+
+#: src/components/context-menus/ChannelContextMenu.tsx:140
+#: src/components/context-menus/ServerContextMenu.tsx:158
+#: src/pages/app-page/createHomePane.tsx:232
+#: src/pages/app-page/settings/Settings.ts:77
+msgid "Notifications"
+msgstr ""
+
+#: src/components/context-menus/ChannelContextMenu.tsx:145
+#: src/components/context-menus/ServerContextMenu.tsx:164
+#: src/components/miniProfile.tsx:364
+#: src/components/server-settings/createServerSettingsDrawer.tsx:21
+#: src/components/settings/createSettingsDrawer.tsx:16
+#: src/components/sidebar.tsx:899
+msgid "Settings"
+msgstr ""
+
+#: src/components/context-menus/ChannelContextMenu.tsx:151
+#: src/components/context-menus/ServerContextMenu.tsx:171
+msgid "Leave"
+msgstr ""
+
+#: src/components/context-menus/ChannelContextMenu.tsx:158
+#: src/components/context-menus/MessageContextMenu.tsx:114
+#: src/components/context-menus/PostContextMenu.tsx:119
+#: src/components/context-menus/ServerContextMenu.tsx:178
+#: src/components/context-menus/UserContextMenu.tsx:265
+msgid "Copy ID"
+msgstr ""
+
+#: src/components/context-menus/ChannelContextMenu.tsx:162
+#: src/components/context-menus/MessageContextMenu.tsx:118
+#: src/components/context-menus/PostContextMenu.tsx:123
+#: src/components/context-menus/ServerContextMenu.tsx:182
+#: src/components/context-menus/UserContextMenu.tsx:269
+msgid "Copy Object"
+msgstr ""
+
+#: src/components/context-menus/ChannelContextMenu.tsx:171
+#: src/components/context-menus/ServerContextMenu.tsx:191
+msgid "Ping"
+msgstr ""
+
+#: src/components/context-menus/ChannelContextMenu.tsx:177
+#: src/components/context-menus/ChannelContextMenu.tsx:205
+msgid "Initial"
+msgstr ""
+
+#: src/components/context-menus/ChannelContextMenu.tsx:183
+#: src/components/context-menus/ChannelContextMenu.tsx:211
+#: src/components/context-menus/ServerContextMenu.tsx:197
+#: src/components/context-menus/ServerContextMenu.tsx:219
+msgid "Everything"
+msgstr ""
+
+#: src/components/context-menus/ChannelContextMenu.tsx:189
+#: src/components/context-menus/ChannelContextMenu.tsx:217
+#: src/components/context-menus/ServerContextMenu.tsx:203
+#: src/components/context-menus/ServerContextMenu.tsx:225
+msgid "Mentions Only"
+msgstr ""
+
+#: src/components/context-menus/ChannelContextMenu.tsx:195
+#: src/components/context-menus/ChannelContextMenu.tsx:223
+#: src/components/context-menus/ServerContextMenu.tsx:209
+#: src/components/context-menus/ServerContextMenu.tsx:231
+#: src/components/context-menus/UserContextMenu.tsx:248
+#: src/components/modals/MuteMemberModal.tsx:94
+#: src/components/modals/MuteMemberModal.tsx:131
+msgid "Mute"
+msgstr ""
+
+#: src/components/context-menus/ChannelContextMenu.tsx:200
+#: src/components/context-menus/ServerContextMenu.tsx:214
+msgid "Sound"
+msgstr ""
+
+#: src/components/context-menus/MessageContextMenu.tsx:63
+msgid "Set Reminder"
+msgstr ""
+
+#: src/components/context-menus/MessageContextMenu.tsx:67
+msgid "Mark Unread"
+msgstr ""
+
+#: src/components/context-menus/MessageContextMenu.tsx:72
+msgid "Unpin"
+msgstr ""
+
+#: src/components/context-menus/MessageContextMenu.tsx:72
+msgid "Pin"
+msgstr ""
+
+#: src/components/context-menus/MessageContextMenu.tsx:78
+msgid "Edit Message"
+msgstr ""
+
+#: src/components/context-menus/MessageContextMenu.tsx:83
+msgid "Quote Message"
+msgstr ""
+
+#: src/components/context-menus/MessageContextMenu.tsx:87
+msgid "Reply"
+msgstr ""
+
+#: src/components/context-menus/MessageContextMenu.tsx:92
+#: src/components/message-pane/deleteMessageModal.tsx:40
+msgid "Delete Message"
+msgstr ""
+
+#: src/components/context-menus/MessageContextMenu.tsx:98
+#: src/components/context-menus/PostContextMenu.tsx:115
+msgid "Copy URL"
+msgstr ""
+
+#: src/components/context-menus/MessageContextMenu.tsx:103
+msgid "Copy HTML"
+msgstr ""
+
+#: src/components/context-menus/MessageContextMenu.tsx:109
+#: src/components/context-menus/PostContextMenu.tsx:111
+msgid "Copy Content"
+msgstr ""
+
+#: src/components/context-menus/PostContextMenu.tsx:88
+msgid "Unpin Post"
+msgstr ""
+
+#: src/components/context-menus/PostContextMenu.tsx:93
+msgid "Pin Post"
+msgstr ""
+
+#: src/components/context-menus/PostContextMenu.tsx:98
+#: src/components/ui/EditPostModal.tsx:34
+msgid "Edit Post"
+msgstr ""
+
+#: src/components/context-menus/PostContextMenu.tsx:104
+#: src/components/posts/deletePostModal.tsx:29
+msgid "Delete Post"
+msgstr ""
+
+#: src/components/context-menus/ServerContextMenu.tsx:153
+#: src/pages/app-page/server-settings/ServerSettings.ts:113
+#: src/pages/app-page/server-settings/inviteSettingsPage.tsx:78
+msgid "Invites"
+msgstr ""
+
+#: src/components/context-menus/ServerContextMenu.tsx:298
+msgid "Leave {serverName}"
+msgstr ""
+
+#: src/components/context-menus/ServerContextMenu.tsx:300
+msgid "Are you sure you want to leave {serverName}?"
+msgstr ""
+
+#: src/components/context-menus/ServerContextMenu.tsx:307
+msgid "Don't Leave"
+msgstr ""
+
+#: src/components/context-menus/ServerContextMenu.tsx:314
+#: src/components/context-menus/ServerContextMenu.tsx:326
+msgid "Leave Server"
+msgstr ""
+
+#: src/components/context-menus/ServerContextMenu.tsx:326
+msgid "Leaving..."
+msgstr ""
+
+#: src/components/context-menus/UserContextMenu.tsx:198
+msgid "View Profile"
+msgstr ""
+
+#: src/components/context-menus/UserContextMenu.tsx:202
+#: src/components/drawer-left/inboxDrawer.tsx:450
+#: src/components/miniProfile.tsx:334
+#: src/components/miniProfile.tsx:358
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:264
+msgid "Notes"
+msgstr ""
+
+#: src/components/context-menus/UserContextMenu.tsx:202
+#: src/components/miniProfile.tsx:334
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:264
+msgid "Message"
+msgstr ""
+
+#: src/components/context-menus/UserContextMenu.tsx:207
+#: src/components/context-menus/UserContextMenu.tsx:287
+#: src/components/context-menus/UserContextMenu.tsx:293
+#: src/components/context-menus/UserContextMenu.tsx:305
+#: src/components/context-menus/UserContextMenu.tsx:342
+msgid "Nickname"
+msgstr ""
+
+#: src/components/context-menus/UserContextMenu.tsx:214
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:191
+msgid "Unblock"
+msgstr ""
+
+#: src/components/context-menus/UserContextMenu.tsx:214
+#: src/components/modals/BlockUserModal.tsx:52
+#: src/components/modals/BlockUserModal.tsx:70
+msgid "Block"
+msgstr ""
+
+#: src/components/context-menus/UserContextMenu.tsx:222
+msgid "Edit Roles"
+msgstr ""
+
+#: src/components/context-menus/UserContextMenu.tsx:229
+#: src/components/modals/BanMemberModal.tsx:72
+#: src/components/modals/BanMemberModal.tsx:98
+msgid "Ban"
+msgstr ""
+
+#: src/components/context-menus/UserContextMenu.tsx:235
+#: src/components/modals/KickMemberModal.tsx:54
+#: src/components/modals/KickMemberModal.tsx:75
+msgid "Kick"
+msgstr ""
+
+#: src/components/context-menus/UserContextMenu.tsx:243
+#: src/components/modals/MuteMemberModal.tsx:181
+msgid "Unmute"
+msgstr ""
+
+#: src/components/context-menus/UserContextMenu.tsx:258
+#: src/components/context-menus/UserContextMenu.tsx:371
+msgid "Transfer Ownership"
+msgstr ""
+
+#: src/components/context-menus/UserContextMenu.tsx:273
+msgid "Copy Profile URL"
+msgstr ""
+
+#: src/components/context-menus/UserContextMenu.tsx:291
+msgid "Everyone in this server will see this nickname."
+msgstr ""
+
+#: src/components/context-menus/UserContextMenu.tsx:299
+msgid "Don't nickname"
+msgstr ""
+
+#: src/components/context-menus/UserContextMenu.tsx:330
+msgid "Nicknaming..."
+msgstr ""
+
+#: src/components/context-menus/UserContextMenu.tsx:376
+msgid "This will transfer ownership to a new owner."
+msgstr ""
+
+#: src/components/context-menus/UserContextMenu.tsx:377
+msgid "This server will be unverified."
+msgstr ""
+
+#: src/components/context-menus/UserContextMenu.tsx:386
+msgid "Server"
+msgstr ""
+
+#: src/components/context-menus/UserContextMenu.tsx:396
+msgid "New Owner"
+msgstr ""
+
+#: src/components/context-menus/UserContextMenu.tsx:401
+#: src/components/modals/ConfirmPasswordModal.tsx:42
+#: src/pages/RegisterPage.tsx:51
+#: src/pages/app-page/settings/DeleteAccountModal.tsx:63
+msgid "Confirm Password"
+msgstr ""
+
+#: src/components/context-menus/UserContextMenu.tsx:407
+msgid "Don't transfer"
+msgstr ""
+
+#: src/components/context-menus/UserContextMenu.tsx:413
+#: src/components/context-menus/UserContextMenu.tsx:454
+msgid "Transfer"
+msgstr ""
+
+#: src/components/context-menus/UserContextMenu.tsx:441
+msgid "Password not provided."
+msgstr ""
+
+#: src/components/context-menus/UserContextMenu.tsx:446
+msgid "Transferring..."
+msgstr ""
+
+#: src/components/drawer-left/inboxDrawer.tsx:264
+msgid "Blocked"
+msgstr ""
+
+#: src/components/drawer-left/inboxDrawer.tsx:344
+msgid "Requests ~ {count}"
+msgstr ""
+
+#: src/components/drawer-left/inboxDrawer.tsx:347
+msgid "Online ~ {count}"
+msgstr ""
+
+#: src/components/drawer-left/inboxDrawer.tsx:350
+msgid "Offline ~ {count}"
+msgstr ""
+
+#: src/components/drawer-left/inboxDrawer.tsx:423
+msgid "Inbox"
+msgstr ""
+
+#: src/components/drawer-left/inboxDrawer.tsx:429
+msgid "Friends"
+msgstr ""
+
+#: src/components/drawer-left/inboxDrawer.tsx:446
+#: src/components/message-pane/RemindersModal.tsx:216
+#: src/utils/sounds.ts:42
+msgid "Reminders"
+msgstr ""
+
+#: src/components/drawer-left/serverChannelDrawer.tsx:63
+#: src/pages/app-page/createServerCustomizePane.tsx:82
+msgid "Customize"
+msgstr ""
+
+#: src/components/drawer-left/serverChannelDrawer.tsx:71
+#: src/pages/app-page/createServerMembersPane.tsx:251
+msgid "Members"
+msgstr ""
+
+#: src/components/drawer-right/DrawerChannelNotice.tsx:16
+#: src/components/miniProfile.tsx:707
+msgid "Notice"
+msgstr ""
+
+#: src/components/drawer-right/RightDrawer.tsx:27
+msgid "Files"
+msgstr ""
+
+#: src/components/drawer-right/RightDrawer.tsx:28
+#: src/pages/app-page/createServerMembersPane.tsx:96
+msgid "Search"
+msgstr ""
+
+#: src/components/drawer-right/SearchDrawer.tsx:50
+msgid "Search In #{name}"
+msgstr ""
+
+#: src/components/drawer-right/SearchDrawer.tsx:55
+msgid "Newest"
+msgstr ""
+
+#: src/components/drawer-right/SearchDrawer.tsx:56
+msgid "Oldest"
+msgstr ""
+
+#: src/components/drawer-right/SearchDrawer.tsx:81
+msgid "Search messages..."
+msgstr ""
+
+#: src/components/drawer-right/ServerInfoDrawer.tsx:46
+#: src/pages/app-page/createExploreRoute.tsx:931
+#: src/store/userPresenceStore.ts:44
+msgid "Offline"
+msgstr ""
+
+#: src/components/drawer-right/ServerInfoDrawer.tsx:503
+#: src/components/message-pane/messageItem.tsx:163
+msgid "Muted until {mutedUntil}"
+msgstr ""
+
+#: src/components/markup/Emoji.tsx:87
+msgid "Custom Emoji"
+msgstr ""
+
+#: src/components/markup/Emoji.tsx:87
+msgid "Default Emoji"
+msgstr ""
+
+#: src/components/markup/QuoteMessage.tsx:60
+msgid "Invalid Quote"
+msgstr ""
+
+#: src/components/markup/QuoteMessage.tsx:64
+msgid "Hidden Quote"
+msgstr ""
+
+#: src/components/message-pane/InviteEmbed.tsx:138
+msgid "{count, plural, =0 {<0>No</0> Members} one {<1>{count}</1> Member} other {<2>{count}</2> Members}}"
+msgstr ""
+
+#: src/components/message-pane/InviteEmbed.tsx:167
+msgid "Visit"
+msgstr ""
+
+#: src/components/message-pane/InviteEmbed.tsx:167
+msgid "Join"
+msgstr ""
+
+#: src/components/message-pane/InviteEmbed.tsx:239
+msgid "Emoji from a private server."
+msgstr ""
+
+#: src/components/message-pane/InviteEmbed.tsx:241
+msgid "Clan from a private server."
+msgstr ""
+
+#: src/components/message-pane/InviteEmbed.tsx:242
+msgid "Invalid Invite."
+msgstr ""
+
+#: src/components/message-pane/JumpToPresent.tsx:22
+#: src/components/message-pane/messageItem.tsx:119
+msgid "New Messages"
+msgstr ""
+
+#: src/components/message-pane/RemindersModal.tsx:34
+msgid "5 Minutes"
+msgstr ""
+
+#: src/components/message-pane/RemindersModal.tsx:35
+msgid "1 Hour"
+msgstr ""
+
+#: src/components/message-pane/RemindersModal.tsx:36
+msgid "3 Hours"
+msgstr ""
+
+#: src/components/message-pane/RemindersModal.tsx:39
+msgid "Same time tomorrow"
+msgstr ""
+
+#: src/components/message-pane/RemindersModal.tsx:70
+#: src/components/modals/createAuthErrorModal.tsx:55
+#: src/components/modals/createAuthErrorModal.tsx:60
+#: src/components/modals/createWarnModal.tsx:90
+msgid "Dismiss"
+msgstr ""
+
+#: src/components/message-pane/RemindersModal.tsx:78
+msgid "Snooze (5 Minutes)"
+msgstr ""
+
+#: src/components/message-pane/RemindersModal.tsx:94
+#: src/components/ui/EditPostModal.tsx:24
+msgid "Edit"
+msgstr ""
+
+#: src/components/message-pane/SystemMessage.tsx:29
+msgid "{username} has been added."
+msgstr ""
+
+#: src/components/message-pane/SystemMessage.tsx:31
+msgid "{username} has joined."
+msgstr ""
+
+#: src/components/message-pane/SystemMessage.tsx:38
+msgid "{username} has left."
+msgstr ""
+
+#: src/components/message-pane/SystemMessage.tsx:45
+msgid "{username} has been kicked."
+msgstr ""
+
+#: src/components/message-pane/SystemMessage.tsx:52
+msgid "{username} has been banned."
+msgstr ""
+
+#: src/components/message-pane/SystemMessage.tsx:59
+msgid "{username} started a call."
+msgstr ""
+
+#: src/components/message-pane/SystemMessage.tsx:66
+msgid "{username} bumped the server."
+msgstr ""
+
+#: src/components/message-pane/SystemMessage.tsx:73
+msgid "{username} pinned a message."
+msgstr ""
+
+#: src/components/message-pane/chatbar.tsx:322
+msgid "Message in {name}"
+msgstr ""
+
+#: src/components/message-pane/chatbar.tsx:328
+msgid "Message {name}"
+msgstr ""
+
+#: src/components/message-pane/chatbar.tsx:359
+msgid "You don't have permission to send messages in this channel."
+msgstr ""
+
+#: src/components/message-pane/chatbar.tsx:369
+msgid "Confirm your email to send messages."
+msgstr ""
+
+#: src/components/message-pane/chatbar.tsx:371
+#: src/components/modals/ConfirmEmailModal.tsx:137
+msgid "Confirm Email"
+msgstr ""
+
+#: src/components/message-pane/chatbar.tsx:381
+msgid "You're muted until {timestamp}"
+msgstr ""
+
+#: src/components/message-pane/deleteMessageModal.tsx:28
+msgid "Are you sure you want to delete this message?"
+msgstr ""
+
+#: src/components/message-pane/deleteMessageModal.tsx:46
+#: src/components/modals/GenericDeleteModal.tsx:38
+#: src/components/posts/deletePostModal.tsx:35
+#: src/pages/app-page/settings/DeleteAccountModal.tsx:74
+msgid "Don't Delete"
+msgstr ""
+
+#: src/components/message-pane/deleteMessageModal.tsx:53
+#: src/components/message-pane/deleteMessageModal.tsx:74
+#: src/components/modals/GenericDeleteModal.tsx:44
+#: src/components/modals/GenericDeleteModal.tsx:81
+#: src/components/posts/deletePostModal.tsx:42
+#: src/components/posts/deletePostModal.tsx:70
+#: src/pages/app-page/settings/UpdateDMNoticeModal.tsx:23
+msgid "Delete"
+msgstr ""
+
+#: src/components/message-pane/deleteMessageModal.tsx:67
+#: src/components/modals/GenericDeleteModal.tsx:76
+#: src/components/posts/deletePostModal.tsx:56
+#: src/pages/app-page/settings/DeleteAccountModal.tsx:108
+#: src/pages/app-page/settings/UpdateDMNoticeModal.tsx:23
+msgid "Deleting..."
+msgstr ""
+
+#: src/components/message-pane/inputSuggestions.tsx:235
+#: src/components/message-pane/inputSuggestions.tsx:269
+msgid "Silent message."
+msgstr ""
+
+#: src/components/message-pane/inputSuggestions.tsx:236
+#: src/components/message-pane/inputSuggestions.tsx:270
+msgid "Mentions a random user."
+msgstr ""
+
+#: src/components/message-pane/inputSuggestions.tsx:238
+msgid "Mentions everyone."
+msgstr ""
+
+#: src/components/message-pane/inputSuggestions.tsx:548
+#: src/pages/app-page/server-settings/ServerSettings.ts:80
+msgid "Role"
+msgstr ""
+
+#: src/components/message-pane/messageItem.tsx:183
+#: src/components/posts/PostItem.tsx:157
+msgid "New to Nerimity"
+msgstr ""
+
+#: src/components/message-pane/messageItem.tsx:198
+msgid "Pinned Message"
+msgstr ""
+
+#: src/components/message-pane/messageItem.tsx:207
+msgid "Webhook"
+msgstr ""
+
+#: src/components/message-pane/messageItem.tsx:209
+#: src/components/posts/PostItem.tsx:164
+#: src/utils/UserBadgeFlag.ts:516
+msgid "Bot"
+msgstr ""
+
+#: src/components/message-pane/messageItem.tsx:210
+msgid "Owner"
+msgstr ""
+
+#: src/components/message-pane/messageItem.tsx:218
+msgid "Silent"
+msgstr ""
+
+#: src/components/message-pane/messageItem.tsx:316
+msgid "Message was deleted."
+msgstr ""
+
+#: src/components/message-pane/pinMessageModal.tsx:30
+msgid "Unpin this message?"
+msgstr ""
+
+#: src/components/message-pane/pinMessageModal.tsx:30
+msgid "Pin this message?"
+msgstr ""
+
+#: src/components/message-pane/pinMessageModal.tsx:44
+#: src/components/message-pane/pinMessageModal.tsx:59
+#: src/components/message-pane/pinMessageModal.tsx:80
+msgid "Unpin Message"
+msgstr ""
+
+#: src/components/message-pane/pinMessageModal.tsx:44
+#: src/components/message-pane/pinMessageModal.tsx:59
+#: src/components/message-pane/pinMessageModal.tsx:80
+msgid "Pin Message"
+msgstr ""
+
+#: src/components/message-pane/pinMessageModal.tsx:52
+#: src/components/modals/GenericConfirmModal.tsx:42
+msgid "Cancel"
+msgstr ""
+
+#: src/components/message-pane/pinMessageModal.tsx:73
+msgid "Unpinning..."
+msgstr ""
+
+#: src/components/message-pane/pinMessageModal.tsx:73
+msgid "Pinning..."
+msgstr ""
+
+#: src/components/message-pane/repliesIndicator.tsx:75
+msgid "Mention"
+msgstr ""
+
+#: src/components/message-pane/slowdownModeIndicator.tsx:18
+#: src/components/message-pane/slowdownModeIndicator.tsx:55
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:43
+msgid "Slow Mode"
+msgstr ""
+
+#: src/components/message-pane/typingIndicator.tsx:200
+msgid "{count} users are typing..."
+msgstr ""
+
+#: src/components/miniProfile.tsx:280
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:167
+msgid "Follows You"
+msgstr ""
+
+#: src/components/miniProfile.tsx:289
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:418
+msgid "{followers, plural, =0 {<0>No</0> Followers} one {<1>#</1> Follower} other {<2>#</2> Followers}}"
+msgstr ""
+
+#: src/components/miniProfile.tsx:312
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:411
+msgid "<0>{following}</0> Following"
+msgstr ""
+
+#: src/components/miniProfile.tsx:324
+msgid "Full Profile"
+msgstr ""
+
+#: src/components/miniProfile.tsx:371
+#: src/components/modals/LogoutModal.tsx:40
+#: src/components/modals/LogoutModal.tsx:53
+#: src/components/modals/createAuthErrorModal.tsx:53
+msgid "Logout"
+msgstr ""
+
+#: src/components/miniProfile.tsx:384
+#: src/pages/app-page/createServerMembersPane.tsx:120
+#: src/pages/app-page/server-settings/ServerSettings.ts:64
+msgid "Roles"
+msgstr ""
+
+#: src/components/miniProfile.tsx:398
+#: src/pages/app-page/createServerMembersPane.tsx:118
+msgid "Joined"
+msgstr ""
+
+#: src/components/miniProfile.tsx:415
+msgid "About Me"
+msgstr ""
+
+#: src/components/miniProfile.tsx:426
+msgid "Latest Post"
+msgstr ""
+
+#: src/components/miniProfile.tsx:757
+msgid "Appear As Offline"
+msgstr ""
+
+#: src/components/miniProfile.tsx:844
+#: src/components/miniProfile.tsx:887
+msgid "Set Custom Status"
+msgstr ""
+
+#: src/components/miniProfile.tsx:893
+msgid "What are you up to?"
+msgstr ""
+
+#: src/components/miniProfile.tsx:898
+msgid "Don't save"
+msgstr ""
+
+#: src/components/miniProfile.tsx:899
+#: src/components/settings-actions/SettingsActions.tsx:26
+#: src/components/settings-actions/SettingsActions.tsx:43
+msgid "Save"
+msgstr ""
+
+#: src/components/modals/AddFriendModal.tsx:25
+msgid "Enter your friend's <0>username</0> and <1>tag</1> to add them."
+msgstr ""
+
+#: src/components/modals/AddFriendModal.tsx:30
+msgid "Username:Tag"
+msgstr ""
+
+#: src/components/modals/AddFriendModal.tsx:38
+#: src/components/modals/AddFriendModal.tsx:51
+#: src/components/modals/AddFriendModal.tsx:72
+#: src/components/modals/AddFriendModal.tsx:79
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:212
+msgid "Add Friend"
+msgstr ""
+
+#: src/components/modals/AddFriendModal.tsx:44
+#: src/components/modals/BotInviteModal.tsx:89
+#: src/components/modals/BotInviteModal.tsx:121
+#: src/components/modals/ServerInviteModal.tsx:71
+msgid "Close"
+msgstr ""
+
+#: src/components/modals/AddFriendModal.tsx:65
+#: src/components/modals/BotInviteModal.tsx:233
+msgid "Adding..."
+msgstr ""
+
+#: src/components/modals/AddFriendModal.tsx:73
+msgid "Invalid format. Use Username:Tag"
+msgstr ""
+
+#: src/components/modals/AddFriendModal.tsx:84
+msgid "Friend Request Sent!"
+msgstr ""
+
+#: src/components/modals/BanMemberModal.tsx:32
+msgid "Delete messages sent in the past 7 hours."
+msgstr ""
+
+#: src/components/modals/BanMemberModal.tsx:38
+msgid "Are you sure you want to ban <0>{username}</0>"
+msgstr ""
+
+#: src/components/modals/BanMemberModal.tsx:43
+#: src/components/modals/MuteMemberModal.tsx:63
+msgid "Reason (optional)"
+msgstr ""
+
+#: src/components/modals/BanMemberModal.tsx:59
+msgid "Ban {username}"
+msgstr ""
+
+#: src/components/modals/BanMemberModal.tsx:65
+msgid "Don't Ban"
+msgstr ""
+
+#: src/components/modals/BanMemberModal.tsx:86
+msgid "Banning..."
+msgstr ""
+
+#: src/components/modals/BlockUserModal.tsx:28
+msgid "Are you sure you want to block <0>{username}</0>"
+msgstr ""
+
+#: src/components/modals/BlockUserModal.tsx:39
+msgid "Block {username}"
+msgstr ""
+
+#: src/components/modals/BlockUserModal.tsx:45
+msgid "Don't Block"
+msgstr ""
+
+#: src/components/modals/BlockUserModal.tsx:66
+msgid "Blocking..."
+msgstr ""
+
+#: src/components/modals/BlockedUsersModal.tsx:38
+msgid "Blocked at {date}"
+msgstr ""
+
+#: src/components/modals/BlockedUsersModal.tsx:67
+msgid "Blocked Users"
+msgstr ""
+
+#: src/components/modals/BotInviteModal.tsx:79
+msgid "Login to Invite"
+msgstr ""
+
+#: src/components/modals/BotInviteModal.tsx:89
+#: src/components/modals/BotInviteModal.tsx:121
+#: src/components/modals/ServerInviteModal.tsx:71
+msgid "Back to Nerimity"
+msgstr ""
+
+#: src/components/modals/BotInviteModal.tsx:103
+msgid "You must be logged in to view this page."
+msgstr ""
+
+#: src/components/modals/BotInviteModal.tsx:127
+#: src/components/modals/BotInviteModal.tsx:240
+msgid "Add Bot"
+msgstr ""
+
+#: src/components/modals/BotInviteModal.tsx:144
+msgid "Select Server"
+msgstr ""
+
+#: src/components/modals/BotInviteModal.tsx:226
+msgid "Please select a server"
+msgstr ""
+
+#: src/components/modals/BotInviteModal.tsx:246
+msgid "Bot added successfully"
+msgstr ""
+
+#: src/components/modals/ConfirmEmailModal.tsx:114
+msgid "Code Sending..."
+msgstr ""
+
+#: src/components/modals/ConfirmEmailModal.tsx:119
+msgid "Enter the 5 digit code from your email."
+msgstr ""
+
+#: src/components/modals/ConfirmEmailModal.tsx:132
+msgid "Code Sent!"
+msgstr ""
+
+#: src/components/modals/ConfirmEmailModal.tsx:144
+#: src/components/modals/ConfirmPasswordModal.tsx:59
+msgid "Don't Confirm"
+msgstr ""
+
+#: src/components/modals/ConfirmEmailModal.tsx:151
+#: src/components/modals/ConfirmEmailModal.tsx:167
+#: src/components/modals/ConfirmPasswordModal.tsx:63
+#: src/components/modals/ConfirmPasswordModal.tsx:151
+#: src/components/modals/TimeModal.tsx:66
+msgid "Confirm"
+msgstr ""
+
+#: src/components/modals/ConfirmEmailModal.tsx:164
+#: src/components/modals/ConfirmPasswordModal.tsx:124
+msgid "Confirming..."
+msgstr ""
+
+#: src/components/modals/ConfirmEmailModal.tsx:175
+msgid "Email Confirmed!"
+msgstr ""
+
+#: src/components/modals/ConfirmPasswordModal.tsx:47
+msgid "Enter your password to continue."
+msgstr ""
+
+#: src/components/modals/ConfirmPasswordModal.tsx:52
+msgid "Remember for 5 minutes"
+msgstr ""
+
+#: src/components/modals/EditFolderModal.tsx:65
+msgid "Update Folder"
+msgstr ""
+
+#: src/components/modals/EditFolderModal.tsx:71
+#: src/pages/app-page/settings/UpdateDMNoticeModal.tsx:57
+#: src/pages/app-page/settings/profileSettingsPage.tsx:459
+msgid "Don't Update"
+msgstr ""
+
+#: src/components/modals/EditFolderModal.tsx:78
+#: src/pages/app-page/settings/UpdateDMNoticeModal.tsx:24
+msgid "Update"
+msgstr ""
+
+#: src/components/modals/EditServerRolesModal.tsx:60
+msgid "Edit Roles - {username}"
+msgstr ""
+
+#: src/components/modals/EditServerRolesModal.tsx:160
+#: src/pages/app-page/server-settings/rolesServerSettingsPage.tsx:183
+msgid "{memberCount, plural, =0 {No members} one {# member} other {# members}}"
+msgstr ""
+
+#: src/components/modals/GenericConfirmModal.tsx:81
+msgid "Working..."
+msgstr ""
+
+#: src/components/modals/GenericDeleteModal.tsx:26
+msgid "Type <0>{confirmLabel}</0> to confirm"
+msgstr ""
+
+#: src/components/modals/GenericDeleteModal.tsx:73
+msgid "Text doesn't match, try again."
+msgstr ""
+
+#: src/components/modals/KickMemberModal.tsx:30
+msgid "Are you sure you want to kick <0>{username}</0>"
+msgstr ""
+
+#: src/components/modals/KickMemberModal.tsx:41
+msgid "Kick {username}"
+msgstr ""
+
+#: src/components/modals/KickMemberModal.tsx:47
+msgid "Don't Kick"
+msgstr ""
+
+#: src/components/modals/KickMemberModal.tsx:68
+msgid "Kicking..."
+msgstr ""
+
+#: src/components/modals/LinkWarnModal.tsx:14
+msgid "External link"
+msgstr ""
+
+#: src/components/modals/LinkWarnModal.tsx:17
+msgid "You are about to visit an external link."
+msgstr ""
+
+#: src/components/modals/LinkWarnModal.tsx:22
+msgid "Don't visit"
+msgstr ""
+
+#: src/components/modals/LinkWarnModal.tsx:25
+msgid "Visit site"
+msgstr ""
+
+#: src/components/modals/LogoutModal.tsx:21
+msgid "Are you sure you want to logout?"
+msgstr ""
+
+#: src/components/modals/LogoutModal.tsx:24
+msgid "Clear local settings"
+msgstr ""
+
+#: src/components/modals/LogoutModal.tsx:46
+msgid "Don't Logout"
+msgstr ""
+
+#: src/components/modals/MentionsModal.tsx:112
+msgid "No mentions"
+msgstr ""
+
+#: src/components/modals/MuteMemberModal.tsx:20
+msgid "10 minutes"
+msgstr ""
+
+#: src/components/modals/MuteMemberModal.tsx:20
+msgid "10m"
+msgstr ""
+
+#: src/components/modals/MuteMemberModal.tsx:21
+msgid "60 minutes"
+msgstr ""
+
+#: src/components/modals/MuteMemberModal.tsx:21
+msgid "60m"
+msgstr ""
+
+#: src/components/modals/MuteMemberModal.tsx:22
+#: src/components/modals/TimeModal.tsx:149
+msgid "6 hours"
+msgstr ""
+
+#: src/components/modals/MuteMemberModal.tsx:22
+msgid "6h"
+msgstr ""
+
+#: src/components/modals/MuteMemberModal.tsx:23
+#: src/components/modals/TimeModal.tsx:150
+msgid "12 hours"
+msgstr ""
+
+#: src/components/modals/MuteMemberModal.tsx:23
+msgid "12h"
+msgstr ""
+
+#: src/components/modals/MuteMemberModal.tsx:24
+msgid "24 hours"
+msgstr ""
+
+#: src/components/modals/MuteMemberModal.tsx:24
+msgid "24h"
+msgstr ""
+
+#: src/components/modals/MuteMemberModal.tsx:25
+msgid "7 days"
+msgstr ""
+
+#: src/components/modals/MuteMemberModal.tsx:25
+msgid "7d"
+msgstr ""
+
+#: src/components/modals/MuteMemberModal.tsx:26
+msgid "30 days"
+msgstr ""
+
+#: src/components/modals/MuteMemberModal.tsx:26
+msgid "30d"
+msgstr ""
+
+#: src/components/modals/MuteMemberModal.tsx:27
+#: src/components/modals/MuteMemberModal.tsx:27
+#: src/components/modals/createAuthErrorModal.tsx:86
+#: src/components/modals/createAuthErrorModal.tsx:119
+msgid "Never"
+msgstr ""
+
+#: src/components/modals/MuteMemberModal.tsx:51
+msgid "<0>{username}</0>  will not be able to talk in this server for: <1>{time}</1>"
+msgstr ""
+
+#: src/components/modals/MuteMemberModal.tsx:81
+msgid "Mute {username}"
+msgstr ""
+
+#: src/components/modals/MuteMemberModal.tsx:87
+msgid "Don't Mute"
+msgstr ""
+
+#: src/components/modals/MuteMemberModal.tsx:108
+msgid "Muting..."
+msgstr ""
+
+#: src/components/modals/MuteMemberModal.tsx:168
+msgid "Unmute {username}"
+msgstr ""
+
+#: src/components/modals/MuteMemberModal.tsx:172
+msgid "Are you sure you want to unmute <0>{username}</0>?"
+msgstr ""
+
+#: src/components/modals/MuteMemberModal.tsx:180
+msgid "Don't Unmute"
+msgstr ""
+
+#: src/components/modals/PinsModal.tsx:88
+msgid "No pinned messages"
+msgstr ""
+
+#: src/components/modals/ServerInviteModal.tsx:82
+msgid "Don't Join"
+msgstr ""
+
+#: src/components/modals/ServerInviteModal.tsx:85
+#: src/pages/app-page/createExploreRoute.tsx:161
+msgid "Visit Server"
+msgstr ""
+
+#: src/components/modals/ServerInviteModal.tsx:94
+#: src/components/modals/ServerInviteModal.tsx:187
+#: src/components/modals/ServerInviteModal.tsx:198
+#: src/pages/app-page/createExploreRoute.tsx:161
+msgid "Join Server"
+msgstr ""
+
+#: src/components/modals/ServerInviteModal.tsx:102
+msgid "Login to Join"
+msgstr ""
+
+#: src/components/modals/ServerInviteModal.tsx:120
+#: src/pages/app-page/createExploreRoute.tsx:121
+msgid "{memberCount, plural, =0 {<0>No</0> Members} one {<1>#</1> Member} other {<2>#</2> Members}}"
+msgstr ""
+
+#: src/components/modals/ServerInviteModal.tsx:180
+msgid "Joining..."
+msgstr ""
+
+#: src/components/modals/TimeModal.tsx:38
+msgid "Relative"
+msgstr ""
+
+#: src/components/modals/TimeModal.tsx:42
+msgid "Offset"
+msgstr ""
+
+#: src/components/modals/TimeModal.tsx:60
+msgid "Time"
+msgstr ""
+
+#: src/components/modals/TimeModal.tsx:146
+msgid "15 minutes"
+msgstr ""
+
+#: src/components/modals/TimeModal.tsx:147
+msgid "30 minutes"
+msgstr ""
+
+#: src/components/modals/TimeModal.tsx:148
+msgid "1 hour"
+msgstr ""
+
+#: src/components/modals/TimeModal.tsx:151
+msgid "1 day"
+msgstr ""
+
+#: src/components/modals/TimeModal.tsx:276
+msgid "Presets"
+msgstr ""
+
+#: src/components/modals/createAuthErrorModal.tsx:24
+msgid "Suspended"
+msgstr ""
+
+#: src/components/modals/createAuthErrorModal.tsx:25
+msgid "IP Banned"
+msgstr ""
+
+#: src/components/modals/createAuthErrorModal.tsx:26
+msgid "Authentication Error"
+msgstr ""
+
+#: src/components/modals/createAuthErrorModal.tsx:30
+msgid "Token not provided."
+msgstr ""
+
+#: src/components/modals/createAuthErrorModal.tsx:31
+msgid "You are suspended."
+msgstr ""
+
+#: src/components/modals/createAuthErrorModal.tsx:65
+#: src/pages/HomePage.tsx:37
+#: src/pages/LoginPage.tsx:37
+#: src/pages/LoginPage.tsx:88
+#: src/pages/RegisterPage.tsx:81
+msgid "Login"
+msgstr ""
+
+#: src/components/modals/createAuthErrorModal.tsx:82
+#: src/components/modals/createAuthErrorModal.tsx:115
+msgid "<0>Expires: </0><1>{date}</1>"
+msgstr ""
+
+#: src/components/modals/createAuthErrorModal.tsx:93
+msgid "Someone with the same IP has been suspended from Nerimity. Your account is not affected."
+msgstr ""
+
+#: src/components/modals/createAuthErrorModal.tsx:105
+#: src/components/modals/createWarnModal.tsx:41
+msgid "<0>Reason: </0><1>{reason}</1>"
+msgstr ""
+
+#: src/components/modals/createAuthErrorModal.tsx:109
+#: src/components/modals/createWarnModal.tsx:45
+msgid "Violating the Terms of Servie."
+msgstr ""
+
+#: src/components/modals/createAuthErrorModal.tsx:125
+#: src/components/modals/createWarnModal.tsx:52
+msgid "<0>By: </0><1>{username}</1>"
+msgstr ""
+
+#: src/components/modals/createAuthErrorModal.tsx:129
+#: src/components/modals/createWarnModal.tsx:56
+msgid "Not Provided"
+msgstr ""
+
+#: src/components/modals/createAuthErrorModal.tsx:137
+msgid "Your account and data will be deleted in 15 days."
+msgstr ""
+
+#: src/components/modals/createPostModal.tsx:104
+msgid "Replies ~ {replyCount}"
+msgstr ""
+
+#: src/components/modals/createPostModal.tsx:108
+msgid "Likes ~ {likeCount}"
+msgstr ""
+
+#: src/components/modals/createPostModal.tsx:112
+msgid "Reposts ~ {repostCount}"
+msgstr ""
+
+#: src/components/modals/createWarnModal.tsx:18
+msgid "You have been warned."
+msgstr ""
+
+#: src/components/modals/createWarnModal.tsx:63
+msgid "if you continue with this behavior, your account will be suspended."
+msgstr ""
+
+#: src/components/modals/createWarnModal.tsx:89
+msgid "Dismiss ~ {countdown}"
+msgstr ""
+
+#: src/components/posts/PostItem.tsx:73
+msgid "Deleted or invalid post."
+msgstr ""
+
+#: src/components/posts/PostItem.tsx:226
+msgid "Pinned"
+msgstr ""
+
+#: src/components/posts/PostItem.tsx:234
+msgid "Reposted by<0><1>{username}</1></0>"
+msgstr ""
+
+#: src/components/posts/PostItem.tsx:251
+msgid "Replying to <0><1>{username}</1></0>"
+msgstr ""
+
+#: src/components/posts/PostItem.tsx:271
+msgid "Mentioned you"
+msgstr ""
+
+#: src/components/posts/PostItem.tsx:323
+msgid "Estimated Views"
+msgstr ""
+
+#: src/components/posts/PostPollEmbed.tsx:16
+msgid "{totalLocale, plural, =0 {<0>No</0> Votes} one {<1>#</1> vote} other {<2>#</2> Votes}}"
+msgstr ""
+
+#: src/components/posts/PostPollEmbed.tsx:97
+msgid "Vote"
+msgstr ""
+
+#: src/components/posts/PostsArea.tsx:418
+msgid "Option {count}"
+msgstr ""
+
+#: src/components/posts/PostsArea.tsx:562
+msgid "Create a post..."
+msgstr ""
+
+#: src/components/posts/PostsArea.tsx:676
+msgid "Respectful Posting"
+msgstr ""
+
+#: src/components/posts/PostsArea.tsx:679
+msgid "Please be <0>respectful</0> when creating posts."
+msgstr ""
+
+#: src/components/posts/PostsArea.tsx:684
+msgid "<0>Self-harm</0> content is not allowed."
+msgstr ""
+
+#: src/components/posts/PostsArea.tsx:690
+msgid "Violating these rules may result in content removal or account suspension."
+msgstr ""
+
+#: src/components/posts/PostsArea.tsx:702
+msgid "I Will Be Respectful"
+msgstr ""
+
+#: src/components/posts/deletePostModal.tsx:21
+msgid "Are you sure you want to delete this post?"
+msgstr ""
+
+#: src/components/serverClanItem.tsx:57
+msgid "Server Clan"
+msgstr ""
+
+#: src/components/settings-actions/SettingsActions.tsx:22
+msgid "Undo"
+msgstr ""
+
+#: src/components/settings-actions/SettingsActions.tsx:64
+msgid "Saving..."
+msgstr ""
+
+#: src/components/ui/EditPostModal.tsx:24
+msgid "Editing..."
+msgstr ""
+
+#: src/components/ui/EditPostModal.tsx:52
+msgid "Don't Edit"
+msgstr ""
+
+#: src/components/ui/ImageCropModal.tsx:69
+msgid "Crop Image"
+msgstr ""
+
+#: src/components/ui/ImageCropModal.tsx:75
+msgid "Don't Crop"
+msgstr ""
+
+#: src/components/ui/ImageCropModal.tsx:78
+msgid "Crop"
+msgstr ""
+
+#: src/components/ui/expression-picker/EmojiPicker.tsx:172
+msgid "Search Emojis..."
+msgstr ""
+
+#: src/components/ui/expression-picker/EmojiPicker.tsx:467
+msgid "Recent Emojis"
+msgstr ""
+
+#: src/components/ui/expression-picker/ExpressionPicker.tsx:82
+msgid "GIFs"
+msgstr ""
+
+#: src/components/ui/expression-picker/ExpressionPicker.tsx:91
+msgid "Emojis"
+msgstr ""
+
+#: src/components/ui/expression-picker/GifPicker.tsx:51
+msgid "Search {platform}..."
+msgstr ""
+
+#: src/components/ui/expression-picker/GifPicker.tsx:117
+msgid "Favorites"
+msgstr ""
+
+#: src/components/ui/modal.tsx:866
+msgid "Understood"
+msgstr ""
+
+#: src/components/userPresence.tsx:62
+msgid "Last online {date}"
+msgstr ""
+
+#: src/pages/Footer.tsx:84
+msgid "Privacy Policy"
+msgstr ""
+
+#: src/pages/Footer.tsx:85
+msgid "Terms & Conditions"
+msgstr ""
+
+#: src/pages/HomePage.tsx:17
+msgid "Source Code"
+msgstr ""
+
+#: src/pages/HomePage.tsx:29
+msgid "Join Now"
+msgstr ""
+
+#: src/pages/HomePage.tsx:46
+msgid "Open App"
+msgstr ""
+
+#: src/pages/HomePage.tsx:64
+msgid "Free animated avatars & emojis"
+msgstr ""
+
+#: src/pages/HomePage.tsx:65
+msgid "Sleek design"
+msgstr ""
+
+#: src/pages/HomePage.tsx:66
+msgid "Change your tag for free"
+msgstr ""
+
+#: src/pages/HomePage.tsx:67
+msgid "Create posts on your profile"
+msgstr ""
+
+#: src/pages/HomePage.tsx:68
+msgid "Create your own community"
+msgstr ""
+
+#: src/pages/HomePage.tsx:69
+msgid "Find new communities"
+msgstr ""
+
+#: src/pages/HomePage.tsx:70
+msgid "Runs on donations"
+msgstr ""
+
+#: src/pages/HomePage.tsx:71
+msgid "Full source code on GitHub"
+msgstr ""
+
+#: src/pages/HomePage.tsx:72
+msgid "Express yourself with borders"
+msgstr ""
+
+#: src/pages/HomePage.tsx:73
+msgid "Join a clan and show its tag"
+msgstr ""
+
+#: src/pages/HomePage.tsx:122
+msgid "A modern and sleek chat app."
+msgstr ""
+
+#: src/pages/HomePage.tsx:125
+msgid "Nerimity offers an elegant and feature-rich experience that sets it apart."
+msgstr ""
+
+#: src/pages/LoginPage.tsx:26
+msgid "Email / username:tag"
+msgstr ""
+
+#: src/pages/LoginPage.tsx:32
+#: src/pages/RegisterPage.tsx:44
+msgid "Password"
+msgstr ""
+
+#: src/pages/LoginPage.tsx:47
+msgid "Login to continue"
+msgstr ""
+
+#: src/pages/LoginPage.tsx:54
+msgid "Login with {platform}"
+msgstr ""
+
+#: src/pages/LoginPage.tsx:60
+msgid "Create an Account"
+msgstr ""
+
+#: src/pages/LoginPage.tsx:96
+msgid "Logging in..."
+msgstr ""
+
+#: src/pages/RegisterPage.tsx:32
+#: src/pages/app-page/settings/accountSettingsPage.tsx:29
+msgid "Email"
+msgstr ""
+
+#: src/pages/RegisterPage.tsx:38
+#: src/pages/app-page/settings/DeleteAccountModal.tsx:42
+#: src/pages/app-page/settings/accountSettingsPage.tsx:30
+msgid "Username"
+msgstr ""
+
+#: src/pages/RegisterPage.tsx:60
+#: src/pages/RegisterPage.tsx:116
+msgid "Register"
+msgstr ""
+
+#: src/pages/RegisterPage.tsx:70
+msgid "Welcome to Nerimity!"
+msgstr ""
+
+#: src/pages/RegisterPage.tsx:74
+msgid "Do not be toxic."
+msgstr ""
+
+#: src/pages/RegisterPage.tsx:75
+msgid "No NSFW content."
+msgstr ""
+
+#: src/pages/RegisterPage.tsx:76
+msgid "You must be 14 or older."
+msgstr ""
+
+#: src/pages/RegisterPage.tsx:129
+msgid "Confirm password does not match."
+msgstr ""
+
+#: src/pages/RegisterPage.tsx:134
+msgid "Password must be less than 72 characters."
+msgstr ""
+
+#: src/pages/RegisterPage.tsx:139
+msgid "Registering..."
+msgstr ""
+
+#: src/pages/app-page/createExploreRoute.tsx:106
+#: src/pages/app-page/createExploreRoute.tsx:204
+msgid "by <0>{username}</0>"
+msgstr ""
+
+#: src/pages/app-page/createExploreRoute.tsx:142
+#: src/pages/app-page/createExploreRoute.tsx:240
+msgid "{count} Lifetime Bumps"
+msgstr ""
+
+#: src/pages/app-page/createExploreRoute.tsx:144
+#: src/pages/app-page/createExploreRoute.tsx:242
+msgid "Bumped <0>{date}</0>"
+msgstr ""
+
+#: src/pages/app-page/createExploreRoute.tsx:165
+#: src/pages/app-page/createExploreRoute.tsx:257
+msgid "Bump ~ {bumpCount}"
+msgstr ""
+
+#: src/pages/app-page/createExploreRoute.tsx:219
+msgid "{inServerCount, plural, =0 {<0>No</0> Servers} one {<1>#</1> Server} other {<2>#</2> Servers}}"
+msgstr ""
+
+#: src/pages/app-page/createExploreRoute.tsx:254
+msgid "Invite Bot"
+msgstr ""
+
+#: src/pages/app-page/createExploreRoute.tsx:294
+msgid "Contributors: {maintainers}"
+msgstr ""
+
+#: src/pages/app-page/createExploreRoute.tsx:310
+msgid "Apply Theme"
+msgstr ""
+
+#: src/pages/app-page/createExploreRoute.tsx:426
+msgid "A listing can be bumped once every 3 hours. All bumps reset every Monday at 0:00 UTC."
+msgstr ""
+
+#: src/pages/app-page/createExploreRoute.tsx:430
+msgid "Please report bots that are malicious, broken themes or servers that break the TOS."
+msgstr ""
+
+#: src/pages/app-page/createExploreRoute.tsx:586
+#: src/pages/app-page/createExploreRoute.tsx:808
+msgid "Pinned Servers"
+msgstr ""
+
+#: src/pages/app-page/createExploreRoute.tsx:598
+msgid "Bumped Servers"
+msgstr ""
+
+#: src/pages/app-page/createExploreRoute.tsx:609
+msgid "Bumped Bots"
+msgstr ""
+
+#: src/pages/app-page/createExploreRoute.tsx:616
+msgid "Recent Themes"
+msgstr ""
+
+#: src/pages/app-page/createExploreRoute.tsx:671
+#: src/pages/app-page/createExploreRoute.tsx:923
+#: src/pages/app-page/createServerMembersPane.tsx:100
+msgid "All"
+msgstr ""
+
+#: src/pages/app-page/createExploreRoute.tsx:675
+msgid "Verified"
+msgstr ""
+
+#: src/pages/app-page/createExploreRoute.tsx:679
+msgid "Clans"
+msgstr ""
+
+#: src/pages/app-page/createExploreRoute.tsx:686
+#: src/pages/app-page/createExploreRoute.tsx:938
+msgid "Most Bumps"
+msgstr ""
+
+#: src/pages/app-page/createExploreRoute.tsx:690
+#: src/pages/app-page/createExploreRoute.tsx:942
+msgid "Most Members"
+msgstr ""
+
+#: src/pages/app-page/createExploreRoute.tsx:694
+#: src/pages/app-page/createExploreRoute.tsx:946
+msgid "Recently Added"
+msgstr ""
+
+#: src/pages/app-page/createExploreRoute.tsx:698
+#: src/pages/app-page/createExploreRoute.tsx:950
+msgid "Recently Bumped"
+msgstr ""
+
+#: src/pages/app-page/createExploreRoute.tsx:702
+msgid "Most Active"
+msgstr ""
+
+#: src/pages/app-page/createExploreRoute.tsx:927
+#: src/store/userPresenceStore.ts:20
+msgid "Online"
+msgstr ""
+
+#: src/pages/app-page/createExploreRoute.tsx:965
+msgid "Search servers..."
+msgstr ""
+
+#: src/pages/app-page/createExploreRoute.tsx:977
+msgid "Search bots..."
+msgstr ""
+
+#: src/pages/app-page/createHomePane.tsx:224
+msgid "Feed"
+msgstr ""
+
+#: src/pages/app-page/createHomePane.tsx:228
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:917
+msgid "Following"
+msgstr ""
+
+#: src/pages/app-page/createHomePane.tsx:252
+msgid "Latest"
+msgstr ""
+
+#: src/pages/app-page/createHomePane.tsx:253
+msgid "Liked in 7 Days"
+msgstr ""
+
+#: src/pages/app-page/createHomePane.tsx:254
+msgid "Liked in 30 Days"
+msgstr ""
+
+#: src/pages/app-page/createHomePane.tsx:255
+msgid "Liked All Time"
+msgstr ""
+
+#: src/pages/app-page/createHomePane.tsx:396
+msgid "<0><1>{username}</1></0> liked your post"
+msgstr ""
+
+#: src/pages/app-page/createHomePane.tsx:413
+msgid "<0><1>{username}</1></0> replied to your post"
+msgstr ""
+
+#: src/pages/app-page/createHomePane.tsx:431
+msgid "<0><1>{username}</1></0> followed you"
+msgstr ""
+
+#: src/pages/app-page/createHomePane.tsx:449
+msgid "<0><1>{username}</1></0> reposted your post"
+msgstr ""
+
+#: src/pages/app-page/createHomePane.tsx:466
+msgid "<0><1>{username}</1></0> mentioned you"
+msgstr ""
+
+#: src/pages/app-page/createHomePane.tsx:483
+msgid "Unknown notification"
+msgstr ""
+
+#: src/pages/app-page/createServerCustomizePane.tsx:71
+msgid "Continue to {channelName}"
+msgstr ""
+
+#: src/pages/app-page/createServerMembersPane.tsx:104
+msgid "24 Hours"
+msgstr ""
+
+#: src/pages/app-page/createServerMembersPane.tsx:108
+msgid "Muted"
+msgstr ""
+
+#: src/pages/app-page/createServerMembersPane.tsx:117
+msgid "Member"
+msgstr ""
+
+#: src/pages/app-page/createServerMembersPane.tsx:119
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:633
+msgid "Joined Nerimity"
+msgstr ""
+
+#: src/pages/app-page/createServerMembersPane.tsx:165
+msgid "Previous"
+msgstr ""
+
+#: src/pages/app-page/createServerMembersPane.tsx:170
+msgid "Next"
+msgstr ""
+
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:196
+msgid "Accept Request"
+msgstr ""
+
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:202
+msgid "Remove Request"
+msgstr ""
+
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:209
+msgid "Remove Friend"
+msgstr ""
+
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:236
+msgid "Edit Profile"
+msgstr ""
+
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:244
+msgid "Unfollow"
+msgstr ""
+
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:255
+msgid "Follow"
+msgstr ""
+
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:508
+msgid "This user is suspended"
+msgstr ""
+
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:512
+msgid "No expiration"
+msgstr ""
+
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:513
+msgid "Expires {time}"
+msgstr ""
+
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:523
+msgid "You've been blocked"
+msgstr ""
+
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:525
+msgid "This user has blocked you."
+msgstr ""
+
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:535
+msgid "Bot Creator"
+msgstr ""
+
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:558
+msgid "Mutual Friends"
+msgstr ""
+
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:558
+msgid "Mutual Servers"
+msgstr ""
+
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:677
+#: src/pages/app-page/settings/Settings.ts:70
+msgid "Badges"
+msgstr ""
+
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:904
+msgid "Posts"
+msgstr ""
+
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:908
+msgid "Replies ~ {count}"
+msgstr ""
+
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:912
+msgid "Liked ~ {count}"
+msgstr ""
+
+#: src/pages/app-page/profile-pane/createProfilePane.tsx:923
+msgid "Followers"
+msgstr ""
+
+#: src/pages/app-page/profile-pane/removeFriendModal.tsx:24
+msgid "Are you sure you want to unfriend this user?"
+msgstr ""
+
+#: src/pages/app-page/profile-pane/removeFriendModal.tsx:37
+msgid "Unfriend {username}?"
+msgstr ""
+
+#: src/pages/app-page/profile-pane/removeFriendModal.tsx:45
+msgid "Don't Unfriend"
+msgstr ""
+
+#: src/pages/app-page/profile-pane/removeFriendModal.tsx:52
+#: src/pages/app-page/profile-pane/removeFriendModal.tsx:70
+msgid "Unfriend"
+msgstr ""
+
+#: src/pages/app-page/profile-pane/removeFriendModal.tsx:66
+msgid "Unfriending..."
+msgstr ""
+
+#: src/pages/app-page/server-settings/ServerSettings.ts:50
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:37
+msgid "General"
+msgstr ""
+
+#: src/pages/app-page/server-settings/ServerSettings.ts:57
+msgid "Audit Logs"
+msgstr ""
+
+#: src/pages/app-page/server-settings/ServerSettings.ts:88
+msgid "Channels"
+msgstr ""
+
+#: src/pages/app-page/server-settings/ServerSettings.ts:104
+msgid "Channel"
+msgstr ""
+
+#: src/pages/app-page/server-settings/auditLogsServerSettingsPage.tsx:35
+msgid "Load More"
+msgstr ""
+
+#: src/pages/app-page/server-settings/auditLogsServerSettingsPage.tsx:125
+msgid "<0><1>{username}</1></0> deleted channel <2>{channelName}</2>"
+msgstr ""
+
+#: src/pages/app-page/server-settings/auditLogsServerSettingsPage.tsx:142
+msgid "<0><1>{username}</1></0> created a channel"
+msgstr ""
+
+#: src/pages/app-page/server-settings/auditLogsServerSettingsPage.tsx:170
+msgid "<0><1>{username}</1></0> updated the server"
+msgstr ""
+
+#: src/pages/app-page/server-settings/auditLogsServerSettingsPage.tsx:203
+msgid "<0><1>{username}</1></0> updated the role <2>{roleName}</2>"
+msgstr ""
+
+#: src/pages/app-page/server-settings/auditLogsServerSettingsPage.tsx:238
+msgid "<0><1>{username}</1></0> updated the channel <2>{channelName}</2>"
+msgstr ""
+
+#: src/pages/app-page/server-settings/auditLogsServerSettingsPage.tsx:274
+msgid "<0><1>{username}</1></0> unbanned <2><3>{unbannedUsername}</3></2>"
+msgstr ""
+
+#: src/pages/app-page/server-settings/auditLogsServerSettingsPage.tsx:299
+msgid "<0><1>{username}</1></0> banned <2><3>{bannedUsername}</3></2>"
+msgstr ""
+
+#: src/pages/app-page/server-settings/auditLogsServerSettingsPage.tsx:324
+msgid "<0><1>{username}</1></0> kicked <2><3>{kickedUsername}</3></2>"
+msgstr ""
+
+#: src/pages/app-page/server-settings/auditLogsServerSettingsPage.tsx:351
+msgid "<0><1>{username}</1></0> updated their profile"
+msgstr ""
+
+#: src/pages/app-page/server-settings/auditLogsServerSettingsPage.tsx:361
+msgid "<0><1>{username}</1></0> updated <2><3>{updatedUsername}</3></2>'s profile"
+msgstr ""
+
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:38
+msgid "Webhooks"
+msgstr ""
+
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:39
+#: src/pages/app-page/server-settings/generalServerSettingsPage.tsx:27
+#: src/pages/app-page/server-settings/roleServerSettingsPage.tsx:27
+msgid "Name"
+msgstr ""
+
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:40
+msgid "Channel Icon"
+msgstr ""
+
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:41
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:329
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:513
+msgid "Delete Channel"
+msgstr ""
+
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:42
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:752
+msgid "Delete Webhook"
+msgstr ""
+
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:45
+#: src/pages/app-page/server-settings/roleServerSettingsPage.tsx:33
+msgid "Permissions"
+msgstr ""
+
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:250
+msgid "Specify how long a user must wait before they can send a message."
+msgstr ""
+
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:268
+msgid "Permanently delete this channel and all associated data."
+msgstr ""
+
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:563
+#: src/pages/app-page/server-settings/channelsServerSettingsPage.tsx:44
+#: src/pages/app-page/server-settings/inviteSettingsPage.tsx:85
+msgid "Create"
+msgstr ""
+
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:655
+msgid "Execute actions using this link"
+msgstr ""
+
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:670
+msgid "Permanently delete this webhook and all associated data."
+msgstr ""
+
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:720
+msgid "Copied Webhook URL"
+msgstr ""
+
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:722
+msgid "Webhook URL copied To clipboard."
+msgstr ""
+
+#: src/pages/app-page/server-settings/channelsServerSettingsPage.tsx:43
+msgid "Create new channel Or category"
+msgstr ""
+
+#: src/pages/app-page/server-settings/channelsServerSettingsPage.tsx:297
+msgid "Text Channel"
+msgstr ""
+
+#: src/pages/app-page/server-settings/channelsServerSettingsPage.tsx:301
+msgid "Category"
+msgstr ""
+
+#: src/pages/app-page/server-settings/createServerSettingsRoute.tsx:33
+msgid "{memberSize, plural, =0 {<0>No</0> Members} one {<1>#</1> Member} other {<2>#</2> Members}}"
+msgstr ""
+
+#: src/pages/app-page/server-settings/generalServerSettingsPage.tsx:28
+#: src/pages/app-page/settings/accountSettingsPage.tsx:32
+msgid "Avatar"
+msgstr ""
+
+#: src/pages/app-page/server-settings/generalServerSettingsPage.tsx:29
+#: src/pages/app-page/settings/accountSettingsPage.tsx:33
+msgid "Banner"
+msgstr ""
+
+#: src/pages/app-page/server-settings/generalServerSettingsPage.tsx:30
+#: src/pages/app-page/server-settings/generalServerSettingsPage.tsx:325
+msgid "Delete Server"
+msgstr ""
+
+#: src/pages/app-page/server-settings/generalServerSettingsPage.tsx:31
+msgid "Default Channel"
+msgstr ""
+
+#: src/pages/app-page/server-settings/generalServerSettingsPage.tsx:32
+msgid "System Channel"
+msgstr ""
+
+#: src/pages/app-page/server-settings/generalServerSettingsPage.tsx:96
+#: src/pages/app-page/settings/profileSettingsPage.tsx:193
+msgid "None"
+msgstr ""
+
+#: src/pages/app-page/server-settings/generalServerSettingsPage.tsx:115
+msgid "You will lose all of the perks of having your server verified if you rename it."
+msgstr ""
+
+#: src/pages/app-page/server-settings/generalServerSettingsPage.tsx:136
+#: src/pages/app-page/server-settings/generalServerSettingsPage.tsx:150
+#: src/pages/app-page/settings/accountSettingsPage.tsx:155
+#: src/pages/app-page/settings/accountSettingsPage.tsx:169
+msgid "Browse"
+msgstr ""
+
+#: src/pages/app-page/server-settings/generalServerSettingsPage.tsx:160
+msgid "New members will be directed to this channel."
+msgstr ""
+
+#: src/pages/app-page/server-settings/generalServerSettingsPage.tsx:170
+msgid "Where system messages should appear."
+msgstr ""
+
+#: src/pages/app-page/server-settings/generalServerSettingsPage.tsx:182
+msgid "Permanently delete this server and all associated data."
+msgstr ""
+
+#: src/pages/app-page/server-settings/inviteSettingsPage.tsx:54
+msgid "Custom invite links are only available for verified servers."
+msgstr ""
+
+#: src/pages/app-page/server-settings/inviteSettingsPage.tsx:60
+msgid "Custom Invite"
+msgstr ""
+
+#. placeholder {0}: invites.length
+#: src/pages/app-page/server-settings/inviteSettingsPage.tsx:79
+msgid "{0, plural, =0 {No invites} one {# invite  } other {# invites}}"
+msgstr ""
+
+#: src/pages/app-page/server-settings/inviteSettingsPage.tsx:155
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:259
+msgid "Copied to clipboard."
+msgstr ""
+
+#. placeholder {0}: props.invite.uses
+#: src/pages/app-page/server-settings/inviteSettingsPage.tsx:208
+msgid "{0, plural, =0 {<0>No</0> Use} one {<1>#</1> Use} other {<2>#</2> uses}}"
+msgstr ""
+
+#: src/pages/app-page/server-settings/roleServerSettingsPage.tsx:28
+msgid "Role Color"
+msgstr ""
+
+#: src/pages/app-page/server-settings/roleServerSettingsPage.tsx:29
+msgid "Role Icon"
+msgstr ""
+
+#: src/pages/app-page/server-settings/roleServerSettingsPage.tsx:30
+msgid "Hide Role"
+msgstr ""
+
+#: src/pages/app-page/server-settings/roleServerSettingsPage.tsx:31
+msgid "Apply on Join"
+msgstr ""
+
+#: src/pages/app-page/server-settings/roleServerSettingsPage.tsx:32
+#: src/pages/app-page/server-settings/roleServerSettingsPage.tsx:284
+msgid "Delete Role"
+msgstr ""
+
+#: src/pages/app-page/server-settings/roleServerSettingsPage.tsx:127
+msgid "Display members with this role along with all the default members"
+msgstr ""
+
+#: src/pages/app-page/server-settings/roleServerSettingsPage.tsx:139
+msgid "Apply this role to members when they join the server."
+msgstr ""
+
+#: src/pages/app-page/server-settings/roleServerSettingsPage.tsx:177
+msgid "Permanently delete this role and all associated data."
+msgstr ""
+
+#: src/pages/app-page/server-settings/rolesServerSettingsPage.tsx:54
+msgid "Create New Role"
+msgstr ""
+
+#: src/pages/app-page/server-settings/rolesServerSettingsPage.tsx:55
+msgid "Create Role"
+msgstr ""
+
+#: src/pages/app-page/settings/ChangePasswordModal.tsx:17
+#: src/pages/app-page/settings/accountSettingsPage.tsx:34
+msgid "Change Password"
+msgstr ""
+
+#: src/pages/app-page/settings/ChangePasswordModal.tsx:21
+msgid "You'll be logged out everywhere else."
+msgstr ""
+
+#: src/pages/app-page/settings/ChangePasswordModal.tsx:28
+msgid "Current Password"
+msgstr ""
+
+#: src/pages/app-page/settings/ChangePasswordModal.tsx:37
+msgid "New Password"
+msgstr ""
+
+#: src/pages/app-page/settings/ChangePasswordModal.tsx:45
+msgid "Confirm New Password"
+msgstr ""
+
+#: src/pages/app-page/settings/ChangePasswordModal.tsx:55
+msgid "Don't Change"
+msgstr ""
+
+#: src/pages/app-page/settings/ChangePasswordModal.tsx:59
+#: src/pages/app-page/settings/ChangePasswordModal.tsx:104
+msgid "Change"
+msgstr ""
+
+#: src/pages/app-page/settings/ChangePasswordModal.tsx:87
+msgid "All fields must be filled"
+msgstr ""
+
+#: src/pages/app-page/settings/ChangePasswordModal.tsx:91
+msgid "Passwords don't match"
+msgstr ""
+
+#: src/pages/app-page/settings/ChangePasswordModal.tsx:97
+msgid "Changing..."
+msgstr ""
+
+#: src/pages/app-page/settings/DeleteAccountModal.tsx:25
+#: src/pages/app-page/settings/DeleteAccountModal.tsx:81
+#: src/pages/app-page/settings/DeleteAccountModal.tsx:117
+#: src/pages/app-page/settings/accountSettingsPage.tsx:37
+msgid "Delete Account"
+msgstr ""
+
+#: src/pages/app-page/settings/DeleteAccountModal.tsx:32
+msgid "You must leave or delete all servers you're in before deleting your account."
+msgstr ""
+
+#: src/pages/app-page/settings/DeleteAccountModal.tsx:37
+msgid "Sorry to see you go :( If something didn't work for you, let us know in the official server."
+msgstr ""
+
+#: src/pages/app-page/settings/DeleteAccountModal.tsx:39
+msgid "What will get deleted:"
+msgstr ""
+
+#: src/pages/app-page/settings/DeleteAccountModal.tsx:41
+msgid "Email Address"
+msgstr ""
+
+#: src/pages/app-page/settings/DeleteAccountModal.tsx:43
+msgid "IP Address"
+msgstr ""
+
+#: src/pages/app-page/settings/DeleteAccountModal.tsx:44
+msgid "Your Bio"
+msgstr ""
+
+#: src/pages/app-page/settings/DeleteAccountModal.tsx:52
+msgid "Also delete my posts and messages"
+msgstr ""
+
+#: src/pages/app-page/settings/DeleteAccountModal.tsx:57
+msgid "Your posts and messages may take weeks to delete."
+msgstr ""
+
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:23
+msgid "Time Format"
+msgstr ""
+
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:24
+msgid "12-Hour"
+msgstr ""
+
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:25
+msgid "24-Hour"
+msgstr ""
+
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:26
+msgid "Customize Colors"
+msgstr ""
+
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:116
+msgid "Edit theme colors & import/export."
+msgstr ""
+
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:124
+msgid "Export"
+msgstr ""
+
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:127
+msgid "Import"
+msgstr ""
+
+#: src/pages/app-page/settings/Settings.ts:49
+msgid "Account"
+msgstr ""
+
+#: src/pages/app-page/settings/Settings.ts:63
+msgid "Sessions"
+msgstr ""
+
+#: src/pages/app-page/settings/Settings.ts:84
+msgid "Privacy"
+msgstr ""
+
+#: src/pages/app-page/settings/Settings.ts:91
+msgid "Interface"
+msgstr ""
+
+#: src/pages/app-page/settings/UpdateDMNoticeModal.tsx:24
+msgid "Updating..."
+msgstr ""
+
+#: src/pages/app-page/settings/UpdateDMNoticeModal.tsx:40
+#: src/pages/app-page/settings/accountSettingsPage.tsx:36
+msgid "DM Notice"
+msgstr ""
+
+#: src/pages/app-page/settings/accountSettingsPage.tsx:31
+msgid "Tag"
+msgstr ""
+
+#: src/pages/app-page/settings/accountSettingsPage.tsx:35
+#: src/pages/app-page/settings/accountSettingsPage.tsx:418
+msgid "Forgot Password"
+msgstr ""
+
+#: src/pages/app-page/settings/accountSettingsPage.tsx:85
+msgid "Confirm your email"
+msgstr ""
+
+#: src/pages/app-page/settings/accountSettingsPage.tsx:86
+msgid "We'll send you a link to verify your address."
+msgstr ""
+
+#: src/pages/app-page/settings/accountSettingsPage.tsx:188
+msgid "Send a password reset link to your email."
+msgstr ""
+
+#: src/pages/app-page/settings/accountSettingsPage.tsx:197
+msgid "Show a notice when a user DMs you for the first time."
+msgstr ""
+
+#: src/pages/app-page/settings/accountSettingsPage.tsx:205
+msgid "Customize your profile bio, colors and more."
+msgstr ""
+
+#: src/pages/app-page/settings/accountSettingsPage.tsx:215
+msgid "Permanently delete your account and all associated data."
+msgstr ""
+
+#: src/pages/app-page/settings/accountSettingsPage.tsx:419
+msgid "Email Sent. Please check your email to reset your password."
+msgstr ""
+
+#: src/pages/app-page/settings/badgeSettingsPage.tsx:27
+msgid "Owned Badges"
+msgstr ""
+
+#: src/pages/app-page/settings/badgeSettingsPage.tsx:58
+msgid "Support Me"
+msgstr ""
+
+#: src/pages/app-page/settings/badgeSettingsPage.tsx:59
+msgid "Support my project by donating money. Badges are added manually. Please create a ticket after donating."
+msgstr ""
+
+#: src/pages/app-page/settings/badgeSettingsPage.tsx:123
+msgid "Acquired {date}"
+msgstr ""
+
+#: src/pages/app-page/settings/badgeSettingsPage.tsx:173
+msgid "You cannot modify this badge."
+msgstr ""
+
+#: src/pages/app-page/settings/badgeSettingsPage.tsx:203
+msgid "Support Methods"
+msgstr ""
+
+#: src/pages/app-page/settings/createSettingsRoute.tsx:53
+msgid "{serverCount, plural, =0 {<0>No</0> Servers} one {<1>#</1> Server} other {<2>#</2> Servers}}"
+msgstr ""
+
+#: src/pages/app-page/settings/createSettingsRoute.tsx:73
+msgid "{friendCount, plural, =0 {<0>No</0> Friends} one {<1>#</1> Friend} other {<2>#</2> Friends}}"
+msgstr ""
+
+#: src/pages/app-page/settings/notificationSettingsPage.tsx:21
+msgid "Desktop Notifications"
+msgstr ""
+
+#: src/pages/app-page/settings/notificationSettingsPage.tsx:22
+msgid "Sounds"
+msgstr ""
+
+#: src/pages/app-page/settings/notificationSettingsPage.tsx:23
+msgid "Volume"
+msgstr ""
+
+#: src/pages/app-page/settings/notificationSettingsPage.tsx:24
+msgid "Customize Sounds"
+msgstr ""
+
+#: src/pages/app-page/settings/notificationSettingsPage.tsx:60
+msgid "Show desktop notifications even when the app is minimized."
+msgstr ""
+
+#: src/pages/app-page/settings/notificationSettingsPage.tsx:75
+msgid "This browser does not support desktop notification."
+msgstr ""
+
+#: src/pages/app-page/settings/notificationSettingsPage.tsx:83
+msgid "Desktop notification permission denied."
+msgstr ""
+
+#: src/pages/app-page/settings/notificationSettingsPage.tsx:88
+msgid "Desktop Notifications Enabled"
+msgstr ""
+
+#: src/pages/app-page/settings/notificationSettingsPage.tsx:127
+msgid "If the notification sounds are too annoying, you can disable them."
+msgstr ""
+
+#: src/pages/app-page/settings/notificationSettingsPage.tsx:140
+msgid "Change the volume of the notification sounds."
+msgstr ""
+
+#: src/pages/app-page/settings/notificationSettingsPage.tsx:211
+msgid "Change the sound of notifications."
+msgstr ""
+
+#: src/pages/app-page/settings/privacySettingsPage.tsx:15
+msgid "Last Online Time"
+msgstr ""
+
+#: src/pages/app-page/settings/privacySettingsPage.tsx:16
+msgid "Direct Message"
+msgstr ""
+
+#: src/pages/app-page/settings/privacySettingsPage.tsx:17
+msgid "Friend Requests"
+msgstr ""
+
+#: src/pages/app-page/settings/privacySettingsPage.tsx:18
+msgid "Profile Options"
+msgstr ""
+
+#: src/pages/app-page/settings/privacySettingsPage.tsx:36
+msgid "Set who can see your last online time."
+msgstr ""
+
+#: src/pages/app-page/settings/privacySettingsPage.tsx:37
+#: src/pages/app-page/settings/privacySettingsPage.tsx:54
+msgid "Nobody"
+msgstr ""
+
+#: src/pages/app-page/settings/privacySettingsPage.tsx:37
+#: src/pages/app-page/settings/privacySettingsPage.tsx:46
+msgid "Friends Only"
+msgstr ""
+
+#: src/pages/app-page/settings/privacySettingsPage.tsx:37
+#: src/pages/app-page/settings/privacySettingsPage.tsx:46
+msgid "Friends and Servers"
+msgstr ""
+
+#: src/pages/app-page/settings/privacySettingsPage.tsx:45
+#: src/pages/app-page/settings/privacySettingsPage.tsx:53
+msgid "Set who can send you friend requests."
+msgstr ""
+
+#: src/pages/app-page/settings/privacySettingsPage.tsx:46
+#: src/pages/app-page/settings/privacySettingsPage.tsx:54
+msgid "Anybody"
+msgstr ""
+
+#: src/pages/app-page/settings/privacySettingsPage.tsx:54
+msgid "Servers Only"
+msgstr ""
+
+#: src/pages/app-page/settings/privacySettingsPage.tsx:70
+msgid "Hide Followers"
+msgstr ""
+
+#: src/pages/app-page/settings/privacySettingsPage.tsx:71
+msgid "Hide your followers from your profile."
+msgstr ""
+
+#: src/pages/app-page/settings/privacySettingsPage.tsx:85
+msgid "Hide Following"
+msgstr ""
+
+#: src/pages/app-page/settings/privacySettingsPage.tsx:86
+msgid "Hide users you are following from your profile."
+msgstr ""
+
+#: src/pages/app-page/settings/profileSettingsPage.tsx:37
+msgid "Clan Tag"
+msgstr ""
+
+#: src/pages/app-page/settings/profileSettingsPage.tsx:38
+msgid "Gradient Color 1"
+msgstr ""
+
+#: src/pages/app-page/settings/profileSettingsPage.tsx:39
+msgid "Gradient Color 2"
+msgstr ""
+
+#: src/pages/app-page/settings/profileSettingsPage.tsx:40
+msgid "Primary Color"
+msgstr ""
+
+#: src/pages/app-page/settings/profileSettingsPage.tsx:41
+msgid "Username Font"
+msgstr ""
+
+#: src/pages/app-page/settings/profileSettingsPage.tsx:42
+#: src/pages/app-page/settings/profileSettingsPage.tsx:443
+msgid "Bio"
+msgstr ""
+
+#: src/pages/app-page/settings/profileSettingsPage.tsx:325
+msgid "Preview"
+msgstr ""
+
+#: src/pages/app-page/settings/profileSettingsPage.tsx:463
+msgid "Done"
+msgstr ""
+
+#: src/pages/app-page/settings/sessionsSettingsPage.tsx:26
+msgid "Destroy All Sessions"
+msgstr ""
+
+#: src/pages/app-page/settings/sessionsSettingsPage.tsx:48
+msgid "You will be logged out everywhere."
+msgstr ""
+
+#: src/pages/app-page/settings/sessionsSettingsPage.tsx:60
+msgid "A new session is created each time you log in. Normally a session is tied to one device, additional devices usually mean your IP address changed or your account was compromised. Inactive sessions expire automatically after 3 months."
+msgstr ""
+
+#: src/pages/app-page/settings/sessionsSettingsPage.tsx:123
+msgid "{count, plural, =0 {No sessions} one {# session} other {# sessions}}"
+msgstr ""
+
+#: src/pages/app-page/settings/sessionsSettingsPage.tsx:139
+msgid "Session (Current)"
+msgstr ""
+
+#: src/pages/app-page/settings/sessionsSettingsPage.tsx:140
+msgid "Session"
+msgstr ""
+
+#: src/pages/app-page/settings/sessionsSettingsPage.tsx:151
+msgid "{count, plural, =0 {No devices} one {# device} other {# devices}} ~ Last seen {date}"
+msgstr ""
+
+#: src/pages/app-page/settings/sessionsSettingsPage.tsx:161
+msgid "Destroy"
+msgstr ""
+
+#: src/pages/app-page/settings/sessionsSettingsPage.tsx:237
+msgid "Last seen {date}"
+msgstr ""
+
+#: src/store/accountStore.ts:214
+msgid "Invalid token."
+msgstr ""
+
+#: src/store/accountStore.ts:218
+msgid "Authentication error."
+msgstr ""
+
+#: src/store/accountStore.ts:222
+msgid "Authenticating..."
+msgstr ""
+
+#: src/store/accountStore.ts:225
+msgid "Connecting..."
+msgstr ""
+
+#: src/store/accountStore.ts:227
+msgid "Connected!"
+msgstr ""
+
+#: src/store/messageStore.ts:362
+msgid "Failed to send message"
+msgstr ""
+
+#: src/store/userPresenceStore.ts:26
+msgid "Looking to Play"
+msgstr ""
+
+#: src/store/userPresenceStore.ts:32
+msgid "Away From Keyboard"
+msgstr ""
+
+#: src/store/userPresenceStore.ts:38
+msgid "Do Not Disturb"
+msgstr ""
+
+#: src/utils/RolePermissionFlag.ts:5
+msgid "Admin"
+msgstr ""
+
+#: src/utils/RolePermissionFlag.ts:8
+msgid "Enables all permissions."
+msgstr ""
+
+#: src/utils/RolePermissionFlag.ts:12
+#: src/utils/channelPermissionFlag.ts:12
+msgid "Send Message"
+msgstr ""
+
+#: src/utils/RolePermissionFlag.ts:16
+msgid "Enable sending messages in this server. Server admins can still send messages."
+msgstr ""
+
+#: src/utils/RolePermissionFlag.ts:20
+msgid "Manage Roles"
+msgstr ""
+
+#: src/utils/RolePermissionFlag.ts:23
+msgid "Permission for updating or deleting roles."
+msgstr ""
+
+#: src/utils/RolePermissionFlag.ts:27
+msgid "Manage Channels"
+msgstr ""
+
+#: src/utils/RolePermissionFlag.ts:30
+msgid "Permission for updating or deleting channels."
+msgstr ""
+
+#: src/utils/RolePermissionFlag.ts:34
+msgid "Kick Members"
+msgstr ""
+
+#: src/utils/RolePermissionFlag.ts:37
+msgid "Permission to kick users."
+msgstr ""
+
+#: src/utils/RolePermissionFlag.ts:41
+msgid "Ban Members"
+msgstr ""
+
+#: src/utils/RolePermissionFlag.ts:44
+msgid "Permission to ban users."
+msgstr ""
+
+#: src/utils/RolePermissionFlag.ts:48
+msgid "Mention Everyone"
+msgstr ""
+
+#: src/utils/RolePermissionFlag.ts:52
+msgid "Enable mentioning @everyone. Server admins can still mention everyone."
+msgstr ""
+
+#: src/utils/RolePermissionFlag.ts:56
+msgid "Nickname Members"
+msgstr ""
+
+#: src/utils/RolePermissionFlag.ts:59
+msgid "Allow users to change their nickname in the server."
+msgstr ""
+
+#: src/utils/RolePermissionFlag.ts:63
+msgid "Mention Roles"
+msgstr ""
+
+#: src/utils/RolePermissionFlag.ts:66
+msgid "Allow users to mention roles."
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:104
+msgid "Avatar Border by {author} on {platform}, edited by {editor}"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:106
+msgid "Avatar Border by {author} on {platform}"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:126
+#: src/utils/UserBadgeFlag.ts:144
+#: src/utils/UserBadgeFlag.ts:161
+msgid "Deer"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:131
+msgid "Kawaii Pink Deer"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:149
+msgid "Emo Deer Antlers"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:166
+msgid "Cute Deer Antlers"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:178
+#: src/utils/UserBadgeFlag.ts:195
+msgid "Goat"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:182
+msgid "Goat Horns"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:200
+msgid "Kawaii Goat Ears"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:213
+msgid "Wolf"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:218
+msgid "Wolfy Ears"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:230
+#: src/utils/UserBadgeFlag.ts:255
+msgid "Doggy"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:235
+msgid "Shiba Inu Doggy"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:259
+msgid "Good Puppy Ears"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:271
+#: src/utils/UserBadgeFlag.ts:288
+msgid "Bunny"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:276
+msgid "Maid Bunny Ears"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:293
+msgid "Floppy Bunny Ears"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:305
+#: src/utils/UserBadgeFlag.ts:322
+#: src/utils/UserBadgeFlag.ts:339
+#: src/utils/UserBadgeFlag.ts:356
+msgid "Kitty"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:310
+msgid "Kitty Maid Ears"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:327
+msgid "Chesire Kitty Ears"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:343
+msgid "Arctic Kitty Ears"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:360
+msgid "Calico Kitty Ears"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:373
+#: src/utils/UserBadgeFlag.ts:390
+msgid "Foxy"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:377
+msgid "Golden Foxy Ears"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:394
+msgid "Brown Foxy Ears"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:409
+msgid "Founder"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:411
+msgid "Creator of Nerimity"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:441
+msgid "Moderator"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:443
+msgid "Moderator of Nerimity"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:457
+msgid "Emo Supporter"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:458
+#: src/utils/UserBadgeFlag.ts:473
+msgid "Supported this project by donating money"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:472
+msgid "Supporter"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:487
+msgid "Contributor"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:488
+msgid "Helped with this project in some way"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:501
+msgid "Palestine"
+msgstr ""
+
+#: src/utils/UserBadgeFlag.ts:517
+msgid "This user is a bot"
+msgstr ""
+
+#: src/utils/channelPermissionFlag.ts:5
+msgid "Public Channel"
+msgstr ""
+
+#: src/utils/channelPermissionFlag.ts:7
+msgid "Enable access to the channel. Server admins can access any channel."
+msgstr ""
+
+#: src/utils/channelPermissionFlag.ts:14
+msgid "Enable sending messages in the channel. Server admins can still send messages."
+msgstr ""
+
+#: src/utils/channelPermissionFlag.ts:19
+msgid "Join Voice"
+msgstr ""
+
+#: src/utils/channelPermissionFlag.ts:21
+msgid "Enable joining voice channels in the channel. Server admins can still join voice channels."
+msgstr ""
+
+#: src/utils/date.ts:93
+msgid "Less than a minute ago"
+msgstr ""
+
+#: src/utils/date.ts:183
+msgid "Today"
+msgstr ""
+
+#: src/utils/date.ts:200
+msgid "Expired"
+msgstr ""
+
+#: src/utils/date.ts:203
+msgid "Expires in {minutes}m"
+msgstr ""
+
+#: src/utils/date.ts:206
+msgid "Expires in {hours}h"
+msgstr ""
+
+#: src/utils/date.ts:371
+msgid "Yesterday at {time}"
+msgstr ""
+
+#: src/utils/date.ts:375
+msgid "{date} at {time}"
+msgstr ""
+
+#: src/utils/date.ts:393
+msgid "Invalid Timezone."
+msgstr ""
+
+#: src/utils/date.ts:440
+msgid "now"
+msgstr ""
+
+#: src/utils/date.ts:447
+msgid "for {duration}"
+msgstr ""
+
+#: src/utils/date.ts:449
+msgid "in {duration}"
+msgstr ""
+
+#: src/utils/date.ts:451
+msgid "{duration} ago"
+msgstr ""
+
+#. Name of this language written in that language, e.g. Deutsch
+#. js-lingui-explicit-id
+#: src/utils/lingui.ts:3
+msgid "!meta.languageName"
+msgstr "English (British)"
+
+#. Flag emoji unicode for this language
+#. js-lingui-explicit-id
+#: src/utils/lingui.ts:9
+msgid "!meta.flag"
+msgstr "🇬🇧"
+
+#: src/utils/notifications.ts:136
+msgid "Attachment"
+msgstr ""
+
+#: src/utils/sounds.ts:32
+msgid "Messages"
+msgstr ""
+
+#: src/utils/sounds.ts:37
+msgid "Mentions"
+msgstr ""
+
+#: src/utils/sounds.ts:47
+msgid "Call Join"
+msgstr ""
+
+#: src/utils/sounds.ts:52
+msgid "Call Leave"
+msgstr ""

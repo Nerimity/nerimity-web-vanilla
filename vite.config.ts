@@ -4,6 +4,7 @@ import checker from "vite-plugin-checker";
 
 import { shikiLangsPlugin } from "./vite-plugins/vitePluginCopyShikiLangs.ts";
 import { googleFontsLocal } from "./vite-plugins/vitePluginGoogleFontsLocal.ts";
+import { localesPlugin } from "./vite-plugins/vitePluginLocales.ts";
 import { noRawGray } from "./vite-plugins/vitePluginNoRawGray.ts";
 import { devRerenderHighlighter } from "./vite-plugins/vitePluginRerenderHighlighter.ts";
 
@@ -16,6 +17,7 @@ export default defineConfig({
     },
   },
   plugins: [
+    localesPlugin(),
     checker({ typescript: true, oxlint: true, enableBuild: false }),
     noRawGray(),
     shikiLangsPlugin(),

@@ -7,6 +7,7 @@ import { createGoogleAccountLink } from "../services/userService";
 import { closestFromEvent } from "../utils/dom";
 import { setLocalItem } from "../utils/localStorage";
 import { router } from "../utils/router";
+import { Footer } from "./Footer";
 import { Header } from "./Header";
 
 import style from "./LoginPage.module.css";
@@ -60,6 +61,7 @@ const createLoginPage = () => {
           />
         </div>
       </div>
+      <Footer />
     </div>
   ) as unknown as HTMLDivElement;
 

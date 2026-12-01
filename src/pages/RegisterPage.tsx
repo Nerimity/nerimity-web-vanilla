@@ -6,6 +6,7 @@ import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { registerRequest } from "../services/authService";
 import { setLocalItem } from "../utils/localStorage";
+import { Footer } from "./Footer";
 import { Header } from "./Header";
 
 import style from "./RegisterPage.module.css";
@@ -79,6 +80,7 @@ const createRegisterPage = () => {
 
         <Button icon="login" href="/login" label={t`Login`} hoverBorder />
       </div>
+      <Footer />
     </div>
   ) as unknown as HTMLDivElement;
 

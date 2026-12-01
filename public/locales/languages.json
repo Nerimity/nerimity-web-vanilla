@@ -1,0 +1,12 @@
+[
+  {
+    "name": "English (British)",
+    "flag": "🇬🇧",
+    "id": "en-GB"
+  },
+  {
+    "name": "English (American)",
+    "flag": "🇺🇸",
+    "id": "en-US"
+  }
+]
