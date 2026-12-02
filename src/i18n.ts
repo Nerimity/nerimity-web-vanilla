@@ -1,8 +1,35 @@
-import { i18n } from "@lingui/core";
+import { i18n, type Messages } from "@lingui/core";
 
-import { messages } from "./locales/en-US/messages.json";
+import { getLocalItem } from "./utils/localStorage";
 
-i18n.load("en-US", messages as any);
-i18n.activate("en-US");
+const DEFAULT_LOCALE = "en-US";
 
-export { i18n };
+async function fetchMessages(locale: string): Promise<Messages | null> {
+  try {
+    const res = await fetch(`/locales/${locale}.json`);
+    if (!res.ok) return null;
+    return (await res.json()) as Messages;
+  } catch {
+    return null;
+  }
+}
+
+export async function activateLocale(): Promise<string> {
+  const customLang = getLocalItem("language");
+  const candidates = [
+    ...(customLang ? [customLang] : []),
+    ...navigator.languages,
+    navigator.language.split("-")[0] ?? DEFAULT_LOCALE,
+    DEFAULT_LOCALE,
+  ];
+
+  for (const locale of new Set(candidates)) {
+    const messages = await fetchMessages(locale);
+    if (messages) {
+      i18n.load(locale, messages);
+      i18n.activate(locale);
+      return locale;
+    }
+  }
+  throw new Error("No locale could be loaded");
+}

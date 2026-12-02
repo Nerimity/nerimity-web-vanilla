@@ -28,6 +28,7 @@ interface LocalStorageData {
   sidebarWidth: number;
   theme: Partial<Theme>;
   timeFormat: 12 | 24;
+  language: string;
 }
 
 export type LocalStorageKeys = keyof LocalStorageData;

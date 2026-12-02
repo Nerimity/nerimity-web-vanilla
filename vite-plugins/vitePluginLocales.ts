@@ -79,8 +79,8 @@ export function localesPlugin(options: Options = {}): Plugin {
       return;
     }
 
-    rmSync(out, { recursive: true, force: true });
     mkdirSync(out, { recursive: true });
+    const written = new Set<string>(["languages.json"]);
 
     const languages: LanguageEntry[] = [];
 
@@ -92,7 +92,10 @@ export function localesPlugin(options: Options = {}): Plugin {
       const compiled = join(src, code, compiledName);
       if (!existsSync(po)) continue;
 
-      if (copyPo) copyFileSync(po, join(out, `${code}.po`));
+      if (copyPo) {
+        copyFileSync(po, join(out, `${code}.po`));
+        written.add(`${code}.po`);
+      }
 
       if (!existsSync(compiled)) {
         console.warn(
@@ -114,6 +117,7 @@ export function localesPlugin(options: Options = {}): Plugin {
 
       const file = `${code}.json`;
       copyFileSync(compiled, join(out, file));
+      written.add(file);
       languages.push({ name, flag, id: code });
     }
 
@@ -122,6 +126,10 @@ export function localesPlugin(options: Options = {}): Plugin {
       join(out, "languages.json"),
       JSON.stringify(languages, null, 2) + "\n",
     );
+
+    for (const name of readdirSync(out)) {
+      if (!written.has(name)) rmSync(join(out, name), { force: true });
+    }
   };
 
   return {
@@ -129,9 +137,6 @@ export function localesPlugin(options: Options = {}): Plugin {
 
     configResolved(config) {
       root = config.root;
-    },
-
-    buildStart() {
       generate();
     },
 

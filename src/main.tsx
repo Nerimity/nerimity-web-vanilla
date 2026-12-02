@@ -2,6 +2,7 @@ import { updateTheme } from "./utils/theme";
 updateTheme();
 import "./i18n";
 import "./style.css";
+import { activateLocale } from "./i18n";
 import type createAppPage from "./pages/app-page/AppPage";
 import { createTokenSource } from "./utils/createTokenSource";
 import { updateFavicon } from "./utils/favicon";
@@ -36,7 +37,8 @@ updateFavicon();
   const ServerInvitePage = () => import("./pages/ServerInvitePage");
   const BotInvitePage = () => import("./pages/BotInvitePage");
 
-  const App = () => {
+  const App = async () => {
+    await activateLocale();
     const ac = new AbortController();
     const { signal } = ac;
     const app = document.getElementById("app")!;
