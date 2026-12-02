@@ -67,6 +67,7 @@ export const Footer = (props: { padding?: boolean; signal: AbortSignal }) => {
     const dropdown = Dropdown.create({
       initialSelectedId: () => getLocalItem("language")!,
       onChange(id) {
+        if (getLocalItem("language") === id) return;
         setLocalItem("language", id);
         location.reload();
       },
