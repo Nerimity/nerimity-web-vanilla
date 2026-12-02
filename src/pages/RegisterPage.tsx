@@ -80,7 +80,7 @@ const createRegisterPage = () => {
 
         <Button icon="login" href="/login" label={t`Login`} hoverBorder />
       </div>
-      <Footer />
+      <Footer signal={abortController.signal} />
     </div>
   ) as unknown as HTMLDivElement;
 

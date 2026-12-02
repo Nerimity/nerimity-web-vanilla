@@ -61,7 +61,7 @@ const createLoginPage = () => {
           />
         </div>
       </div>
-      <Footer />
+      <Footer signal={abortController.signal} />
     </div>
   ) as unknown as HTMLDivElement;
 

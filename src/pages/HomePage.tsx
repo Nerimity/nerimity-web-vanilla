@@ -128,7 +128,7 @@ const createHomePage = () => {
           </div>
         </div>
         <FeaturesCard />
-        <Footer />
+        <Footer signal={signal} />
       </div>
     </div>
   ) as HTMLFormElement;

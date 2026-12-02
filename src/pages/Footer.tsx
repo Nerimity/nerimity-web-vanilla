@@ -1,7 +1,11 @@
 import { t } from "@lingui/core/macro";
 
+import { Emoji } from "../components/markup/Emoji";
 import { Button } from "../components/ui/button";
+import { Dropdown } from "../components/ui/createDropdown";
 import { Link } from "../components/ui/link";
+import { fetchLanguages } from "../i18n";
+import { getLocalItem, setLocalItem } from "../utils/localStorage";
 
 import style from "./Footer.module.css";
 
@@ -53,7 +57,32 @@ const Socials = () => [
   },
 ];
 
-export const Footer = (props: { padding?: boolean }) => {
+export const Footer = (props: { padding?: boolean; signal: AbortSignal }) => {
+  const dropdownArea = (<div></div>) as HTMLDivElement;
+
+  const loadLanguages = async () => {
+    const languages = await fetchLanguages();
+    if (!languages) return;
+
+    const dropdown = Dropdown.create({
+      initialSelectedId: () => getLocalItem("language")!,
+      onChange(id) {
+        setLocalItem("language", id);
+        location.reload();
+      },
+      signal: props.signal,
+      items() {
+        return languages.map((lang) => (
+          <Dropdown.Item id={lang.id}>
+            <Emoji icon={lang.flag} />
+            <Dropdown.Label>{lang.name}</Dropdown.Label>
+          </Dropdown.Item>
+        ));
+      },
+    });
+    dropdownArea.replaceChildren(dropdown.el);
+  };
+  loadLanguages();
   return (
     <div
       class={style.footerContainer}
@@ -67,7 +96,7 @@ export const Footer = (props: { padding?: boolean }) => {
             <img class={style.logo} src="/logo.png" />
             <div class={style.title}>Nerimity</div>
           </Link>
-          <Button label="TODO: Language" />
+          {dropdownArea}
         </div>
 
         <div class={style.socials}>
