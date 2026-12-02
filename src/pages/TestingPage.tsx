@@ -1,7 +1,6 @@
 import { SettingsBlock } from "../components/SettingsBlock";
 import { ExpressionPickerLazy } from "../components/ui/expression-picker/ExpressionPickerLazy";
 import { createModal, Modal } from "../components/ui/modal";
-import { isMobileWidth } from "../config";
 import { closestFromEvent } from "../utils/dom";
 import { Fonts } from "../utils/font";
 
@@ -30,12 +29,6 @@ const createTestingPage = () => {
   const ac = new AbortController();
   const { signal } = ac;
   const app = document.getElementById("app")!;
-  const updateResponsiveClasses = () => {
-    document.body.classList.toggle("mobileWidth", isMobileWidth());
-    document.body.classList.toggle("desktopWidth", !isMobileWidth());
-  };
-  updateResponsiveClasses();
-  window.addEventListener("resize", updateResponsiveClasses, { signal });
 
   const content = (
     <div class={style.container}>

@@ -2,6 +2,7 @@ import { updateTheme } from "./utils/theme";
 updateTheme();
 import "./i18n";
 import "./style.css";
+import { isMobileWidth } from "./config";
 import { activateLocale } from "./i18n";
 import type createAppPage from "./pages/app-page/AppPage";
 import { createTokenSource } from "./utils/createTokenSource";
@@ -38,6 +39,14 @@ updateFavicon();
   const BotInvitePage = () => import("./pages/BotInvitePage");
 
   const App = async () => {
+    const handleResize = () => {
+      document.body.classList.toggle("mobileWidth", isMobileWidth());
+      document.body.classList.toggle("desktopWidth", !isMobileWidth());
+    };
+
+    handleResize();
+    window.addEventListener("resize", handleResize);
+
     await activateLocale();
     const ac = new AbortController();
     const { signal } = ac;

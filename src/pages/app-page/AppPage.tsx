@@ -14,7 +14,6 @@ import { createBotInviteModalLazy } from "../../components/modals/LazyBotInviteM
 import { createServerInviteModalLazy } from "../../components/modals/LazyServerInviteModal";
 import { createSidebar } from "../../components/sidebar";
 import { Drawer } from "../../components/ui/drawer";
-import { isMobileWidth } from "../../config";
 import { socket } from "../../services/socket";
 import { channelStore } from "../../store/channelStore";
 import { serverStore } from "../../store/serverStore";
@@ -263,14 +262,8 @@ const createAppPage = () => {
 
   createMiniProfileHandler({ signal });
 
-  const handleResize = () => {
-    document.body.classList.toggle("mobileWidth", isMobileWidth());
-    document.body.classList.toggle("desktopWidth", !isMobileWidth());
-  };
-
   handleCustomTooltip({ signal: abortController.signal });
-  handleResize();
-  window.addEventListener("resize", handleResize, { signal });
+
   handleDangerLink(signal);
 
   handlePostPopup(signal);
