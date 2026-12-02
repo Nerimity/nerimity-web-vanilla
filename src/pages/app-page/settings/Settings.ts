@@ -4,6 +4,7 @@ import type { CropPoints } from "../../../components/ui/ImageCropModal";
 import * as accountSettingsPage from "./accountSettingsPage";
 import * as badgeSettingsPage from "./badgeSettingsPage";
 import * as InterfaceSettingsPage from "./InterfaceSettingsPage";
+import * as languageSettingsPage from "./languageSettingsPage";
 import * as notificationSettingsPage from "./notificationSettingsPage";
 import * as privacySettingsPage from "./privacySettingsPage";
 import * as profileSettingsPage from "./profileSettingsPage";
@@ -91,5 +92,12 @@ export const Settings: Setting[] = [
     name: () => t`Interface`,
     path: "/interface",
     load: InterfaceSettingsPage,
+  },
+  {
+    id: "language",
+    icon: "language",
+    name: () => t`Language`,
+    path: "/language",
+    load: languageSettingsPage,
   },
 ];
