@@ -102,8 +102,8 @@ export const createConfirmPasswordModal = (opts: {
   modal.addEventListener(
     "click",
     async (event) => {
-      const button = closestFromEvent(event, `[data-button]`);
-      if (!button?.dataset?.button) return;
+      const button = closestFromEvent(event, `[data-action]`);
+      if (!button) return;
 
       encPassword = undefined;
       if (button.dataset.action === "confirm") {
