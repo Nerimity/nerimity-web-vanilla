@@ -56,7 +56,13 @@ export const createConfirmPasswordModal = (opts: {
         </div>
       </Modal.Body>
       <Modal.Footer>
-        <Button data-button label={t`Don't Confirm`} icon="close" hoverBorder />
+        <Button
+          data-action="close"
+          data-button
+          label={t`Don't Confirm`}
+          icon="close"
+          hoverBorder
+        />
         <Button
           data-action="confirm"
           data-button
@@ -124,6 +130,9 @@ export const createConfirmPasswordModal = (opts: {
         buttonLabel.textContent = t`Confirming...`;
 
         return;
+      }
+      if (button.dataset.action === "close") {
+        opts.onConfirm();
       }
 
       abortController.abort();

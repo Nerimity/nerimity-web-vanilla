@@ -1,5 +1,6 @@
 .container {
   position: sticky;
+  z-index: 11111111111;
   bottom: 4px;
   display: flex;
   overflow: hidden;
