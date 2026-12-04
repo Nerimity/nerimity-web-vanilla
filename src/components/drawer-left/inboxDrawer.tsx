@@ -1,6 +1,7 @@
 import { ph, t } from "@lingui/core/macro";
 
 import { acceptFriend, removeFriend } from "../../services/friendService";
+import { accountStore } from "../../store/accountStore";
 import { Channel, channelStore } from "../../store/channelStore";
 import { Friend, friendStore } from "../../store/friendStore";
 import { Inbox, inboxStore } from "../../store/inboxStore";
@@ -524,6 +525,13 @@ const createInboxDrawer = () => {
       }
       if (closestFromEvent(e, "[data-action='add_friend']")) {
         createAddFriendModal();
+        return;
+      }
+      if (closestFromEvent(e, "[data-action='notes']")) {
+        if (accountStore.currentUser) {
+          inboxStore.openChannel(accountStore.currentUser.id);
+          Drawer().updatePage({ page: 1 });
+        }
         return;
       }
 
