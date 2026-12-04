@@ -93,14 +93,17 @@ const createMessagePane = ({ content: contentEl }: RouteContext) => {
 
   let isScrolledToBottom = false;
 
+  const setIsScrolledToBottom = (value: boolean) => {
+    if (isScrolledToBottom === value) return;
+    isScrolledToBottom = value;
+    storeEmitter.emit("channel:scrolledToBottom", value);
+  };
+
   const updateScrolledToBottom = () => {
-    const prev = isScrolledToBottom;
-    isScrolledToBottom =
+    setIsScrolledToBottom(
       scrollContainer.scrollTop + scrollContainer.clientHeight >=
-      scrollContainer.scrollHeight - SCROLLED_BOTTOM_THRESHOLD;
-    if (prev !== isScrolledToBottom) {
-      storeEmitter.emit("channel:scrolledToBottom", isScrolledToBottom);
-    }
+        scrollContainer.scrollHeight - SCROLLED_BOTTOM_THRESHOLD,
+    );
   };
 
   scrollContainer.addEventListener("scroll", updateScrolledToBottom, {
@@ -328,7 +331,7 @@ const createMessagePane = ({ content: contentEl }: RouteContext) => {
     bottomSentinel,
     scrollContainer,
     () => {
-      isScrolledToBottom = true;
+      setIsScrolledToBottom(true);
       dismissNotification();
     },
     {
