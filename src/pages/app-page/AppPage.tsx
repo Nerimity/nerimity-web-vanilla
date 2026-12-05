@@ -5,6 +5,7 @@ import { createServerContextMenuHandler } from "../../components/context-menus/S
 import { createUserContextMenuHandler } from "../../components/context-menus/UserContextMenu";
 import { handleCustomTooltip } from "../../components/CustomTooltip";
 import { handleDangerLink } from "../../components/markup/MarkupLink";
+import { createReminderCheckerService } from "../../components/message-pane/RemindersModal";
 import { createMiniProfileHandler } from "../../components/miniProfile";
 import {
   createPostModal,
@@ -23,6 +24,7 @@ import { router } from "../../utils/router";
 
 import style from "./AppPage.module.css";
 
+createReminderCheckerService();
 type Page = { destroy: () => void };
 type MatchResult<P> = { params: P } | null | undefined;
 
