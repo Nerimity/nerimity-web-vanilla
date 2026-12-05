@@ -192,14 +192,11 @@ export const _createExpressionPicker = (props: ExpressionPickerProps) => {
   abortController.signal.addEventListener(
     "abort",
     () => {
-      requestAnimationFrame(() => {
-        history.forward();
-        requestAnimationFrame(() => {
-          router.navigate(location.pathname + location.search, {
-            replace: true,
-          });
+      if (location.hash === "#expression-picker") {
+        router.navigate(location.pathname + location.search, {
+          replace: true,
         });
-      });
+      }
 
       const app = document.getElementById("app")!;
       app.style.height = "";

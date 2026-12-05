@@ -56,7 +56,6 @@ const createImagePreviewModal = (opts: {
     "/*",
     () => {
       if (location.hash === "#image-picker") return;
-      goForwardAndSyncRoute();
       abortController.abort();
     },
     { signal, always: true },
@@ -94,27 +93,12 @@ const createImagePreviewModal = (opts: {
     { signal },
   );
 
-  const goForwardAndSyncRoute = () => {
-    setTimeout(() => {
-      let timeout: ReturnType<typeof setTimeout>;
-
-      const sync = () => {
-        clearTimeout(timeout);
-        window.removeEventListener("popstate", onPopState);
-        router.navigate(location.pathname + location.search, { replace: true });
-      };
-
-      const onPopState = () => setTimeout(sync, 0);
-
-      window.addEventListener("popstate", onPopState, { once: true });
-      timeout = setTimeout(sync, 200);
-      history.forward();
-    }, 50);
-  };
   abortController.signal.addEventListener(
     "abort",
     () => {
-      goForwardAndSyncRoute();
+      if (location.hash === "#image-picker") {
+        router.navigate(location.pathname + location.search, { replace: true });
+      }
 
       transitionViewIfSupported(() => {
         toggleViewTransitionName(true);

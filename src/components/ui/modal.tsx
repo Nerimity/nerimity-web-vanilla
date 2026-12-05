@@ -24,13 +24,9 @@ type ModalAnchor =
 type ModalStackEntry = {
   destroy: () => void;
   historyId: string;
-  historyPath: string;
 };
 const modalStack: ModalStackEntry[] = [];
 const pendingModalHistoryBacks = new Set<string>();
-let syntheticParentHistoryUrl: string | null = null;
-let isSyncingModalHistory = false;
-let isClosingSyntheticParent = false;
 const pushModal = (entry: ModalStackEntry) => modalStack.push(entry);
 const popModal = (entry: ModalStackEntry) => {
   const idx = modalStack.lastIndexOf(entry);
@@ -39,60 +35,10 @@ const popModal = (entry: ModalStackEntry) => {
 const isTopModal = (entry: { destroy: () => void }) =>
   modalStack[modalStack.length - 1] === entry;
 
-const goForwardAndSyncRoute = (route: string, hasParentModal = false) => {
-  setTimeout(() => {
-    let timeout: ReturnType<typeof setTimeout>;
-    let didPopState = false;
-
-    const sync = () => {
-      clearTimeout(timeout);
-      window.removeEventListener("popstate", onPopState);
-      if (hasParentModal) isSyncingModalHistory = true;
-      if (hasParentModal && didPopState) {
-        syntheticParentHistoryUrl = route;
-      }
-      router.navigate(route, { replace: true });
-      if (hasParentModal) {
-        queueMicrotask(() => {
-          isSyncingModalHistory = false;
-        });
-      }
-    };
-
-    const onPopState = () => {
-      didPopState = true;
-      setTimeout(sync, 0);
-    };
-
-    window.addEventListener("popstate", onPopState, { once: true });
-    timeout = setTimeout(sync, 200);
-    if (hasParentModal) isSyncingModalHistory = true;
-    history.forward();
-  }, 50);
-};
-
 window.addEventListener(
   "popstate",
   () => {
-    const currentHistoryUrl =
-      location.pathname + location.search + location.hash;
-
-    if (syntheticParentHistoryUrl === currentHistoryUrl) {
-      syntheticParentHistoryUrl = null;
-      const topModal = modalStack.at(-1);
-      if (topModal?.historyId === location.hash) {
-        isClosingSyntheticParent = true;
-        try {
-          topModal.destroy();
-        } finally {
-          isClosingSyntheticParent = false;
-        }
-      } else {
-        history.back();
-      }
-      return;
-    }
-
+    const activeModalId = modalStack.at(-1)?.historyId ?? "";
     if (
       !location.hash.startsWith("#modal") ||
       modalStack.some((entry) => entry.historyId === location.hash)
@@ -105,22 +51,12 @@ window.addEventListener(
       "",
       location.pathname +
         location.search +
-        (modalStack.at(-1)?.historyId ?? ""),
+        activeModalId,
     );
     window.dispatchEvent(new Event("navigate"));
   },
   { capture: true },
 );
-
-window.addEventListener("navigate", () => {
-  if (
-    syntheticParentHistoryUrl &&
-    syntheticParentHistoryUrl !==
-      location.pathname + location.search + location.hash
-  ) {
-    syntheticParentHistoryUrl = null;
-  }
-});
 
 const Root = (props: {
   children: any;
@@ -248,20 +184,12 @@ export const createModal = (
 
   const id = "#modal" + Math.random().toString(36).substring(2, 10);
 
-  const currentHistoryUrl = location.pathname + location.search + location.hash;
-  const hasParentModal = modalStack.length > 0;
-  const replacesSyntheticParent =
-    syntheticParentHistoryUrl === currentHistoryUrl;
   const replacesClosingModal = pendingModalHistoryBacks.delete(location.hash);
+  const replacesHistory = replacesClosingModal;
   router.navigate(
     id,
-    !hasParentModal && (replacesClosingModal || replacesSyntheticParent)
-      ? { replace: true }
-      : undefined,
+    replacesHistory ? { replace: true } : undefined,
   );
-  if (replacesSyntheticParent && location.hash === id) {
-    syntheticParentHistoryUrl = null;
-  }
 
   if (footerOriginalParent && footerElement) {
     footerOriginalParent.insertBefore(footerPlaceholder, footerElement);
@@ -438,14 +366,11 @@ export const createModal = (
   const stackEntry: ModalStackEntry = {
     destroy: () => {},
     historyId: id,
-    historyPath: location.pathname + location.search,
   };
   pushModal(stackEntry);
   router.createMatchListener(
     "/*",
     () => {
-      if (isSyncingModalHistory) return;
-
       const currentModalIndex = modalStack.indexOf(stackEntry);
       const targetModalIndex = modalStack.findIndex(
         (entry) => entry.historyId === location.hash,
@@ -907,25 +832,14 @@ export const createModal = (
 
     const wasTopModal = isTopModal(stackEntry);
     const isCurrentHistoryEntry = location.hash === id;
-    if (wasTopModal && isCurrentHistoryEntry && isClosingSyntheticParent) {
-      const parentHistoryId = modalStack.at(-2)?.historyId;
-      const nextHistoryUrl =
-        location.pathname + location.search + (parentHistoryId ?? "");
-      goForwardAndSyncRoute(nextHistoryUrl, !!parentHistoryId);
-    } else if (wasTopModal && isCurrentHistoryEntry) {
+    if (wasTopModal && isCurrentHistoryEntry) {
       pendingModalHistoryBacks.add(id);
       queueMicrotask(() => {
-        if (!pendingModalHistoryBacks.delete(id)) return;
-        if (location.hash !== id) return;
-        const parentHistoryId = modalStack.at(-1)?.historyId;
-        const nextHistoryUrl =
-          location.pathname + location.search + (parentHistoryId ?? "");
-        router.navigate(nextHistoryUrl, { replace: true });
-        if (parentHistoryId) {
-          queueMicrotask(() => {
-            syntheticParentHistoryUrl = nextHistoryUrl;
-          });
+        if (!pendingModalHistoryBacks.delete(id)) {
+          return;
         }
+        if (location.hash !== id) return;
+        history.back();
       });
     }
 
@@ -940,21 +854,6 @@ export const createModal = (
     cancelInertia();
     restoreFooter();
     popModal(stackEntry);
-    if (
-      wasTopModal &&
-      !isCurrentHistoryEntry &&
-      location.pathname + location.search === stackEntry.historyPath
-    ) {
-      const parentHistoryId = modalStack.at(-1)?.historyId;
-      const nextHistoryUrl =
-        location.pathname + location.search + (parentHistoryId ?? "");
-      if (parentHistoryId) {
-        goForwardAndSyncRoute(nextHistoryUrl, true);
-      } else {
-        goForwardAndSyncRoute(stackEntry.historyPath);
-      }
-    }
-
     const backdropAnim = backdrop.animate(
       { background: "rgba(0, 0, 0, 0)" },
       {
