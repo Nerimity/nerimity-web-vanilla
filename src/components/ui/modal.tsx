@@ -21,14 +21,61 @@ type ModalAnchor =
   | "bottom-center"
   | "bottom-right";
 
-const modalStack: Array<{ destroy: () => void }> = [];
-const pushModal = (entry: { destroy: () => void }) => modalStack.push(entry);
-const popModal = (entry: { destroy: () => void }) => {
+type ModalStackEntry = {
+  destroy: () => void;
+  historyId: string;
+  historyPath: string;
+};
+const modalStack: ModalStackEntry[] = [];
+const pendingModalHistoryBacks = new Set<string>();
+let syntheticParentHistoryUrl: string | null = null;
+const pushModal = (entry: ModalStackEntry) => modalStack.push(entry);
+const popModal = (entry: ModalStackEntry) => {
   const idx = modalStack.lastIndexOf(entry);
   if (idx !== -1) modalStack.splice(idx, 1);
 };
 const isTopModal = (entry: { destroy: () => void }) =>
   modalStack[modalStack.length - 1] === entry;
+
+window.addEventListener(
+  "popstate",
+  () => {
+    const currentHistoryUrl =
+      location.pathname + location.search + location.hash;
+    if (syntheticParentHistoryUrl === currentHistoryUrl) {
+      syntheticParentHistoryUrl = null;
+      history.back();
+      return;
+    }
+
+    if (
+      !location.hash.startsWith("#modal") ||
+      modalStack.some((entry) => entry.historyId === location.hash)
+    ) {
+      return;
+    }
+
+    history.replaceState(
+      history.state,
+      "",
+      location.pathname +
+        location.search +
+        (modalStack.at(-1)?.historyId ?? ""),
+    );
+    window.dispatchEvent(new Event("navigate"));
+  },
+  { capture: true },
+);
+
+window.addEventListener("navigate", () => {
+  if (
+    syntheticParentHistoryUrl &&
+    syntheticParentHistoryUrl !==
+      location.pathname + location.search + location.hash
+  ) {
+    syntheticParentHistoryUrl = null;
+  }
+});
 
 const Root = (props: {
   children: any;
@@ -153,6 +200,22 @@ export const createModal = (
   const disableGestureClose = modal.dataset.disableGestureClose === "true";
   const startsFullHeight = modal.dataset.initialFullHeight === "true";
   const alwaysOpenFully = modal.dataset.fullHeight === "true";
+
+  const id = "#modal" + Math.random().toString(36).substring(2, 10);
+
+  const currentHistoryUrl = location.pathname + location.search + location.hash;
+  const replacesSyntheticParent =
+    syntheticParentHistoryUrl === currentHistoryUrl;
+  const replacesClosingModal = pendingModalHistoryBacks.delete(location.hash);
+  router.navigate(
+    id,
+    replacesClosingModal || replacesSyntheticParent
+      ? { replace: true }
+      : undefined,
+  );
+  if (replacesSyntheticParent && location.hash === id) {
+    syntheticParentHistoryUrl = null;
+  }
 
   if (footerOriginalParent && footerElement) {
     footerOriginalParent.insertBefore(footerPlaceholder, footerElement);
@@ -326,8 +389,24 @@ export const createModal = (
     setModalY(currentY);
   };
 
-  const stackEntry = { destroy: () => {} };
+  const stackEntry: ModalStackEntry = {
+    destroy: () => {},
+    historyId: id,
+    historyPath: location.pathname + location.search,
+  };
   pushModal(stackEntry);
+  router.createMatchListener(
+    "/*",
+    () => {
+      const currentModalIndex = modalStack.indexOf(stackEntry);
+      const targetModalIndex = modalStack.findIndex(
+        (entry) => entry.historyId === location.hash,
+      );
+      if (targetModalIndex >= currentModalIndex) return;
+      abortController.abort();
+    },
+    { signal, always: true },
+  );
 
   let touchStarted = false;
   window.addEventListener(
@@ -778,6 +857,25 @@ export const createModal = (
     if (destroyed) return;
     destroyed = true;
 
+    const wasTopModal = isTopModal(stackEntry);
+    const isCurrentHistoryEntry = location.hash === id;
+    if (wasTopModal && isCurrentHistoryEntry) {
+      pendingModalHistoryBacks.add(id);
+      queueMicrotask(() => {
+        if (!pendingModalHistoryBacks.delete(id)) return;
+        if (location.hash !== id) return;
+        const parentHistoryId = modalStack.at(-1)?.historyId;
+        const nextHistoryUrl =
+          location.pathname + location.search + (parentHistoryId ?? "");
+        router.navigate(nextHistoryUrl, { replace: true });
+        if (parentHistoryId) {
+          queueMicrotask(() => {
+            syntheticParentHistoryUrl = nextHistoryUrl;
+          });
+        }
+      });
+    }
+
     if (initialPositionRaf !== null) {
       cancelAnimationFrame(initialPositionRaf);
       initialPositionRaf = null;
@@ -789,6 +887,17 @@ export const createModal = (
     cancelInertia();
     restoreFooter();
     popModal(stackEntry);
+    if (
+      wasTopModal &&
+      !isCurrentHistoryEntry &&
+      location.pathname + location.search === stackEntry.historyPath
+    ) {
+      const parentHistoryId = modalStack.at(-1)?.historyId;
+      const nextHistoryUrl =
+        location.pathname + location.search + (parentHistoryId ?? "");
+      history.pushState(history.state, "", nextHistoryUrl);
+      syntheticParentHistoryUrl = parentHistoryId ? nextHistoryUrl : null;
+    }
 
     const backdropAnim = backdrop.animate(
       { background: "rgba(0, 0, 0, 0)" },

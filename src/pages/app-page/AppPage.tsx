@@ -268,6 +268,10 @@ const createAppPage = () => {
 
   handlePostPopup(signal);
 
+  router.navigate(location.pathname + location.search, {
+    replace: true,
+  });
+
   router.beforeNavigate((event) => {
     const postMatched = router.match<{ postId: string }>(
       `/p/:postId`,

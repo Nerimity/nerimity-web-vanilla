@@ -1,6 +1,7 @@
 import { cdnUrl } from "../../config";
 import { closestFromEvent } from "../../utils/dom";
 import { portalElement } from "../../utils/portal";
+import { router } from "../../utils/router";
 import { transitionViewIfSupported } from "../../utils/viewTransition";
 import { createLinkWarnModal } from "../modals/LinkWarnModal";
 import { Button } from "./button";
@@ -34,6 +35,8 @@ const createImagePreviewModal = (opts: {
   imageEl?: HTMLImageElement;
   hideActions?: boolean;
 }) => {
+  router.navigate("#image-preview");
+
   const toggleViewTransitionName = (state: boolean) => {
     if (!opts.imageEl) return;
     (opts.imageEl.style as any)["view-transition-name"] = state
@@ -45,11 +48,32 @@ const createImagePreviewModal = (opts: {
 
   const abortController = new AbortController();
   const { signal } = abortController;
+  let wasClosedByPopstate = false;
+
+  window.addEventListener(
+    "popstate",
+    () => {
+      wasClosedByPopstate = true;
+      queueMicrotask(() => {
+        wasClosedByPopstate = false;
+      });
+    },
+    { signal },
+  );
 
   const url = new URL(opts.src);
   if (url.href.startsWith(cdnUrl)) {
     url.search = "";
   }
+
+  router.createMatchListener(
+    "/*",
+    () => {
+      if (location.hash === "#image-preview") return;
+      abortController.abort();
+    },
+    { signal, always: true },
+  );
 
   const el = (
     <div class={style.bg}>
@@ -86,6 +110,23 @@ const createImagePreviewModal = (opts: {
   abortController.signal.addEventListener(
     "abort",
     () => {
+      if (wasClosedByPopstate) {
+        window.addEventListener(
+          "popstate",
+          () => {
+            if (location.hash !== "#image-preview") return;
+            router.navigate(location.pathname + location.search, {
+              replace: true,
+            });
+          },
+          { once: true },
+        );
+        history.forward();
+      } else if (location.hash === "#image-preview") {
+        router.navigate(location.pathname + location.search, {
+          replace: true,
+        });
+      }
       transitionViewIfSupported(() => {
         toggleViewTransitionName(true);
         setTimeout(() => {

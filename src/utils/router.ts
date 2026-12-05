@@ -258,7 +258,9 @@ const createRouter = () => {
     window.addEventListener("navigate", checkMatch, { signal: opts.signal });
   };
   window.addEventListener("popstate", () => {
-    window.dispatchEvent(new Event("navigate"));
+    queueMicrotask(() => {
+      window.dispatchEvent(new Event("navigate"));
+    });
   });
 
   return {

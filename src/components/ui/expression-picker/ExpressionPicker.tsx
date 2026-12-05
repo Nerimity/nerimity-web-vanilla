@@ -6,6 +6,7 @@ import { closestFromEvent } from "../../../utils/dom";
 import type { CustomEmoji, EmojiData } from "../../../utils/emojis";
 import { storeEmitter } from "../../../utils/EventEmitter";
 import { portalElement } from "../../../utils/portal";
+import { router } from "../../../utils/router";
 import { Button } from "../button";
 import { createEmojiPicker } from "./EmojiPicker";
 import { createGifPicker } from "./GifPicker";
@@ -45,6 +46,18 @@ export const _createExpressionPicker = (props: ExpressionPickerProps) => {
   let tabs = props.tabs || ["GIFs", "emojis"];
   let currentTab = props.defaultTab || "emojis";
   const abortController = new AbortController();
+  const { signal } = abortController;
+
+  router.navigate("#expression-picker");
+
+  router.createMatchListener(
+    "/*",
+    () => {
+      if (location.hash === "#expression-picker") return;
+      abortController.abort();
+    },
+    { signal, always: true },
+  );
 
   let currentPage: {
     abortController: AbortController;
@@ -179,6 +192,15 @@ export const _createExpressionPicker = (props: ExpressionPickerProps) => {
   abortController.signal.addEventListener(
     "abort",
     () => {
+      requestAnimationFrame(() => {
+        history.forward();
+        requestAnimationFrame(() => {
+          router.navigate(location.pathname + location.search, {
+            replace: true,
+          });
+        });
+      });
+
       const app = document.getElementById("app")!;
       app.style.height = "";
       el.remove();
