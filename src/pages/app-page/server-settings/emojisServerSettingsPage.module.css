@@ -1,0 +1,28 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.emojiDetails > span {
+  display: inline-flex;
+  align-items: center;
+}
+
+.emojiDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.emojiCreatedBy {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.input {
+  border: none;
+  color: var(--text-color);
+  background-color: transparent;
+  font-weight: bold;
+}

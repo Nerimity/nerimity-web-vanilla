@@ -4,6 +4,7 @@ import type { CropPoints } from "../../../components/ui/ImageCropModal";
 import * as auditLogsServerSettingsPage from "./auditLogsServerSettingsPage";
 import * as channelServerSettingsPage from "./channelServerSettingsPage";
 import * as channelsServerSettingsPage from "./channelsServerSettingsPage";
+import * as emojisServerSettingsPage from "./emojisServerSettingsPage";
 import * as generalServerSettingsPage from "./generalServerSettingsPage";
 import * as inviteSettingsPage from "./inviteSettingsPage";
 import * as roleServerSettingsPage from "./roleServerSettingsPage";
@@ -97,6 +98,13 @@ export const ServerSettings: ServerSetting[] = [
         };
       },
     },
+  },
+  {
+    id: "emojis",
+    icon: "face",
+    name: () => t`Emojis`,
+    path: "/emojis",
+    load: emojisServerSettingsPage,
   },
   {
     id: "channel",

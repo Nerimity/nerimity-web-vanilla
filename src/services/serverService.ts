@@ -527,3 +527,19 @@ export async function removeAnswerWelcomeQuestion(
     useToken: true,
   });
 }
+
+export interface GetServerEmojisResponse {
+  gif: boolean;
+  id: string;
+  name: string;
+  serverId: string;
+  uploadedBy: RawUser;
+  uploadedById: string;
+  webp: boolean;
+}
+export function getServerEmojis(serverId: string) {
+  return request<GetServerEmojisResponse[]>(`/servers/${serverId}/emojis`, {
+    method: "GET",
+    useToken: true,
+  });
+}
