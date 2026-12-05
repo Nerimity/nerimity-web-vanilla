@@ -56,7 +56,6 @@ const createImagePreviewModal = (opts: {
     "/*",
     () => {
       if (location.hash === "#image-picker") return;
-      console.log("hm");
       goForwardAndSyncRoute();
       abortController.abort();
     },
