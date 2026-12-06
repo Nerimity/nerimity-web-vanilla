@@ -23,10 +23,8 @@ type ModalAnchor =
 
 type ModalStackEntry = {
   destroy: () => void;
-  historyId: string;
 };
 const modalStack: ModalStackEntry[] = [];
-const pendingModalHistoryBacks = new Set<string>();
 const pushModal = (entry: ModalStackEntry) => modalStack.push(entry);
 const popModal = (entry: ModalStackEntry) => {
   const idx = modalStack.lastIndexOf(entry);
@@ -34,29 +32,6 @@ const popModal = (entry: ModalStackEntry) => {
 };
 const isTopModal = (entry: { destroy: () => void }) =>
   modalStack[modalStack.length - 1] === entry;
-
-window.addEventListener(
-  "popstate",
-  () => {
-    const activeModalId = modalStack.at(-1)?.historyId ?? "";
-    if (
-      !location.hash.startsWith("#modal") ||
-      modalStack.some((entry) => entry.historyId === location.hash)
-    ) {
-      return;
-    }
-
-    history.replaceState(
-      history.state,
-      "",
-      location.pathname +
-        location.search +
-        activeModalId,
-    );
-    window.dispatchEvent(new Event("navigate"));
-  },
-  { capture: true },
-);
 
 const Root = (props: {
   children: any;
@@ -125,13 +100,7 @@ const Header = (props: {
         {props.icon && <Icon class={style.icon} name={props.icon} />}
         <span class={style.label}>{props.label}</span>
       </div>
-      <Button
-        class={style.closeButton}
-        data-action="close"
-        icon="close"
-        hoverBorder
-        alert
-      />
+      <Button class={style.closeButton} icon="close" hoverBorder alert />
     </div>
   );
 };
@@ -181,15 +150,6 @@ export const createModal = (
   const disableGestureClose = modal.dataset.disableGestureClose === "true";
   const startsFullHeight = modal.dataset.initialFullHeight === "true";
   const alwaysOpenFully = modal.dataset.fullHeight === "true";
-
-  const id = "#modal" + Math.random().toString(36).substring(2, 10);
-
-  const replacesClosingModal = pendingModalHistoryBacks.delete(location.hash);
-  const replacesHistory = replacesClosingModal;
-  router.navigate(
-    id,
-    replacesHistory ? { replace: true } : undefined,
-  );
 
   if (footerOriginalParent && footerElement) {
     footerOriginalParent.insertBefore(footerPlaceholder, footerElement);
@@ -365,21 +325,8 @@ export const createModal = (
 
   const stackEntry: ModalStackEntry = {
     destroy: () => {},
-    historyId: id,
   };
   pushModal(stackEntry);
-  router.createMatchListener(
-    "/*",
-    () => {
-      const currentModalIndex = modalStack.indexOf(stackEntry);
-      const targetModalIndex = modalStack.findIndex(
-        (entry) => entry.historyId === location.hash,
-      );
-      if (targetModalIndex >= currentModalIndex) return;
-      abortController.abort();
-    },
-    { signal, always: true },
-  );
 
   let touchStarted = false;
   window.addEventListener(
@@ -829,19 +776,6 @@ export const createModal = (
   const destroy = () => {
     if (destroyed) return;
     destroyed = true;
-
-    const wasTopModal = isTopModal(stackEntry);
-    const isCurrentHistoryEntry = location.hash === id;
-    if (wasTopModal && isCurrentHistoryEntry) {
-      pendingModalHistoryBacks.add(id);
-      queueMicrotask(() => {
-        if (!pendingModalHistoryBacks.delete(id)) {
-          return;
-        }
-        if (location.hash !== id) return;
-        history.back();
-      });
-    }
 
     if (initialPositionRaf !== null) {
       cancelAnimationFrame(initialPositionRaf);
