@@ -4,30 +4,40 @@ import { alert } from "./ui/modal";
 
 export const createFileInput = (opts: {
   signal: AbortSignal;
-  onChange: (file?: File) => void;
+  onChange: (files?: File[]) => void;
   imageOnly?: boolean;
   maxSize?: number;
+  multiple?: boolean;
 }) => {
   let input = document.createElement("input");
   input.type = "file";
   if (opts.imageOnly) {
     input.accept = "image/gif, image/webp, image/png, image/jpeg, image/avif";
   }
+  if (opts.multiple) {
+    input.multiple = true;
+  }
 
   input.addEventListener(
     "change",
     (event) => {
       const target = event.target as HTMLInputElement;
-      const file = target.files?.[0];
-
-      if (file && opts.maxSize && file?.size > opts.maxSize) {
-        alert({
-          message: t`Maximum file size allowed is ${ph({ size: opts.maxSize / (1024 * 1024) })} MB`,
-        });
-      } else {
-        opts.onChange(file);
+      const files = target.files;
+      if (!files || files.length === 0) {
+        opts.onChange(undefined);
+        return;
       }
 
+      for (let i = 0; i < files.length; i++) {
+        let file = files[i];
+        if (file && opts.maxSize && file?.size > opts.maxSize) {
+          alert({
+            message: t`Maximum file size allowed is ${ph({ size: opts.maxSize / (1024 * 1024) })} MB`,
+          });
+        }
+      }
+
+      opts.onChange(Array.from(files));
       target.value = "";
     },
     { signal: opts.signal },

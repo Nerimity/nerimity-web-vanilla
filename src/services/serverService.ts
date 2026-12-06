@@ -3,6 +3,7 @@ import type {
   ChannelType,
   RawBotCommand,
   RawChannel,
+  RawCustomEmoji,
   RawExploreItem,
   RawMessage,
   RawServer,
@@ -540,6 +541,34 @@ export interface GetServerEmojisResponse {
 export function getServerEmojis(serverId: string) {
   return request<GetServerEmojisResponse[]>(`/servers/${serverId}/emojis`, {
     method: "GET",
+    useToken: true,
+  });
+}
+
+export async function addEmoji(serverId: string, fileId: string, name: string) {
+  return request<RawCustomEmoji>(`/servers/${serverId}/emojis`, {
+    method: "POST",
+    body: { fileId, name },
+    useToken: true,
+  });
+}
+
+export async function deleteEmoji(serverId: string, emojiId: string) {
+  return request(`/servers/${serverId}/emojis/${emojiId}`, {
+    method: "DELETE",
+    text: true,
+    useToken: true,
+  });
+}
+
+export async function updateEmoji(
+  serverId: string,
+  emojiId: string,
+  name: string,
+) {
+  return request<RawCustomEmoji>(`/servers/${serverId}/emojis/${emojiId}`, {
+    method: "POST",
+    body: { name },
     useToken: true,
   });
 }

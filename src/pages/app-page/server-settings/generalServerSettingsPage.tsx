@@ -285,7 +285,8 @@ const generalServerSettingsPage = (context: ServerSettingsContext) => {
     signal,
     imageOnly: true,
     maxSize: MAX_IMAGE_UPLOAD_SIZE,
-    async onChange(file) {
+    async onChange(files) {
+      let file = files?.[0];
       const url = file && (await fileToDataUrl(file));
       updateHandler.changeValue(fileInputType!, url ? { file, url } : null);
 

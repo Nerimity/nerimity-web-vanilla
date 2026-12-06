@@ -381,7 +381,8 @@ const accountSettingsPage = (context: SettingsContext) => {
     signal,
     imageOnly: true,
     maxSize: MAX_IMAGE_UPLOAD_SIZE,
-    async onChange(file) {
+    async onChange(files) {
+      const file = files?.[0];
       const url = file && (await fileToDataUrl(file));
       updateHandler.changeValue(fileInputType!, url ? { file, url } : null);
 

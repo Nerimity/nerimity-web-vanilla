@@ -516,10 +516,10 @@ const PostInputArea = (props: {
 
   const fileInput = createFileInput({
     signal: props.signal,
-    onChange: (file) => {
-      if (!file) return;
-      inputFile = file;
-      handleFileInput(file);
+    onChange: (files) => {
+      if (!files?.[0]) return;
+      inputFile = files[0];
+      handleFileInput(inputFile);
     },
     imageOnly: true,
     maxSize: MAX_IMAGE_UPLOAD_SIZE,

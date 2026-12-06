@@ -123,8 +123,8 @@ export const createChatbar = () => {
   };
   updateCancelButton();
 
-  const handleFileInput = (file?: File) => {
-    channelStore.updateAttachment(channelStore.currentChannelId!, file);
+  const handleFileInput = (files?: File[]) => {
+    channelStore.updateAttachment(channelStore.currentChannelId!, files?.[0]);
   };
 
   const fileInput = createFileInput({

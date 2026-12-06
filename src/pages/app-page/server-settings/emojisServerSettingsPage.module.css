@@ -11,13 +11,16 @@
 
 .emojiDetails {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 4px;
 }
 .emojiCreatedBy {
   display: flex;
   align-items: center;
-  gap: 4px;
+  opacity: 0.6;
+  font-size: 12px;
+  gap: 6px;
 }
 
 .input {
