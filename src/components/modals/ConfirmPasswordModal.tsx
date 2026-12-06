@@ -131,7 +131,7 @@ export const createConfirmPasswordModal = (opts: {
 
         return;
       }
-      if (button.dataset.action === "close") {
+      if (["close", "modal-close"].includes(button.dataset.action!)) {
         opts.onConfirm();
       }
 

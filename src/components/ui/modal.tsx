@@ -100,7 +100,13 @@ const Header = (props: {
         {props.icon && <Icon class={style.icon} name={props.icon} />}
         <span class={style.label}>{props.label}</span>
       </div>
-      <Button class={style.closeButton} icon="close" hoverBorder alert />
+      <Button
+        data-action="modal-close"
+        class={style.closeButton}
+        icon="close"
+        hoverBorder
+        alert
+      />
     </div>
   );
 };
