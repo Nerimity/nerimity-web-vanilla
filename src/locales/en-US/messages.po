@@ -7,7 +7,7 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en-US\n"
 
-#: src/components/FileInput.tsx:25
+#: src/components/FileInput.tsx:35
 msgid "Maximum file size allowed is {size} MB"
 msgstr "Maximum file size allowed is {size} MB"
 
@@ -44,7 +44,7 @@ msgstr "Success"
 #: src/components/appHeader.tsx:44
 #: src/components/miniProfile.tsx:351
 #: src/components/sidebar.tsx:869
-#: src/pages/app-page/settings/Settings.ts:56
+#: src/pages/app-page/settings/Settings.ts:57
 #: src/pages/app-page/settings/accountSettingsPage.tsx:204
 msgid "Profile"
 msgstr "Profile"
@@ -66,7 +66,7 @@ msgstr "Mark Read"
 #: src/components/context-menus/ChannelContextMenu.tsx:140
 #: src/components/context-menus/ServerContextMenu.tsx:158
 #: src/pages/app-page/createHomePane.tsx:232
-#: src/pages/app-page/settings/Settings.ts:77
+#: src/pages/app-page/settings/Settings.ts:78
 msgid "Notifications"
 msgstr "Notifications"
 
@@ -205,7 +205,7 @@ msgid "Delete Post"
 msgstr "Delete Post"
 
 #: src/components/context-menus/ServerContextMenu.tsx:153
-#: src/pages/app-page/server-settings/ServerSettings.ts:113
+#: src/pages/app-page/server-settings/ServerSettings.ts:121
 #: src/pages/app-page/server-settings/inviteSettingsPage.tsx:78
 msgid "Invites"
 msgstr "Invites"
@@ -236,7 +236,7 @@ msgid "View Profile"
 msgstr "View Profile"
 
 #: src/components/context-menus/UserContextMenu.tsx:202
-#: src/components/drawer-left/inboxDrawer.tsx:450
+#: src/components/drawer-left/inboxDrawer.tsx:451
 #: src/components/miniProfile.tsx:334
 #: src/components/miniProfile.tsx:358
 #: src/pages/app-page/profile-pane/createProfilePane.tsx:264
@@ -350,31 +350,31 @@ msgstr "Password not provided."
 msgid "Transferring..."
 msgstr "Transferring..."
 
-#: src/components/drawer-left/inboxDrawer.tsx:264
+#: src/components/drawer-left/inboxDrawer.tsx:265
 msgid "Blocked"
 msgstr "Blocked"
 
-#: src/components/drawer-left/inboxDrawer.tsx:344
+#: src/components/drawer-left/inboxDrawer.tsx:345
 msgid "Requests ~ {count}"
 msgstr "Requests ~ {count}"
 
-#: src/components/drawer-left/inboxDrawer.tsx:347
+#: src/components/drawer-left/inboxDrawer.tsx:348
 msgid "Online ~ {count}"
 msgstr "Online ~ {count}"
 
-#: src/components/drawer-left/inboxDrawer.tsx:350
+#: src/components/drawer-left/inboxDrawer.tsx:351
 msgid "Offline ~ {count}"
 msgstr "Offline ~ {count}"
 
-#: src/components/drawer-left/inboxDrawer.tsx:423
+#: src/components/drawer-left/inboxDrawer.tsx:424
 msgid "Inbox"
 msgstr "Inbox"
 
-#: src/components/drawer-left/inboxDrawer.tsx:429
+#: src/components/drawer-left/inboxDrawer.tsx:430
 msgid "Friends"
 msgstr "Friends"
 
-#: src/components/drawer-left/inboxDrawer.tsx:446
+#: src/components/drawer-left/inboxDrawer.tsx:447
 #: src/components/message-pane/RemindersModal.tsx:216
 #: src/utils/sounds.ts:42
 msgid "Reminders"
@@ -609,7 +609,7 @@ msgid "Mentions everyone."
 msgstr "Mentions everyone."
 
 #: src/components/message-pane/inputSuggestions.tsx:548
-#: src/pages/app-page/server-settings/ServerSettings.ts:80
+#: src/pages/app-page/server-settings/ServerSettings.ts:81
 msgid "Role"
 msgstr "Role"
 
@@ -719,7 +719,7 @@ msgstr "Logout"
 
 #: src/components/miniProfile.tsx:384
 #: src/pages/app-page/createServerMembersPane.tsx:120
-#: src/pages/app-page/server-settings/ServerSettings.ts:64
+#: src/pages/app-page/server-settings/ServerSettings.ts:65
 msgid "Roles"
 msgstr "Roles"
 
@@ -888,20 +888,20 @@ msgid "Code Sent!"
 msgstr "Code Sent!"
 
 #: src/components/modals/ConfirmEmailModal.tsx:144
-#: src/components/modals/ConfirmPasswordModal.tsx:59
+#: src/components/modals/ConfirmPasswordModal.tsx:62
 msgid "Don't Confirm"
 msgstr "Don't Confirm"
 
 #: src/components/modals/ConfirmEmailModal.tsx:151
 #: src/components/modals/ConfirmEmailModal.tsx:167
-#: src/components/modals/ConfirmPasswordModal.tsx:63
-#: src/components/modals/ConfirmPasswordModal.tsx:151
+#: src/components/modals/ConfirmPasswordModal.tsx:69
+#: src/components/modals/ConfirmPasswordModal.tsx:160
 #: src/components/modals/TimeModal.tsx:66
 msgid "Confirm"
 msgstr "Confirm"
 
 #: src/components/modals/ConfirmEmailModal.tsx:164
-#: src/components/modals/ConfirmPasswordModal.tsx:124
+#: src/components/modals/ConfirmPasswordModal.tsx:130
 msgid "Confirming..."
 msgstr "Confirming..."
 
@@ -1348,11 +1348,12 @@ msgstr "Search Emojis..."
 msgid "Recent Emojis"
 msgstr "Recent Emojis"
 
-#: src/components/ui/expression-picker/ExpressionPicker.tsx:82
+#: src/components/ui/expression-picker/ExpressionPicker.tsx:95
 msgid "GIFs"
 msgstr "GIFs"
 
-#: src/components/ui/expression-picker/ExpressionPicker.tsx:91
+#: src/components/ui/expression-picker/ExpressionPicker.tsx:104
+#: src/pages/app-page/server-settings/ServerSettings.ts:105
 msgid "Emojis"
 msgstr "Emojis"
 
@@ -1364,7 +1365,7 @@ msgstr "Search {platform}..."
 msgid "Favorites"
 msgstr "Favorites"
 
-#: src/components/ui/modal.tsx:866
+#: src/components/ui/modal.tsx:876
 msgid "Understood"
 msgstr "Understood"
 
@@ -1372,11 +1373,11 @@ msgstr "Understood"
 msgid "Last online {date}"
 msgstr "Last online {date}"
 
-#: src/pages/Footer.tsx:84
+#: src/pages/Footer.tsx:114
 msgid "Privacy Policy"
 msgstr "Privacy Policy"
 
-#: src/pages/Footer.tsx:85
+#: src/pages/Footer.tsx:115
 msgid "Terms & Conditions"
 msgstr "Terms & Conditions"
 
@@ -1756,7 +1757,7 @@ msgid "Mutual Servers"
 msgstr "Mutual Servers"
 
 #: src/pages/app-page/profile-pane/createProfilePane.tsx:677
-#: src/pages/app-page/settings/Settings.ts:70
+#: src/pages/app-page/settings/Settings.ts:71
 msgid "Badges"
 msgstr "Badges"
 
@@ -1797,20 +1798,20 @@ msgstr "Unfriend"
 msgid "Unfriending..."
 msgstr "Unfriending..."
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:50
+#: src/pages/app-page/server-settings/ServerSettings.ts:51
 #: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:37
 msgid "General"
 msgstr "General"
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:57
+#: src/pages/app-page/server-settings/ServerSettings.ts:58
 msgid "Audit Logs"
 msgstr "Audit Logs"
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:88
+#: src/pages/app-page/server-settings/ServerSettings.ts:89
 msgid "Channels"
 msgstr "Channels"
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:104
+#: src/pages/app-page/server-settings/ServerSettings.ts:112
 msgid "Channel"
 msgstr "Channel"
 
@@ -1934,6 +1935,14 @@ msgstr "Category"
 msgid "{memberSize, plural, =0 {<0>No</0> Members} one {<1>#</1> Member} other {<2>#</2> Members}}"
 msgstr "{memberSize, plural, =0 {<0>No</0> Members} one {<1>#</1> Member} other {<2>#</2> Members}}"
 
+#: src/pages/app-page/server-settings/emojisServerSettingsPage.tsx:110
+msgid "Custom Emojis"
+msgstr "Custom Emojis"
+
+#: src/pages/app-page/server-settings/emojisServerSettingsPage.tsx:111
+msgid "Add Emoji"
+msgstr "Add Emoji"
+
 #: src/pages/app-page/server-settings/generalServerSettingsPage.tsx:28
 #: src/pages/app-page/settings/accountSettingsPage.tsx:32
 msgid "Avatar"
@@ -1945,7 +1954,7 @@ msgid "Banner"
 msgstr "Banner"
 
 #: src/pages/app-page/server-settings/generalServerSettingsPage.tsx:30
-#: src/pages/app-page/server-settings/generalServerSettingsPage.tsx:325
+#: src/pages/app-page/server-settings/generalServerSettingsPage.tsx:326
 msgid "Delete Server"
 msgstr "Delete Server"
 
@@ -2131,18 +2140,22 @@ msgid "Your posts and messages may take weeks to delete."
 msgstr "Your posts and messages may take weeks to delete."
 
 #: src/pages/app-page/settings/InterfaceSettingsPage.tsx:23
+#: src/pages/app-page/settings/languageSettingsPage.tsx:14
 msgid "Time Format"
 msgstr "Time Format"
 
 #: src/pages/app-page/settings/InterfaceSettingsPage.tsx:24
+#: src/pages/app-page/settings/languageSettingsPage.tsx:15
 msgid "12-Hour"
 msgstr "12-Hour"
 
 #: src/pages/app-page/settings/InterfaceSettingsPage.tsx:25
+#: src/pages/app-page/settings/languageSettingsPage.tsx:16
 msgid "24-Hour"
 msgstr "24-Hour"
 
 #: src/pages/app-page/settings/InterfaceSettingsPage.tsx:26
+#: src/pages/app-page/settings/languageSettingsPage.tsx:17
 msgid "Customize Colors"
 msgstr "Customize Colors"
 
@@ -2158,21 +2171,25 @@ msgstr "Export"
 msgid "Import"
 msgstr "Import"
 
-#: src/pages/app-page/settings/Settings.ts:49
+#: src/pages/app-page/settings/Settings.ts:50
 msgid "Account"
 msgstr "Account"
 
-#: src/pages/app-page/settings/Settings.ts:63
+#: src/pages/app-page/settings/Settings.ts:64
 msgid "Sessions"
 msgstr "Sessions"
 
-#: src/pages/app-page/settings/Settings.ts:84
+#: src/pages/app-page/settings/Settings.ts:85
 msgid "Privacy"
 msgstr "Privacy"
 
-#: src/pages/app-page/settings/Settings.ts:91
+#: src/pages/app-page/settings/Settings.ts:92
 msgid "Interface"
 msgstr "Interface"
+
+#: src/pages/app-page/settings/Settings.ts:99
+msgid "Language"
+msgstr "Language"
 
 #: src/pages/app-page/settings/UpdateDMNoticeModal.tsx:24
 msgid "Updating..."
@@ -2188,7 +2205,7 @@ msgid "Tag"
 msgstr "Tag"
 
 #: src/pages/app-page/settings/accountSettingsPage.tsx:35
-#: src/pages/app-page/settings/accountSettingsPage.tsx:418
+#: src/pages/app-page/settings/accountSettingsPage.tsx:419
 msgid "Forgot Password"
 msgstr "Forgot Password"
 
@@ -2216,7 +2233,7 @@ msgstr "Customize your profile bio, colors and more."
 msgid "Permanently delete your account and all associated data."
 msgstr "Permanently delete your account and all associated data."
 
-#: src/pages/app-page/settings/accountSettingsPage.tsx:419
+#: src/pages/app-page/settings/accountSettingsPage.tsx:420
 msgid "Email Sent. Please check your email to reset your password."
 msgstr "Email Sent. Please check your email to reset your password."
 
