@@ -87,6 +87,29 @@ export const banServerMember = async (opts: {
     },
   });
 };
+export const unBanServerMember = async (opts: {
+  serverId: string;
+  userId: string;
+}) => {
+  return request(`/servers/${opts.serverId}/bans/${opts.userId}`, {
+    useToken: true,
+    method: "DELETE",
+  });
+};
+
+export interface Ban {
+  serverId: string;
+  user: RawUser;
+  reason?: boolean;
+  bannedAt: number;
+}
+
+export const getServerBans = async (opts: { serverId: string }) => {
+  return request<Ban[]>(`/servers/${opts.serverId}/bans`, {
+    useToken: true,
+    method: "GET",
+  });
+};
 
 export const updateServerMember = async (opts: {
   serverId: string;

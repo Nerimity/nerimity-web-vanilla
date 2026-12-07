@@ -2,6 +2,7 @@ import { t } from "@lingui/core/macro";
 
 import type { CropPoints } from "../../../components/ui/ImageCropModal";
 import * as auditLogsServerSettingsPage from "./auditLogsServerSettingsPage";
+import * as bansServerSettingsPage from "./bansServerSettingsPage";
 import * as channelServerSettingsPage from "./channelServerSettingsPage";
 import * as channelsServerSettingsPage from "./channelsServerSettingsPage";
 import * as emojisServerSettingsPage from "./emojisServerSettingsPage";
@@ -105,6 +106,13 @@ export const ServerSettings: ServerSetting[] = [
     name: () => t`Emojis`,
     path: "/emojis",
     load: emojisServerSettingsPage,
+  },
+  {
+    id: "bans",
+    icon: "block",
+    name: () => t`Bans`,
+    path: "/bans",
+    load: bansServerSettingsPage,
   },
   {
     id: "channel",

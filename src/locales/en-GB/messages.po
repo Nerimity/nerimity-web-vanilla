@@ -205,7 +205,7 @@ msgid "Delete Post"
 msgstr ""
 
 #: src/components/context-menus/ServerContextMenu.tsx:153
-#: src/pages/app-page/server-settings/ServerSettings.ts:121
+#: src/pages/app-page/server-settings/ServerSettings.ts:129
 #: src/pages/app-page/server-settings/inviteSettingsPage.tsx:78
 msgid "Invites"
 msgstr ""
@@ -609,7 +609,7 @@ msgid "Mentions everyone."
 msgstr ""
 
 #: src/components/message-pane/inputSuggestions.tsx:548
-#: src/pages/app-page/server-settings/ServerSettings.ts:81
+#: src/pages/app-page/server-settings/ServerSettings.ts:82
 msgid "Role"
 msgstr ""
 
@@ -719,7 +719,7 @@ msgstr ""
 
 #: src/components/miniProfile.tsx:384
 #: src/pages/app-page/createServerMembersPane.tsx:120
-#: src/pages/app-page/server-settings/ServerSettings.ts:65
+#: src/pages/app-page/server-settings/ServerSettings.ts:66
 msgid "Roles"
 msgstr ""
 
@@ -1198,6 +1198,7 @@ msgstr ""
 
 #: src/components/modals/createAuthErrorModal.tsx:105
 #: src/components/modals/createWarnModal.tsx:41
+#: src/pages/app-page/server-settings/bansServerSettingsPage.tsx:123
 msgid "<0>Reason: </0><1>{reason}</1>"
 msgstr ""
 
@@ -1353,7 +1354,7 @@ msgid "GIFs"
 msgstr ""
 
 #: src/components/ui/expression-picker/ExpressionPicker.tsx:104
-#: src/pages/app-page/server-settings/ServerSettings.ts:105
+#: src/pages/app-page/server-settings/ServerSettings.ts:106
 msgid "Emojis"
 msgstr ""
 
@@ -1798,20 +1799,24 @@ msgstr ""
 msgid "Unfriending..."
 msgstr ""
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:51
+#: src/pages/app-page/server-settings/ServerSettings.ts:52
 #: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:37
 msgid "General"
 msgstr ""
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:58
+#: src/pages/app-page/server-settings/ServerSettings.ts:59
 msgid "Audit Logs"
 msgstr ""
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:89
+#: src/pages/app-page/server-settings/ServerSettings.ts:90
 msgid "Channels"
 msgstr ""
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:112
+#: src/pages/app-page/server-settings/ServerSettings.ts:113
+msgid "Bans"
+msgstr ""
+
+#: src/pages/app-page/server-settings/ServerSettings.ts:120
 msgid "Channel"
 msgstr ""
 
@@ -1857,6 +1862,31 @@ msgstr ""
 
 #: src/pages/app-page/server-settings/auditLogsServerSettingsPage.tsx:361
 msgid "<0><1>{username}</1></0> updated <2><3>{updatedUsername}</3></2>'s profile"
+msgstr ""
+
+#: src/pages/app-page/server-settings/bansServerSettingsPage.tsx:72
+msgid "Are you sure you would like to unban {username}"
+msgstr ""
+
+#: src/pages/app-page/server-settings/bansServerSettingsPage.tsx:73
+#: src/pages/app-page/server-settings/bansServerSettingsPage.tsx:136
+msgid "Unban"
+msgstr ""
+
+#: src/pages/app-page/server-settings/bansServerSettingsPage.tsx:74
+msgid "Don't Unban"
+msgstr ""
+
+#: src/pages/app-page/server-settings/bansServerSettingsPage.tsx:75
+msgid "Unbanning..."
+msgstr ""
+
+#: src/pages/app-page/server-settings/bansServerSettingsPage.tsx:76
+msgid "Unban User"
+msgstr ""
+
+#: src/pages/app-page/server-settings/bansServerSettingsPage.tsx:130
+msgid "<0>Banned At: </0><1>{bannedAt}</1>"
 msgstr ""
 
 #: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:38

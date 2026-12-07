@@ -1,0 +1,19 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.details > span {
+  display: inline-flex;
+  align-items: center;
+}
+
+.details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.dim {
+  opacity: 0.6;
+}
