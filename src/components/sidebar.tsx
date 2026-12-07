@@ -387,6 +387,10 @@ const FolderItem = ({
   const hasNotifications = !!folder.serverIds.find((id) => notifications[id]);
 
   const arr = Array(4).fill(undefined);
+  const previewServers = folder.serverIds
+    .map((id) => serverStore.servers.get(id))
+    .filter((server): server is Server => !!server)
+    .slice(0, arr.length);
 
   const opened = openedFolderIds.has(folder.id);
 
@@ -424,10 +428,8 @@ const FolderItem = ({
       >
         {!opened ? (
           arr.map((_, i) => {
-            const id = folder.serverIds[i];
-            if (!id) return <div class={style.placeholder} />;
-            const server = serverStore.servers.get(id);
-            if (!server) return null;
+            const server = previewServers[i];
+            if (!server) return <div class={style.placeholder} />;
             return <Avatar size={24} server={server} imgClass="avatar" />;
           })
         ) : (
