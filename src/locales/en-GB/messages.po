@@ -43,7 +43,7 @@ msgstr ""
 
 #: src/components/appHeader.tsx:44
 #: src/components/miniProfile.tsx:351
-#: src/components/sidebar.tsx:869
+#: src/components/sidebar.tsx:871
 #: src/pages/app-page/settings/Settings.ts:57
 #: src/pages/app-page/settings/accountSettingsPage.tsx:204
 msgid "Profile"
@@ -54,7 +54,7 @@ msgid "Explore"
 msgstr ""
 
 #: src/components/appHeader.tsx:48
-#: src/components/sidebar.tsx:1014
+#: src/components/sidebar.tsx:1016
 msgid "Home"
 msgstr ""
 
@@ -75,7 +75,7 @@ msgstr ""
 #: src/components/miniProfile.tsx:364
 #: src/components/server-settings/createServerSettingsDrawer.tsx:21
 #: src/components/settings/createSettingsDrawer.tsx:16
-#: src/components/sidebar.tsx:899
+#: src/components/sidebar.tsx:901
 msgid "Settings"
 msgstr ""
 
