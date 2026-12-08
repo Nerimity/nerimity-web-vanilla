@@ -34,7 +34,7 @@ const noticeType = () => ({
 
 interface NoticeProps {
   type: keyof ReturnType<typeof noticeType>;
-  description?: string | string[];
+  description?: any | any[];
   title?: string;
   icon?: string;
 }

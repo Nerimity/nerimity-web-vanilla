@@ -8,6 +8,7 @@ import * as channelsServerSettingsPage from "./channelsServerSettingsPage";
 import * as emojisServerSettingsPage from "./emojisServerSettingsPage";
 import * as generalServerSettingsPage from "./generalServerSettingsPage";
 import * as inviteSettingsPage from "./inviteSettingsPage";
+import * as publishServerSettingsPage from "./publishServerSettingsPage";
 import * as roleServerSettingsPage from "./roleServerSettingsPage";
 import * as rolesServerSettingsPage from "./rolesServerSettingsPage";
 
@@ -129,5 +130,12 @@ export const ServerSettings: ServerSetting[] = [
     name: () => t`Invites`,
     path: "/invites",
     load: inviteSettingsPage,
+  },
+  {
+    id: "publish",
+    icon: "globe",
+    name: () => t`Publish Server`,
+    path: "/publish",
+    load: publishServerSettingsPage,
   },
 ];

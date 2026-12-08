@@ -33,6 +33,29 @@ export const getExploreItems = async (opts: getExploreItemsOpts) => {
   });
 };
 
+export const getExploreServerItem = async (serverId: string) => {
+  return request<RawExploreItem>(`/explore/servers/${serverId}`, {
+    useToken: true,
+    method: "GET",
+  });
+};
+export const updateExploreServer = async (
+  serverId: string,
+  description: string,
+) => {
+  return request<RawExploreItem>(`/explore/servers/${serverId}`, {
+    useToken: true,
+    method: "POST",
+    body: { description },
+  });
+};
+export const deleteExploreItem = async (id: string) => {
+  return request(`/explore/${id}`, {
+    useToken: true,
+    method: "DELETE",
+  });
+};
+
 export interface ExploreTheme {
   name: string;
   colors: Record<string, string>;

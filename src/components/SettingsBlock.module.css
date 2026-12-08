@@ -3,15 +3,21 @@
   flex-direction: column;
   gap: 2px;
   .settingsBlock {
-    &:first-child:not(:last-child) {
+    &:nth-child(1 of :not([data-hidden="true"])):nth-last-child(
+        n + 2 of :not([data-hidden="true"])
+      ) {
       border-bottom-right-radius: 0;
       border-bottom-left-radius: 0;
     }
-    &:last-child:not(:first-child) {
+    &:nth-last-child(1 of :not([data-hidden="true"])):nth-child(
+        n + 2 of :not([data-hidden="true"])
+      ) {
       border-top-left-radius: 0;
       border-top-right-radius: 0;
     }
-    &:not(:first-child):not(:last-child) {
+    &:nth-child(n + 2 of :not([data-hidden="true"])):nth-last-child(
+        n + 2 of :not([data-hidden="true"])
+      ) {
       border-radius: 0;
     }
   }
@@ -25,6 +31,11 @@
   min-height: 62px;
   padding: 12px;
   border-radius: var(--radius-16);
+
+  &[data-hidden="true"] {
+    display: none;
+    border-radius: 0;
+  }
 
   color: var(--text-color);
   background-color: var(--surface-raised-bg);

@@ -70,7 +70,7 @@ export class Server {
     this.verified = data.verified;
     this.clan = data.clan;
 
-    if (data._count.welcomeQuestions) {
+    if (data._count?.welcomeQuestions) {
       this.customizePage = true;
     }
   }

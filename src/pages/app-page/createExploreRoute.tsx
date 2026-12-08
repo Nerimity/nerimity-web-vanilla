@@ -3,6 +3,7 @@ import { Plural, Trans } from "@trans";
 
 import { Banner } from "../../components/Banner";
 import { Icon } from "../../components/icon";
+import { Markup } from "../../components/markup/markup";
 import { createBotInviteModalLazy } from "../../components/modals/LazyBotInviteModal";
 import { Notice } from "../../components/Notice";
 import { ServerClanItem } from "../../components/serverClanItem";
@@ -114,7 +115,9 @@ const ServerItem = (props: { item: RawExploreItem }) => {
             </Link>
           </Trans>
         </div>
-        <div class={style.description}>{props.item.description}</div>
+        <div class={style.description}>
+          <Markup text={props.item.description} inline />
+        </div>
 
         <div class={style.statsRow}>
           <div class={style.stat}>
@@ -212,7 +215,9 @@ const BotItem = (props: { item: RawExploreItem }) => {
             </Link>
           </Trans>
         </div>
-        <div class={style.description}>{props.item.description}</div>
+        <div class={style.description}>
+          <Markup text={props.item.description} inline />
+        </div>
 
         <div class={style.statsRow}>
           <div class={style.stat}>

@@ -58,7 +58,9 @@ export function createUpdatedHandler<T extends ValueMap>(
     inputContainer: HTMLDivElement,
     key: K,
   ) => {
-    const inputEl = inputContainer.querySelector("input")! as HTMLInputElement;
+    const inputEl = inputContainer.querySelector(
+      "input, textarea",
+    )! as HTMLInputElement;
     handlers.push({ type: "input", el: inputEl, key });
 
     inputEl.addEventListener(
