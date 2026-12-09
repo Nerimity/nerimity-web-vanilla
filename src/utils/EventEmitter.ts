@@ -67,6 +67,7 @@ type StoreEvents = {
   "server:update_role": { roleId: string; serverId: string; hasRole: boolean };
   "server:create_role": ServerRole;
   "server:order_update": void;
+  "server:clan_update": { serverId: string };
   "channel:updated": Channel;
   "channel:created": Channel;
   "server:member_update": {

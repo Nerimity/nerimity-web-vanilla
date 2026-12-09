@@ -4,6 +4,7 @@ import type { CropPoints } from "../../../components/ui/ImageCropModal";
 import * as auditLogsServerSettingsPage from "./auditLogsServerSettingsPage";
 import * as bansServerSettingsPage from "./bansServerSettingsPage";
 import * as channelServerSettingsPage from "./channelServerSettingsPage";
+import * as clanTagServerSettingsPage from "./clanTagServerSettingsPage";
 import * as channelsServerSettingsPage from "./channelsServerSettingsPage";
 import * as emojisServerSettingsPage from "./emojisServerSettingsPage";
 import * as generalServerSettingsPage from "./generalServerSettingsPage";
@@ -137,5 +138,12 @@ export const ServerSettings: ServerSetting[] = [
     name: () => t`Publish Server`,
     path: "/publish",
     load: publishServerSettingsPage,
+  },
+  {
+    id: "clan-tag",
+    icon: "label",
+    name: () => t`Clan Tag`,
+    path: "/clan-tag",
+    load: clanTagServerSettingsPage,
   },
 ];

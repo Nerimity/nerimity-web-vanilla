@@ -34,6 +34,7 @@ import {
   type RawUserActivity,
   type RawUserNotificationSettings,
   type RawUserPresence,
+  type ServerClan,
 } from "../Types";
 import {
   createCustomEmojiLoader,
@@ -77,6 +78,7 @@ const handlers: Record<string, (payload: any) => void> = {
   "server:role_deleted": onServerRoleDeleted,
   "server:channel_deleted": onServerChannelDeleted,
   "server:updated": onServerUpdated,
+  "server:clan_updated": onServerClanUpdated,
   "server:left": onServerLeft,
   "message:reaction_added": onMessageReactionAdded,
   "message:reaction_removed": onMessageReactionRemoved,
@@ -530,6 +532,11 @@ function onServerUpdated(payload: {
   updated: Partial<RawServer>;
 }) {
   serverStore.servers.get(payload.serverId)?.update(payload.updated);
+}
+
+function onServerClanUpdated(payload: { clan: ServerClan; serverId: string }) {
+  serverStore.servers.get(payload.serverId)?.update({ clan: payload.clan });
+  storeEmitter.emit("server:clan_update", { serverId: payload.serverId });
 }
 
 function onMessageReactionAdded(payload: ReactionAddedPayload) {

@@ -65,7 +65,7 @@ live: https://vanilla.nerimity.com
 - [ ] `server:schedule_delete`
 - [ ] `server:remove_schedule_delete`
 
-- [ ] `server:clan_updated`
+- [x] `server:clan_updated`
 
 - [x] `channel:typing`
 - [x] `message:created`

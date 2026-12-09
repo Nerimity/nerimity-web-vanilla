@@ -1,0 +1,12 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+[data-tag-input] {
+  width: 60px;
+  input {
+    text-align: center;
+  }
+}

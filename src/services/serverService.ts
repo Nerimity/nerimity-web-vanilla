@@ -595,3 +595,21 @@ export async function updateEmoji(
     useToken: true,
   });
 }
+
+export async function updateServerClan(
+  serverId: string,
+  tag: string,
+  icon: string,
+) {
+  return request(`/servers/${serverId}/clans`, {
+    method: "POST",
+    body: { tag, icon },
+    useToken: true,
+  });
+}
+export async function removeServerClan(serverId: string) {
+  return request(`/servers/${serverId}/clans`, {
+    method: "DELETE",
+    useToken: true,
+  });
+}

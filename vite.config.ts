@@ -24,6 +24,7 @@ export default defineConfig({
     devRerenderHighlighter(),
     googleFontsLocal({
       icons: [
+        "label",
         "language",
         "contract",
         "groups",
