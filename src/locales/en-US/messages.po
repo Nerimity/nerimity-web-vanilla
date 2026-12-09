@@ -205,7 +205,7 @@ msgid "Delete Post"
 msgstr "Delete Post"
 
 #: src/components/context-menus/ServerContextMenu.tsx:153
-#: src/pages/app-page/server-settings/ServerSettings.ts:130
+#: src/pages/app-page/server-settings/ServerSettings.ts:132
 #: src/pages/app-page/server-settings/inviteSettingsPage.tsx:78
 msgid "Invites"
 msgstr "Invites"
@@ -609,7 +609,7 @@ msgid "Mentions everyone."
 msgstr "Mentions everyone."
 
 #: src/components/message-pane/inputSuggestions.tsx:548
-#: src/pages/app-page/server-settings/ServerSettings.ts:83
+#: src/pages/app-page/server-settings/ServerSettings.ts:85
 msgid "Role"
 msgstr "Role"
 
@@ -719,7 +719,7 @@ msgstr "Logout"
 
 #: src/components/miniProfile.tsx:384
 #: src/pages/app-page/createServerMembersPane.tsx:120
-#: src/pages/app-page/server-settings/ServerSettings.ts:67
+#: src/pages/app-page/server-settings/ServerSettings.ts:69
 msgid "Roles"
 msgstr "Roles"
 
@@ -1354,7 +1354,7 @@ msgid "GIFs"
 msgstr "GIFs"
 
 #: src/components/ui/expression-picker/ExpressionPicker.tsx:104
-#: src/pages/app-page/server-settings/ServerSettings.ts:107
+#: src/pages/app-page/server-settings/ServerSettings.ts:109
 msgid "Emojis"
 msgstr "Emojis"
 
@@ -1799,30 +1799,39 @@ msgstr "Unfriend"
 msgid "Unfriending..."
 msgstr "Unfriending..."
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:53
+#: src/pages/app-page/server-settings/ServerSettings.ts:55
 #: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:37
 msgid "General"
 msgstr "General"
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:60
+#: src/pages/app-page/server-settings/ServerSettings.ts:62
 msgid "Audit Logs"
 msgstr "Audit Logs"
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:91
+#: src/pages/app-page/server-settings/ServerSettings.ts:93
 msgid "Channels"
 msgstr "Channels"
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:114
+#: src/pages/app-page/server-settings/ServerSettings.ts:116
 msgid "Bans"
 msgstr "Bans"
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:121
+#: src/pages/app-page/server-settings/ServerSettings.ts:123
 msgid "Channel"
 msgstr "Channel"
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:137
+#: src/pages/app-page/server-settings/ServerSettings.ts:139
 msgid "Publish Server"
 msgstr "Publish Server"
+
+#: src/pages/app-page/server-settings/ServerSettings.ts:146
+#: src/pages/app-page/settings/profileSettingsPage.tsx:37
+msgid "Clan Tag"
+msgstr "Clan Tag"
+
+#: src/pages/app-page/server-settings/ServerSettings.ts:153
+msgid "Verify"
+msgstr "Verify"
 
 #: src/pages/app-page/server-settings/auditLogsServerSettingsPage.tsx:35
 msgid "Load More"
@@ -1964,6 +1973,23 @@ msgstr "Text Channel"
 #: src/pages/app-page/server-settings/channelsServerSettingsPage.tsx:301
 msgid "Category"
 msgstr "Category"
+
+#: src/pages/app-page/server-settings/clanTagServerSettingsPage.tsx:60
+msgid "Clan Tag is only available for verified servers."
+msgstr "Clan Tag is only available for verified servers."
+
+#: src/pages/app-page/server-settings/clanTagServerSettingsPage.tsx:68
+msgid "Enable Clan Tag"
+msgstr "Enable Clan Tag"
+
+#: src/pages/app-page/server-settings/clanTagServerSettingsPage.tsx:75
+#: src/pages/app-page/settings/accountSettingsPage.tsx:31
+msgid "Tag"
+msgstr "Tag"
+
+#: src/pages/app-page/server-settings/clanTagServerSettingsPage.tsx:84
+msgid "Icon"
+msgstr "Icon"
 
 #: src/pages/app-page/server-settings/createServerSettingsRoute.tsx:33
 msgid "{memberSize, plural, =0 {<0>No</0> Members} one {<1>#</1> Member} other {<2>#</2> Members}}"
@@ -2120,6 +2146,114 @@ msgstr "Create New Role"
 msgid "Create Role"
 msgstr "Create Role"
 
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:23
+msgid "At least 1 month OR supporter badge"
+msgstr "At least 1 month OR supporter badge"
+
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:24
+msgid "Your server must be at least 1 month old OR the owner of the server must have the supporter badge."
+msgstr "Your server must be at least 1 month old OR the owner of the server must have the supporter badge."
+
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:28
+msgid "30 or more members"
+msgstr "30 or more members"
+
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:29
+msgid "Your server must have at least 30 members."
+msgstr "Your server must have at least 30 members."
+
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:33
+msgid "Profanity free"
+msgstr "Profanity free"
+
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:34
+msgid "Server name, avatar and banner must be profanity free."
+msgstr "Server name, avatar and banner must be profanity free."
+
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:38
+msgid "Avatar & Banner"
+msgstr "Avatar & Banner"
+
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:39
+msgid "Server must have an avatar and a banner."
+msgstr "Server must have an avatar and a banner."
+
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:43
+msgid "Server rules"
+msgstr "Server rules"
+
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:44
+msgid "Server must have a rules channel."
+msgstr "Server must have a rules channel."
+
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:51
+msgid "Verified badge"
+msgstr "Verified badge"
+
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:52
+msgid "A badge to show that your server is special."
+msgstr "A badge to show that your server is special."
+
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:56
+msgid "Highlight in Explore"
+msgstr "Highlight in Explore"
+
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:57
+msgid "Your server will be displayed in a separate section on the explore page."
+msgstr "Your server will be displayed in a separate section on the explore page."
+
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:61
+msgid "Custom invite link"
+msgstr "Custom invite link"
+
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:62
+msgid "Create your own invite link from the invites page."
+msgstr "Create your own invite link from the invites page."
+
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:66
+msgid "More emoji slots"
+msgstr "More emoji slots"
+
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:67
+msgid "200 emoji slots for your server."
+msgstr "200 emoji slots for your server."
+
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:71
+msgid "1080p@60fps screenshare"
+msgstr "1080p@60fps screenshare"
+
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:72
+msgid "Screenshare in 1080p at 60fps."
+msgstr "Screenshare in 1080p at 60fps."
+
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:100
+msgid "Your server is already verified!"
+msgstr "Your server is already verified!"
+
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:108
+msgid "You need {membersNeeded} more member(s) to apply for verification."
+msgstr "You need {membersNeeded} more member(s) to apply for verification."
+
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:111
+msgid "Wait {daysLeft} more to apply for server verification"
+msgstr "Wait {daysLeft} more to apply for server verification"
+
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:112
+msgid "Your server must be at least 30 days old to apply for verification."
+msgstr "Your server must be at least 30 days old to apply for verification."
+
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:120
+msgid "You have enough members to verify your server!"
+msgstr "You have enough members to verify your server!"
+
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:127
+msgid "Requirements"
+msgstr "Requirements"
+
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:140
+msgid "Perks"
+msgstr "Perks"
+
 #: src/pages/app-page/settings/ChangePasswordModal.tsx:17
 #: src/pages/app-page/settings/accountSettingsPage.tsx:34
 msgid "Change Password"
@@ -2261,10 +2395,6 @@ msgstr "Updating..."
 #: src/pages/app-page/settings/accountSettingsPage.tsx:36
 msgid "DM Notice"
 msgstr "DM Notice"
-
-#: src/pages/app-page/settings/accountSettingsPage.tsx:31
-msgid "Tag"
-msgstr "Tag"
 
 #: src/pages/app-page/settings/accountSettingsPage.tsx:35
 #: src/pages/app-page/settings/accountSettingsPage.tsx:419
@@ -2439,10 +2569,6 @@ msgstr "Hide Following"
 #: src/pages/app-page/settings/privacySettingsPage.tsx:86
 msgid "Hide users you are following from your profile."
 msgstr "Hide users you are following from your profile."
-
-#: src/pages/app-page/settings/profileSettingsPage.tsx:37
-msgid "Clan Tag"
-msgstr "Clan Tag"
 
 #: src/pages/app-page/settings/profileSettingsPage.tsx:38
 msgid "Gradient Color 1"

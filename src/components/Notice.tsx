@@ -51,7 +51,7 @@ export const Notice = (props: NoticeProps) => {
       <div class={style.description}>
         {Array.isArray(props.description) ? (
           <>
-            {props.description.map((d) => (
+            {props.description.filter(Boolean).map((d) => (
               <div>~ {d}</div>
             ))}
           </>

@@ -4,14 +4,15 @@ import type { CropPoints } from "../../../components/ui/ImageCropModal";
 import * as auditLogsServerSettingsPage from "./auditLogsServerSettingsPage";
 import * as bansServerSettingsPage from "./bansServerSettingsPage";
 import * as channelServerSettingsPage from "./channelServerSettingsPage";
-import * as clanTagServerSettingsPage from "./clanTagServerSettingsPage";
 import * as channelsServerSettingsPage from "./channelsServerSettingsPage";
+import * as clanTagServerSettingsPage from "./clanTagServerSettingsPage";
 import * as emojisServerSettingsPage from "./emojisServerSettingsPage";
 import * as generalServerSettingsPage from "./generalServerSettingsPage";
 import * as inviteSettingsPage from "./inviteSettingsPage";
 import * as publishServerSettingsPage from "./publishServerSettingsPage";
 import * as roleServerSettingsPage from "./roleServerSettingsPage";
 import * as rolesServerSettingsPage from "./rolesServerSettingsPage";
+import * as verifyServerSettingsPage from "./verifyServerSettingsPage";
 
 export interface Page {
   destroy: () => void;
@@ -143,7 +144,14 @@ export const ServerSettings: ServerSetting[] = [
     id: "clan-tag",
     icon: "label",
     name: () => t`Clan Tag`,
-    path: "/clan-tag",
+    path: "/clan",
     load: clanTagServerSettingsPage,
+  },
+  {
+    id: "verify",
+    icon: "verified",
+    name: () => t`Verify`,
+    path: "/verify",
+    load: verifyServerSettingsPage,
   },
 ];

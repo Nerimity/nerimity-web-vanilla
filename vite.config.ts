@@ -24,6 +24,9 @@ export default defineConfig({
     devRerenderHighlighter(),
     googleFontsLocal({
       icons: [
+        "check_circle",
+        "conditions",
+        "star",
         "label",
         "language",
         "contract",
