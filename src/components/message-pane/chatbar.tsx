@@ -397,6 +397,8 @@ export const createChatbar = () => {
     }
   };
 
+  storeEmitter.on("inbox:open", () => updateChatbarVisibility(), signal);
+
   storeEmitter.on(
     "server:update_role",
     (e) => {
