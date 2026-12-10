@@ -743,11 +743,17 @@ const PresenceOption = (props: { signal: AbortSignal }) => {
             return 0;
           })
           .map((p) => {
-            const id = p.id as keyof typeof UserPresenceType;
+            const id = p.id.replaceAll(
+              "-",
+              "_",
+            ) as keyof typeof UserPresenceType;
             const apiId = UserPresenceType[id];
 
             return (
-              <ContextMenu.Item id={p.id} selected={presence?.status === apiId}>
+              <ContextMenu.Item
+                id={p.id}
+                selected={(presence?.status || 0) === apiId}
+              >
                 <div
                   class={style.presenceDot}
                   style={{ "--color": `var(--status-${p.id.toLowerCase()})` }}
@@ -812,7 +818,10 @@ const PresenceOption = (props: { signal: AbortSignal }) => {
           const item = target.closest(".ctx-item");
           if (!item) return;
           abortController.abort();
-          const id = item.id as keyof typeof UserPresenceType;
+          const id = item.id.replaceAll(
+            "-",
+            "_",
+          ) as keyof typeof UserPresenceType;
           const apiId = UserPresenceType[id];
           if (apiId >= 0) {
             updatePresence({ status: apiId });
