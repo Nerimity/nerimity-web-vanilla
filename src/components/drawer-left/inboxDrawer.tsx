@@ -437,20 +437,24 @@ const createInboxDrawer = () => {
   };
   rerenderTabs();
 
+  const bottomFloatingEl = (
+    <div class={style.bottomFloating}>
+      <div data-action="reminders" class={style.item}>
+        <Icon name="event" />
+        {t`Reminders`}
+      </div>
+      <div data-action="notes" class={style.item}>
+        <Icon name="book" />
+        {t`Notes`}
+      </div>
+    </div>
+  ) as HTMLElement;
+
   let containerEl = (
     <div class={[style.container, "scrollbarHover"]}>
       {tabsContainer}
       {inboxList?.inboxListEl}
-      <div class={style.bottomFloating}>
-        <div data-action="reminders" class={style.item}>
-          <Icon name="event" />
-          {t`Reminders`}
-        </div>
-        <div data-action="notes" class={style.item}>
-          <Icon name="book" />
-          {t`Notes`}
-        </div>
-      </div>
+      {bottomFloatingEl}
     </div>
   ) as HTMLElement;
 
@@ -460,7 +464,7 @@ const createInboxDrawer = () => {
     friendList = null;
 
     inboxList = createInboxList();
-    containerEl.appendChild(inboxList.inboxListEl);
+    containerEl.insertBefore(inboxList.inboxListEl, bottomFloatingEl);
   };
   const onFriendsTab = () => {
     if (friendList) return;
@@ -469,7 +473,7 @@ const createInboxDrawer = () => {
     inboxList = null;
 
     friendList = createFriendsList();
-    containerEl.appendChild(friendList.inboxListEl);
+    containerEl.insertBefore(friendList.inboxListEl, bottomFloatingEl);
   };
 
   const hoverAnimator = new HoverAnimator(containerEl, [
