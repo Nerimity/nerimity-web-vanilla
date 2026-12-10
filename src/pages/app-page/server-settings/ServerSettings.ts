@@ -7,6 +7,7 @@ import * as channelServerSettingsPage from "./channelServerSettingsPage";
 import * as channelsServerSettingsPage from "./channelsServerSettingsPage";
 import * as clanTagServerSettingsPage from "./clanTagServerSettingsPage";
 import * as emojisServerSettingsPage from "./emojisServerSettingsPage";
+import * as externalEmbedServerSettingsPage from "./externalEmbedServerSettingsPage";
 import * as generalServerSettingsPage from "./generalServerSettingsPage";
 import * as inviteSettingsPage from "./inviteSettingsPage";
 import * as publishServerSettingsPage from "./publishServerSettingsPage";
@@ -153,5 +154,12 @@ export const ServerSettings: ServerSetting[] = [
     name: () => t`Verify`,
     path: "/verify",
     load: verifyServerSettingsPage,
+  },
+  {
+    id: "external-embed",
+    icon: "code",
+    name: () => t`External Embed`,
+    path: "/external-embed",
+    load: externalEmbedServerSettingsPage,
   },
 ];

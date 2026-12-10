@@ -205,7 +205,7 @@ msgid "Delete Post"
 msgstr ""
 
 #: src/components/context-menus/ServerContextMenu.tsx:153
-#: src/pages/app-page/server-settings/ServerSettings.ts:132
+#: src/pages/app-page/server-settings/ServerSettings.ts:133
 #: src/pages/app-page/server-settings/inviteSettingsPage.tsx:78
 msgid "Invites"
 msgstr ""
@@ -609,7 +609,7 @@ msgid "Mentions everyone."
 msgstr ""
 
 #: src/components/message-pane/inputSuggestions.tsx:548
-#: src/pages/app-page/server-settings/ServerSettings.ts:85
+#: src/pages/app-page/server-settings/ServerSettings.ts:86
 msgid "Role"
 msgstr ""
 
@@ -719,7 +719,7 @@ msgstr ""
 
 #: src/components/miniProfile.tsx:384
 #: src/pages/app-page/createServerMembersPane.tsx:120
-#: src/pages/app-page/server-settings/ServerSettings.ts:69
+#: src/pages/app-page/server-settings/ServerSettings.ts:70
 msgid "Roles"
 msgstr ""
 
@@ -1354,7 +1354,7 @@ msgid "GIFs"
 msgstr ""
 
 #: src/components/ui/expression-picker/ExpressionPicker.tsx:104
-#: src/pages/app-page/server-settings/ServerSettings.ts:109
+#: src/pages/app-page/server-settings/ServerSettings.ts:110
 msgid "Emojis"
 msgstr ""
 
@@ -1799,38 +1799,42 @@ msgstr ""
 msgid "Unfriending..."
 msgstr ""
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:55
+#: src/pages/app-page/server-settings/ServerSettings.ts:56
 #: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:37
 msgid "General"
 msgstr ""
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:62
+#: src/pages/app-page/server-settings/ServerSettings.ts:63
 msgid "Audit Logs"
 msgstr ""
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:93
+#: src/pages/app-page/server-settings/ServerSettings.ts:94
 msgid "Channels"
 msgstr ""
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:116
+#: src/pages/app-page/server-settings/ServerSettings.ts:117
 msgid "Bans"
 msgstr ""
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:123
+#: src/pages/app-page/server-settings/ServerSettings.ts:124
 msgid "Channel"
 msgstr ""
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:139
+#: src/pages/app-page/server-settings/ServerSettings.ts:140
 msgid "Publish Server"
 msgstr ""
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:146
+#: src/pages/app-page/server-settings/ServerSettings.ts:147
 #: src/pages/app-page/settings/profileSettingsPage.tsx:37
 msgid "Clan Tag"
 msgstr ""
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:153
+#: src/pages/app-page/server-settings/ServerSettings.ts:154
 msgid "Verify"
+msgstr ""
+
+#: src/pages/app-page/server-settings/ServerSettings.ts:161
+msgid "External Embed"
 msgstr ""
 
 #: src/pages/app-page/server-settings/auditLogsServerSettingsPage.tsx:35
@@ -2001,6 +2005,42 @@ msgstr ""
 
 #: src/pages/app-page/server-settings/emojisServerSettingsPage.tsx:111
 msgid "Add Emoji"
+msgstr ""
+
+#: src/pages/app-page/server-settings/externalEmbedServerSettingsPage.tsx:111
+msgid "Select Invite"
+msgstr ""
+
+#: src/pages/app-page/server-settings/externalEmbedServerSettingsPage.tsx:154
+msgid "You must create an invite before you can create an external embed link."
+msgstr ""
+
+#: src/pages/app-page/server-settings/externalEmbedServerSettingsPage.tsx:158
+msgid "Create Invite"
+msgstr ""
+
+#: src/pages/app-page/server-settings/externalEmbedServerSettingsPage.tsx:175
+msgid "Create new Embed"
+msgstr ""
+
+#: src/pages/app-page/server-settings/externalEmbedServerSettingsPage.tsx:185
+msgid "Embed"
+msgstr ""
+
+#: src/pages/app-page/server-settings/externalEmbedServerSettingsPage.tsx:189
+msgid "Delete Embed"
+msgstr ""
+
+#: src/pages/app-page/server-settings/externalEmbedServerSettingsPage.tsx:202
+msgid "Hide Header"
+msgstr ""
+
+#: src/pages/app-page/server-settings/externalEmbedServerSettingsPage.tsx:209
+msgid "Hide Members List"
+msgstr ""
+
+#: src/pages/app-page/server-settings/externalEmbedServerSettingsPage.tsx:216
+msgid "Hide Activity List"
 msgstr ""
 
 #: src/pages/app-page/server-settings/generalServerSettingsPage.tsx:28

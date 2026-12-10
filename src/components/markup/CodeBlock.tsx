@@ -4,9 +4,13 @@ import { Button } from "../ui/button";
 
 import style from "./CodeBlock.module.css";
 
-export const CodeBlock = (props: { value: string; lang?: string }) => {
+export const CodeBlock = (props: {
+  value: string;
+  lang?: string;
+  wrap?: boolean;
+}) => {
   const el = (
-    <div class={style.codeblock}>
+    <div class={[style.codeblock, props.wrap === false && style.nowrap]}>
       <code class={style.details}>
         <span class={style.lang}>{props.lang || "text"}</span>
         <div class={style.buttons}>

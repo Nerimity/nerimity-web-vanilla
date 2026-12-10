@@ -21,3 +21,6 @@
 .description {
   color: var(--text-content-color);
 }
+.child {
+  align-self: flex-start;
+}

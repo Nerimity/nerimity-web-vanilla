@@ -613,3 +613,24 @@ export async function removeServerClan(serverId: string) {
     useToken: true,
   });
 }
+
+export function getServerExternalEmbed(serverId: string) {
+  return request<{ id: string }>(`/servers/${serverId}/external-embed`, {
+    method: "GET",
+    useToken: true,
+  });
+}
+
+export function createServerExternalEmbed(serverId: string, inviteId: string) {
+  return request<{ id: string }>(`/servers/${serverId}/external-embed`, {
+    method: "POST",
+    params: { inviteId },
+    useToken: true,
+  });
+}
+export function deleteServerExternalEmbed(serverId: string) {
+  return request<{ id: string }>(`/servers/${serverId}/external-embed`, {
+    method: "DELETE",
+    useToken: true,
+  });
+}

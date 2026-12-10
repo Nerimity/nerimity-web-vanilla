@@ -37,6 +37,7 @@ interface NoticeProps {
   description?: any | any[];
   title?: string;
   icon?: string;
+  children?: any;
 }
 
 export const Notice = (props: NoticeProps) => {
@@ -59,6 +60,7 @@ export const Notice = (props: NoticeProps) => {
           props.description
         )}
       </div>
+      <div class={style.child}>{props.children}</div>
     </div>
   );
 };
