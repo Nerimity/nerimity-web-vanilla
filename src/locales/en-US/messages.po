@@ -2146,111 +2146,111 @@ msgstr "Create New Role"
 msgid "Create Role"
 msgstr "Create Role"
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:23
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:25
 msgid "At least 1 month OR supporter badge"
 msgstr "At least 1 month OR supporter badge"
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:24
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:26
 msgid "Your server must be at least 1 month old OR the owner of the server must have the supporter badge."
 msgstr "Your server must be at least 1 month old OR the owner of the server must have the supporter badge."
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:28
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:30
 msgid "30 or more members"
 msgstr "30 or more members"
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:29
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:31
 msgid "Your server must have at least 30 members."
 msgstr "Your server must have at least 30 members."
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:33
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:35
 msgid "Profanity free"
 msgstr "Profanity free"
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:34
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:36
 msgid "Server name, avatar and banner must be profanity free."
 msgstr "Server name, avatar and banner must be profanity free."
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:38
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:40
 msgid "Avatar & Banner"
 msgstr "Avatar & Banner"
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:39
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:41
 msgid "Server must have an avatar and a banner."
 msgstr "Server must have an avatar and a banner."
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:43
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:45
 msgid "Server rules"
 msgstr "Server rules"
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:44
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:46
 msgid "Server must have a rules channel."
 msgstr "Server must have a rules channel."
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:51
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:53
 msgid "Verified badge"
 msgstr "Verified badge"
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:52
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:54
 msgid "A badge to show that your server is special."
 msgstr "A badge to show that your server is special."
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:56
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:58
 msgid "Highlight in Explore"
 msgstr "Highlight in Explore"
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:57
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:59
 msgid "Your server will be displayed in a separate section on the explore page."
 msgstr "Your server will be displayed in a separate section on the explore page."
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:61
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:63
 msgid "Custom invite link"
 msgstr "Custom invite link"
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:62
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:64
 msgid "Create your own invite link from the invites page."
 msgstr "Create your own invite link from the invites page."
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:66
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:68
 msgid "More emoji slots"
 msgstr "More emoji slots"
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:67
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:69
 msgid "200 emoji slots for your server."
 msgstr "200 emoji slots for your server."
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:71
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:73
 msgid "1080p@60fps screenshare"
 msgstr "1080p@60fps screenshare"
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:72
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:74
 msgid "Screenshare in 1080p at 60fps."
 msgstr "Screenshare in 1080p at 60fps."
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:100
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:99
 msgid "Your server is already verified!"
 msgstr "Your server is already verified!"
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:108
-msgid "You need {membersNeeded} more member(s) to apply for verification."
-msgstr "You need {membersNeeded} more member(s) to apply for verification."
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:107
+msgid "{membersNeeded, plural, one {You need # more member to apply for verification.} other {You need #  members to apply for verification.}}"
+msgstr "{membersNeeded, plural, one {You need # more member to apply for verification.} other {You need #  members to apply for verification.}}"
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:111
-msgid "Wait {daysLeft} more to apply for server verification"
-msgstr "Wait {daysLeft} more to apply for server verification"
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:113
+msgid "{daysLeft, plural, one {Wait # day to apply for server verification} other {Wait # days to apply for server verification}}"
+msgstr "{daysLeft, plural, one {Wait # day to apply for server verification} other {Wait # days to apply for server verification}}"
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:112
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:117
 msgid "Your server must be at least 30 days old to apply for verification."
 msgstr "Your server must be at least 30 days old to apply for verification."
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:120
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:125
 msgid "You have enough members to verify your server!"
 msgstr "You have enough members to verify your server!"
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:127
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:132
 msgid "Requirements"
 msgstr "Requirements"
 
-#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:140
+#: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:145
 msgid "Perks"
 msgstr "Perks"
 
