@@ -1,14 +1,17 @@
 import { t } from "@lingui/core/macro";
 import type Sortable from "sortablejs";
 
+import { CdnIcon } from "../../../components/cdnIcon";
 import { createSettingsActions } from "../../../components/settings-actions/SettingsActions";
 import { SettingsBlock } from "../../../components/SettingsBlock";
 import { Button } from "../../../components/ui/button";
 import { Checkbox } from "../../../components/ui/checkbox";
 import { Input } from "../../../components/ui/input";
+import { createModal, Modal } from "../../../components/ui/modal";
 import {
   getWelcomeQuestion,
   updateWelcomeQuestion,
+  type UpdateAnswer,
 } from "../../../services/serverService";
 import { serverRoleStore } from "../../../store/serverRoleStore";
 import { serverStore } from "../../../store/serverStore";
@@ -68,7 +71,7 @@ const welcomeScreenQuestionServerSettingsPage = (
         <SettingsBlock.Root>
           <SettingsBlock.Icon name="quiz" />
           <SettingsBlock.Details title={<strong>{t`Answers`}</strong>} />
-          <Button icon="add" label={t`Add Answer`} />
+          <Button icon="add" data-action="add" label={t`Add Answer`} />
         </SettingsBlock.Root>
         {updateHandler.values.answers
           .sort((a, b) => a.order - b.order)
@@ -84,6 +87,7 @@ const welcomeScreenQuestionServerSettingsPage = (
       <Button
         class={style.back}
         icon="chevron_backward"
+        primary
         label="Back"
         href="../"
       />
@@ -162,6 +166,24 @@ const welcomeScreenQuestionServerSettingsPage = (
         answers = answers.filter((a) => a.id !== answerId);
         updateHandler.changeValue("answers", answers);
       }
+      if (closestFromEvent(e, `[data-action="add"]`)) {
+        let answers = [...updateHandler.values.answers];
+        const answer: UpdateAnswer = {
+          id: "c-" + answers.length,
+          order: answers.length,
+          roleIds: [],
+          title: "Untitled Answer",
+        };
+        answers.push(answer as RawServerWelcomeAnswer);
+        updateHandler.changeValue("answers", answers);
+
+        createEditAnswerModal({ answer: answer as RawServerWelcomeAnswer });
+      }
+      if (closestFromEvent(e, `[data-action="edit-answer"]`)) {
+        const answer = question?.answers.find((a) => a.id === answerId);
+        if (!answer) return;
+        createEditAnswerModal({ answer });
+      }
     },
     { signal },
   );
@@ -196,7 +218,10 @@ const welcomeScreenQuestionServerSettingsPage = (
       serverId(),
       route?.params.questionId!,
       {
-        answers: values.answers,
+        answers: values.answers.map((a) => ({
+          ...a,
+          id: a.id.startsWith("c-") ? "" : a.id,
+        })),
         multiselect: values.multiselect,
         title: values.title,
       },
@@ -245,8 +270,47 @@ const AnswerItem = (props: {
         alert
         label={t`Delete`}
       />
-      <Button icon="edit" label={t`Edit`} />
+      <Button icon="edit" data-action="edit-answer" label={t`Edit`} />
     </SettingsBlock.Root>
+  );
+};
+
+const createEditAnswerModal = (opts: { answer: RawServerWelcomeAnswer }) => {
+  const ac = new AbortController();
+  const { signal } = ac;
+
+  const roles = serverStore.currentServerSortedRoles.rerun();
+
+  createModal(
+    () => (
+      <Modal.Root disableGestureClose ignoreBgClick>
+        <Modal.Header label={t`Edit Answer`} icon="edit" />
+        <Modal.Body>
+          <Input label={t`Answer`} value={opts.answer.title} />
+          <div class={style.roleList}>
+            {roles.map((r) => (
+              <div class={style.roleItem}>
+                <Checkbox.Root checked={opts.answer.roleIds.includes(r.id)}>
+                  <Checkbox.Box />
+                </Checkbox.Root>
+                {r.icon && <CdnIcon role={r} size={14} />}
+                {r.name}
+              </div>
+            ))}
+          </div>
+        </Modal.Body>
+        <Modal.Footer>
+          <Button
+            alert
+            icon="close"
+            label={t`Don't Edit`}
+            data-action="close"
+          />
+          <Button primary icon="edit" label={t`Edit`} data-action="edit" />
+        </Modal.Footer>
+      </Modal.Root>
+    ),
+    ac,
   );
 };
 
