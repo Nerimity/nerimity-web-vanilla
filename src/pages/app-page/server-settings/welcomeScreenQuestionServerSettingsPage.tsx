@@ -277,7 +277,7 @@ const AnswerItem = (props: {
 
 const createEditAnswerModal = (opts: { answer: RawServerWelcomeAnswer }) => {
   const ac = new AbortController();
-  const { signal } = ac;
+  // const { signal } = ac;
 
   const roles = serverStore.currentServerSortedRoles.rerun();
 
