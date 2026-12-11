@@ -14,6 +14,8 @@ import * as publishServerSettingsPage from "./publishServerSettingsPage";
 import * as roleServerSettingsPage from "./roleServerSettingsPage";
 import * as rolesServerSettingsPage from "./rolesServerSettingsPage";
 import * as verifyServerSettingsPage from "./verifyServerSettingsPage";
+import * as welcomeScreenQuestionServerSettingsPage from "./welcomeScreenQuestionServerSettingsPage";
+import * as welcomeScreenServerSettingsPage from "./welcomeScreenServerSettingsPage";
 
 export interface Page {
   destroy: () => void;
@@ -105,6 +107,31 @@ export const ServerSettings: ServerSetting[] = [
     },
   },
   {
+    id: "channel",
+    icon: "leaderboard",
+    name: () => t`Channel`,
+    path: "/channels/:channelId{/*}?",
+    hideFromDrawer: true,
+    load: channelServerSettingsPage,
+  },
+
+  {
+    id: "welcome-screen",
+    icon: "quiz",
+    name: () => t`Welcome Screen`,
+    path: "/welcome-screen",
+    pattern: "/welcome-screen{/*}?",
+    load: welcomeScreenServerSettingsPage,
+  },
+  {
+    id: "welcome-screen-question",
+    icon: "help",
+    name: () => t`Welcome Screen Question`,
+    path: "/welcome-screen/:id{/*}?",
+    hideFromDrawer: true,
+    load: welcomeScreenQuestionServerSettingsPage,
+  },
+  {
     id: "emojis",
     icon: "face",
     name: () => t`Emojis`,
@@ -117,14 +144,6 @@ export const ServerSettings: ServerSetting[] = [
     name: () => t`Bans`,
     path: "/bans",
     load: bansServerSettingsPage,
-  },
-  {
-    id: "channel",
-    icon: "leaderboard",
-    name: () => t`Channel`,
-    path: "/channels/:channelId{/*}?",
-    hideFromDrawer: true,
-    load: channelServerSettingsPage,
   },
 
   {

@@ -533,6 +533,78 @@ export async function getWelcomeQuestions(serverId: string) {
     },
   );
 }
+export async function getWelcomeQuestion(serverId: string, questionId: string) {
+  return request<RawServerWelcomeQuestion>(
+    `/servers/${serverId}/welcome/questions/${questionId}`,
+    {
+      method: "GET",
+      useToken: true,
+    },
+  );
+}
+
+export interface UpdateAnswer {
+  id: string;
+  title: string;
+  roleIds: string[];
+  order?: number;
+}
+export interface UpdateQuestion {
+  id?: string;
+  title: string;
+  multiselect: boolean;
+  answers: UpdateAnswer[];
+}
+
+export async function updateWelcomeQuestion(
+  serverId: string,
+  questionId: string,
+  question: UpdateQuestion,
+) {
+  return request<RawServerWelcomeQuestion>(
+    `/servers/${serverId}/welcome/questions/${questionId}`,
+    {
+      method: "POST",
+      useToken: true,
+      body: question,
+    },
+  );
+}
+
+export async function updateWelcomeQuestionOrder(
+  serverId: string,
+  update: { id: string; order: number }[],
+) {
+  return request<RawServerWelcomeQuestion>(
+    `/servers/${serverId}` + "/welcome/questions/order",
+    {
+      body: { questions: update },
+      method: "POST",
+      useToken: true,
+    },
+  );
+}
+
+export async function addWelcomeQuestion(serverId: string) {
+  return request<RawServerWelcomeQuestion>(
+    `/servers/${serverId}` + "/welcome/questions",
+    {
+      body: { title: "Untitled Question", answers: [], multiselect: false },
+      method: "POST",
+      useToken: true,
+    },
+  );
+}
+export async function deleteWelcomeQuestion(
+  serverId: string,
+  questionId: string,
+) {
+  return request(`/servers/${serverId}` + "/welcome/questions/" + questionId, {
+    method: "DELETE",
+    useToken: true,
+  });
+}
+
 export async function answerWelcomeQuestion(
   serverId: string,
   answerId: string,

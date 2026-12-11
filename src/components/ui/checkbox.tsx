@@ -36,7 +36,7 @@ const Box = () => {
 
 const createHandler = (opts: {
   el: HTMLDivElement;
-  onChange: (checked: boolean, el: HTMLElement) => void;
+  onChange?: (checked: boolean, el: HTMLElement) => void;
   signal: AbortSignal;
   disableUpdateState?: boolean;
   initialState?: () => boolean;
@@ -60,7 +60,7 @@ const createHandler = (opts: {
             checkEl.dataset.checked = `${checked}`;
           }
 
-          opts.onChange(checked, checkEl);
+          opts.onChange?.(checked, checkEl);
           update();
         }
       },
@@ -82,7 +82,7 @@ const createHandler = (opts: {
             checkEl.dataset.checked = `${checked}`;
           }
 
-          opts.onChange(checked, checkEl);
+          opts.onChange?.(checked, checkEl);
           update();
         }
       },

@@ -24,6 +24,9 @@ export default defineConfig({
     devRerenderHighlighter(),
     googleFontsLocal({
       icons: [
+        "library_add_check",
+        "help",
+        "quiz",
         "check_circle",
         "conditions",
         "star",

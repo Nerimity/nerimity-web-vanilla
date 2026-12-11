@@ -5,7 +5,7 @@ import { Link } from "./ui/link";
 import style from "./SettingsBlock.module.css";
 
 export const SettingsBlock = {
-  Group: ({ children, ...props }: { children: any; [key: string]: any }) => {
+  Group: ({ children, ...props }: { children?: any; [key: string]: any }) => {
     return (
       <div
         {...props}
