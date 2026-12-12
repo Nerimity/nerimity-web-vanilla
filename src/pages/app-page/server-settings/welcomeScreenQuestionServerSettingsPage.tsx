@@ -150,6 +150,21 @@ const welcomeScreenQuestionServerSettingsPage = (
 
   context.content.replaceChildren(el);
 
+  const updateAnswer = (event: {
+    title: string;
+    roleIds: string[];
+    answerId: string;
+  }) => {
+    let answers = JSON.parse(
+      JSON.stringify(updateHandler.values.answers),
+    ) as RawServerWelcomeAnswer[];
+    const answer = answers.find((a) => a.id === event.answerId);
+    if (!answer) return;
+    answer.title = event.title;
+    answer.roleIds = event.roleIds;
+    updateHandler.changeValue("answers", answers);
+  };
+
   el.addEventListener(
     "click",
     async (e) => {
@@ -177,12 +192,16 @@ const welcomeScreenQuestionServerSettingsPage = (
         answers.push(answer as RawServerWelcomeAnswer);
         updateHandler.changeValue("answers", answers);
 
-        createEditAnswerModal({ answer: answer as RawServerWelcomeAnswer });
+        createEditAnswerModal({
+          answer: answer as RawServerWelcomeAnswer,
+          done: updateAnswer,
+        });
       }
       if (closestFromEvent(e, `[data-action="edit-answer"]`)) {
-        const answer = question?.answers.find((a) => a.id === answerId);
+        const answers = updateHandler.values.answers;
+        const answer = answers.find((a) => a.id === answerId);
         if (!answer) return;
-        createEditAnswerModal({ answer });
+        createEditAnswerModal({ answer, done: updateAnswer });
       }
     },
     { signal },
@@ -275,43 +294,83 @@ const AnswerItem = (props: {
   );
 };
 
-const createEditAnswerModal = (opts: { answer: RawServerWelcomeAnswer }) => {
+const createEditAnswerModal = (opts: {
+  answer: RawServerWelcomeAnswer;
+  done: (event: { title: string; roleIds: string[]; answerId: string }) => void;
+}) => {
   const ac = new AbortController();
-  // const { signal } = ac;
+  const { signal } = ac;
 
   const roles = serverStore.currentServerSortedRoles.rerun();
 
-  createModal(
-    () => (
-      <Modal.Root disableGestureClose ignoreBgClick>
-        <Modal.Header label={t`Edit Answer`} icon="edit" />
-        <Modal.Body>
-          <Input label={t`Answer`} value={opts.answer.title} />
-          <div class={style.roleList}>
-            {roles.map((r) => (
-              <div class={style.roleItem}>
-                <Checkbox.Root checked={opts.answer.roleIds.includes(r.id)}>
-                  <Checkbox.Box />
-                </Checkbox.Root>
-                {r.icon && <CdnIcon role={r} size={14} />}
-                {r.name}
-              </div>
-            ))}
-          </div>
-        </Modal.Body>
-        <Modal.Footer>
-          <Button
-            alert
-            icon="close"
-            label={t`Don't Edit`}
-            data-action="close"
-          />
-          <Button primary icon="edit" label={t`Edit`} data-action="edit" />
-        </Modal.Footer>
-      </Modal.Root>
-    ),
-    ac,
+  const modal = (
+    <Modal.Root disableGestureClose ignoreBgClick>
+      <Modal.Header label={t`Edit Answer`} icon="edit" />
+      <Modal.Body width="300px">
+        <Input label={t`Answer`} value={opts.answer.title} />
+        <div class={style.title}>{t`Roles`}</div>
+        <div class={style.roleList}>
+          {roles.map((r) => (
+            <div class={style.roleItem} data-role-id={r.id}>
+              <Checkbox.Root
+                data-checkbox
+                checked={opts.answer.roleIds.includes(r.id)}
+              >
+                <Checkbox.Box />
+              </Checkbox.Root>
+              {r.icon && <CdnIcon role={r} size={14} />}
+              {r.name}
+            </div>
+          ))}
+        </div>
+      </Modal.Body>
+      <Modal.Footer>
+        <Button alert icon="close" label={t`Don't Edit`} data-action="close" />
+        <Button primary icon="edit" label={t`Edit`} data-action="edit" />
+      </Modal.Footer>
+    </Modal.Root>
+  ) as HTMLDivElement;
+
+  modal.addEventListener(
+    "click",
+    (e) => {
+      if (closestFromEvent(e, `[data-action="close"]`)) {
+        ac.abort();
+      }
+      const roleEl = closestFromEvent(e, "[data-role-id]");
+      if (roleEl) {
+        const checkbox =
+          roleEl.querySelector<HTMLDivElement>("[data-checkbox]")!;
+        const checked = checkbox.dataset.checked === "true";
+        checkbox.dataset.checked = (!checked).toString();
+      }
+      if (closestFromEvent(e, `[data-action="edit"]`)) {
+        const input = modal.querySelector("input")!;
+        const title = input.value;
+
+        const roleEls =
+          modal.querySelectorAll<HTMLDivElement>("[data-role-id]");
+
+        const newRoleIds = [...roleEls]
+          .filter(
+            (el) =>
+              el.querySelector<HTMLDivElement>("[data-checkbox]")?.dataset
+                .checked === "true",
+          )
+          .map((el) => el.dataset.roleId!);
+
+        opts.done({
+          answerId: opts.answer.id,
+          roleIds: newRoleIds,
+          title,
+        });
+        ac.abort();
+      }
+    },
+    { signal },
   );
+
+  createModal(() => modal, ac);
 };
 
 export { getStrings, welcomeScreenQuestionServerSettingsPage as create };

@@ -205,7 +205,7 @@ msgid "Delete Post"
 msgstr "Delete Post"
 
 #: src/components/context-menus/ServerContextMenu.tsx:153
-#: src/pages/app-page/server-settings/ServerSettings.ts:133
+#: src/pages/app-page/server-settings/ServerSettings.ts:152
 #: src/pages/app-page/server-settings/inviteSettingsPage.tsx:78
 msgid "Invites"
 msgstr "Invites"
@@ -236,7 +236,7 @@ msgid "View Profile"
 msgstr "View Profile"
 
 #: src/components/context-menus/UserContextMenu.tsx:202
-#: src/components/drawer-left/inboxDrawer.tsx:451
+#: src/components/drawer-left/inboxDrawer.tsx:448
 #: src/components/miniProfile.tsx:334
 #: src/components/miniProfile.tsx:358
 #: src/pages/app-page/profile-pane/createProfilePane.tsx:264
@@ -374,7 +374,7 @@ msgstr "Inbox"
 msgid "Friends"
 msgstr "Friends"
 
-#: src/components/drawer-left/inboxDrawer.tsx:447
+#: src/components/drawer-left/inboxDrawer.tsx:444
 #: src/components/message-pane/RemindersModal.tsx:216
 #: src/utils/sounds.ts:42
 msgid "Reminders"
@@ -505,6 +505,9 @@ msgstr "Snooze (5 Minutes)"
 
 #: src/components/message-pane/RemindersModal.tsx:94
 #: src/components/ui/EditPostModal.tsx:24
+#: src/pages/app-page/server-settings/welcomeScreenQuestionServerSettingsPage.tsx:292
+#: src/pages/app-page/server-settings/welcomeScreenQuestionServerSettingsPage.tsx:329
+#: src/pages/app-page/server-settings/welcomeScreenServerSettingsPage.tsx:114
 msgid "Edit"
 msgstr "Edit"
 
@@ -582,6 +585,8 @@ msgstr "Don't Delete"
 #: src/components/modals/GenericDeleteModal.tsx:81
 #: src/components/posts/deletePostModal.tsx:42
 #: src/components/posts/deletePostModal.tsx:70
+#: src/pages/app-page/server-settings/welcomeScreenQuestionServerSettingsPage.tsx:290
+#: src/pages/app-page/server-settings/welcomeScreenServerSettingsPage.tsx:111
 #: src/pages/app-page/settings/UpdateDMNoticeModal.tsx:23
 msgid "Delete"
 msgstr "Delete"
@@ -609,7 +614,7 @@ msgid "Mentions everyone."
 msgstr "Mentions everyone."
 
 #: src/components/message-pane/inputSuggestions.tsx:548
-#: src/pages/app-page/server-settings/ServerSettings.ts:86
+#: src/pages/app-page/server-settings/ServerSettings.ts:88
 msgid "Role"
 msgstr "Role"
 
@@ -719,7 +724,8 @@ msgstr "Logout"
 
 #: src/components/miniProfile.tsx:384
 #: src/pages/app-page/createServerMembersPane.tsx:120
-#: src/pages/app-page/server-settings/ServerSettings.ts:70
+#: src/pages/app-page/server-settings/ServerSettings.ts:72
+#: src/pages/app-page/server-settings/welcomeScreenQuestionServerSettingsPage.tsx:311
 msgid "Roles"
 msgstr "Roles"
 
@@ -736,24 +742,24 @@ msgstr "About Me"
 msgid "Latest Post"
 msgstr "Latest Post"
 
-#: src/components/miniProfile.tsx:757
+#: src/components/miniProfile.tsx:763
 msgid "Appear As Offline"
 msgstr "Appear As Offline"
 
-#: src/components/miniProfile.tsx:844
-#: src/components/miniProfile.tsx:887
+#: src/components/miniProfile.tsx:853
+#: src/components/miniProfile.tsx:896
 msgid "Set Custom Status"
 msgstr "Set Custom Status"
 
-#: src/components/miniProfile.tsx:893
+#: src/components/miniProfile.tsx:902
 msgid "What are you up to?"
 msgstr "What are you up to?"
 
-#: src/components/miniProfile.tsx:898
+#: src/components/miniProfile.tsx:907
 msgid "Don't save"
 msgstr "Don't save"
 
-#: src/components/miniProfile.tsx:899
+#: src/components/miniProfile.tsx:908
 #: src/components/settings-actions/SettingsActions.tsx:26
 #: src/components/settings-actions/SettingsActions.tsx:43
 msgid "Save"
@@ -1326,6 +1332,7 @@ msgid "Editing..."
 msgstr "Editing..."
 
 #: src/components/ui/EditPostModal.tsx:52
+#: src/pages/app-page/server-settings/welcomeScreenQuestionServerSettingsPage.tsx:328
 msgid "Don't Edit"
 msgstr "Don't Edit"
 
@@ -1354,7 +1361,7 @@ msgid "GIFs"
 msgstr "GIFs"
 
 #: src/components/ui/expression-picker/ExpressionPicker.tsx:104
-#: src/pages/app-page/server-settings/ServerSettings.ts:110
+#: src/pages/app-page/server-settings/ServerSettings.ts:137
 msgid "Emojis"
 msgstr "Emojis"
 
@@ -1799,41 +1806,49 @@ msgstr "Unfriend"
 msgid "Unfriending..."
 msgstr "Unfriending..."
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:56
+#: src/pages/app-page/server-settings/ServerSettings.ts:58
 #: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:37
 msgid "General"
 msgstr "General"
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:63
+#: src/pages/app-page/server-settings/ServerSettings.ts:65
 msgid "Audit Logs"
 msgstr "Audit Logs"
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:94
+#: src/pages/app-page/server-settings/ServerSettings.ts:96
 msgid "Channels"
 msgstr "Channels"
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:117
-msgid "Bans"
-msgstr "Bans"
-
-#: src/pages/app-page/server-settings/ServerSettings.ts:124
+#: src/pages/app-page/server-settings/ServerSettings.ts:112
 msgid "Channel"
 msgstr "Channel"
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:140
+#: src/pages/app-page/server-settings/ServerSettings.ts:121
+msgid "Welcome Screen"
+msgstr "Welcome Screen"
+
+#: src/pages/app-page/server-settings/ServerSettings.ts:129
+msgid "Welcome Screen Question"
+msgstr "Welcome Screen Question"
+
+#: src/pages/app-page/server-settings/ServerSettings.ts:144
+msgid "Bans"
+msgstr "Bans"
+
+#: src/pages/app-page/server-settings/ServerSettings.ts:159
 msgid "Publish Server"
 msgstr "Publish Server"
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:147
+#: src/pages/app-page/server-settings/ServerSettings.ts:166
 #: src/pages/app-page/settings/profileSettingsPage.tsx:37
 msgid "Clan Tag"
 msgstr "Clan Tag"
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:154
+#: src/pages/app-page/server-settings/ServerSettings.ts:173
 msgid "Verify"
 msgstr "Verify"
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:161
+#: src/pages/app-page/server-settings/ServerSettings.ts:180
 msgid "External Embed"
 msgstr "External Embed"
 
@@ -2293,6 +2308,42 @@ msgstr "Requirements"
 #: src/pages/app-page/server-settings/verifyServerSettingsPage.tsx:145
 msgid "Perks"
 msgstr "Perks"
+
+#: src/pages/app-page/server-settings/welcomeScreenQuestionServerSettingsPage.tsx:73
+msgid "Answers"
+msgstr "Answers"
+
+#: src/pages/app-page/server-settings/welcomeScreenQuestionServerSettingsPage.tsx:74
+msgid "Add Answer"
+msgstr "Add Answer"
+
+#: src/pages/app-page/server-settings/welcomeScreenQuestionServerSettingsPage.tsx:97
+msgid "Question"
+msgstr "Question"
+
+#: src/pages/app-page/server-settings/welcomeScreenQuestionServerSettingsPage.tsx:106
+msgid "Multiselect"
+msgstr "Multiselect"
+
+#: src/pages/app-page/server-settings/welcomeScreenQuestionServerSettingsPage.tsx:308
+msgid "Edit Answer"
+msgstr "Edit Answer"
+
+#: src/pages/app-page/server-settings/welcomeScreenQuestionServerSettingsPage.tsx:310
+msgid "Answer"
+msgstr "Answer"
+
+#: src/pages/app-page/server-settings/welcomeScreenServerSettingsPage.tsx:23
+msgid "Questions"
+msgstr "Questions"
+
+#: src/pages/app-page/server-settings/welcomeScreenServerSettingsPage.tsx:100
+msgid "Set up questions. Let users assign roles."
+msgstr "Set up questions. Let users assign roles."
+
+#: src/pages/app-page/server-settings/welcomeScreenServerSettingsPage.tsx:102
+msgid "Add Question"
+msgstr "Add Question"
 
 #: src/pages/app-page/settings/ChangePasswordModal.tsx:17
 #: src/pages/app-page/settings/accountSettingsPage.tsx:34

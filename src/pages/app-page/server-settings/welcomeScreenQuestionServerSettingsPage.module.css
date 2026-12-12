@@ -12,19 +12,30 @@
   display: flex;
   overflow: auto;
   flex-direction: column;
-  max-height: 200px;
+  max-height: 240px;
   padding: 4px;
+}
+.title {
+  margin-top: 12px;
+  margin-bottom: 6px;
 }
 .roleItem {
   display: flex;
   align-items: center;
   flex-shrink: 0;
   height: 34px;
+  padding-right: 6px;
   padding-left: 6px;
   border-radius: var(--radius-10);
   cursor: pointer;
   gap: 6px;
   &:hover {
     background-color: var(--surface-overlay-bg);
+  }
+}
+
+:global(.mobileWidth) {
+  .roleList {
+    max-height: initial;
   }
 }
