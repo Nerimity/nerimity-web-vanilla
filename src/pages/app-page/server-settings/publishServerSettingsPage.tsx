@@ -1,6 +1,7 @@
 import { plural, t } from "@lingui/core/macro";
 import { Trans } from "@trans";
 
+import { createBumpExploreModal } from "../../../components/modals/createBumpExploreModal";
 import { Notice } from "../../../components/Notice";
 import { createSettingsActions } from "../../../components/settings-actions/SettingsActions";
 import { SettingsBlock } from "../../../components/SettingsBlock";
@@ -76,7 +77,11 @@ const publishServerSettingsPage = (context: ServerSettingsContext) => {
             <Checkbox.Box />
           </Checkbox.Root>
         </SettingsBlock.Root>
-        <SettingsBlock.Root clickable data-hide-disabled>
+        <SettingsBlock.Root
+          data-action="bump-server"
+          clickable
+          data-hide-disabled
+        >
           <SettingsBlock.Icon name="globe" />
           <SettingsBlock.Details
             title={t`Bump Server`}
@@ -207,6 +212,16 @@ const publishServerSettingsPage = (context: ServerSettingsContext) => {
       if (action === "toggle-publish") {
         updateHandler.changeValue("publish", !updateHandler.values.publish);
         softRerender();
+      }
+      if (action === "bump-server") {
+        if (!exploreItem) return;
+        createBumpExploreModal({
+          exploreItem,
+          onBump(updatedItem) {
+            exploreItem = updatedItem;
+            softRerender();
+          },
+        });
       }
     },
     { signal },

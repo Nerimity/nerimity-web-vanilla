@@ -374,3 +374,11 @@ export const getExploreThemes = async () => {
 
   return [res, null];
 };
+
+export const bumpExploreItem = async (id: string, token: string) => {
+  return request<RawExploreItem>(`/explore/${id}/bump`, {
+    useToken: true,
+    body: { token },
+    method: "POST",
+  });
+};

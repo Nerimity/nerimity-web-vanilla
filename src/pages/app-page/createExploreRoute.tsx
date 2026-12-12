@@ -4,6 +4,7 @@ import { Plural, Trans } from "@trans";
 import { Banner } from "../../components/Banner";
 import { Icon } from "../../components/icon";
 import { Markup } from "../../components/markup/markup";
+import { createBumpExploreModal } from "../../components/modals/createBumpExploreModal";
 import { createBotInviteModalLazy } from "../../components/modals/LazyBotInviteModal";
 import { Notice } from "../../components/Notice";
 import { ServerClanItem } from "../../components/serverClanItem";
@@ -89,7 +90,7 @@ const ServerItem = (props: { item: RawExploreItem }) => {
 
   const alreadyJoined = !!serverStore.servers.get(server.id);
 
-  return (
+  const el = (
     <div class={style.serverItem} data-server-id={server.id}>
       <Banner server={server} />
       <div class={style.details}>
@@ -165,11 +166,19 @@ const ServerItem = (props: { item: RawExploreItem }) => {
             success={alreadyJoined}
             primary
           />
-          <Button icon="arrow_upward" label={t`Bump ~ ${bumpCount}`} />
+          <Button
+            data-action="bump"
+            icon="arrow_upward"
+            label={t`Bump ~ ${bumpCount}`}
+          />
         </div>
       </div>
     </div>
-  );
+  ) as HTMLDivElement;
+
+  elToExploreItem.set(el, props.item);
+
+  return el;
 };
 
 const BotItem = (props: { item: RawExploreItem }) => {
@@ -259,7 +268,11 @@ const BotItem = (props: { item: RawExploreItem }) => {
             label={t`Invite Bot`}
             primary
           />
-          <Button icon="arrow_upward" label={t`Bump ~ ${bumpCount}`} />
+          <Button
+            icon="arrow_upward"
+            data-action="bump"
+            label={t`Bump ~ ${bumpCount}`}
+          />
         </div>
       </div>
     </div>
@@ -479,6 +492,7 @@ const createExploreRoute = ({ content }: RouteContext) => {
     "click",
     async (e) => {
       const actionEl = closestFromEvent(e, "[data-action]");
+
       if (actionEl) {
         const action = actionEl.dataset.action;
         if (action === "join") {
@@ -490,6 +504,17 @@ const createExploreRoute = ({ content }: RouteContext) => {
         }
         if (action === "add-bot") {
           inviteBot(e);
+        }
+        if (action === "bump") {
+          const itemEl = closestFromEvent(e, "." + style.serverItem);
+          const exploreItem = elToExploreItem.get(itemEl!);
+          if (!exploreItem || !itemEl) return;
+          createBumpExploreModal({
+            exploreItem,
+            onBump(updatedItem) {
+              itemEl.replaceWith(renderExploreItem(updatedItem)!);
+            },
+          });
         }
       }
     },
