@@ -10,6 +10,7 @@ import * as emojisServerSettingsPage from "./emojisServerSettingsPage";
 import * as externalEmbedServerSettingsPage from "./externalEmbedServerSettingsPage";
 import * as generalServerSettingsPage from "./generalServerSettingsPage";
 import * as inviteSettingsPage from "./inviteSettingsPage";
+import * as notificationServerSettingsPage from "./notificationServerSettingsPage";
 import * as publishServerSettingsPage from "./publishServerSettingsPage";
 import * as roleServerSettingsPage from "./roleServerSettingsPage";
 import * as rolesServerSettingsPage from "./rolesServerSettingsPage";
@@ -65,6 +66,22 @@ export const ServerSettings: ServerSetting[] = [
     name: () => t`Audit Logs`,
     path: "/audit-logs",
     load: auditLogsServerSettingsPage,
+  },
+  {
+    id: "notifications",
+    icon: "notification_settings",
+    name: () => t`Notifications`,
+    pattern: "/notifications{/*}?",
+    path: "/notifications",
+    load: notificationServerSettingsPage,
+  },
+  {
+    id: "notification",
+    icon: "notification_settings",
+    name: () => t`Notifications`,
+    path: "/notifications/:channelId",
+    hideFromDrawer: true,
+    load: notificationServerSettingsPage,
   },
   {
     id: "roles",

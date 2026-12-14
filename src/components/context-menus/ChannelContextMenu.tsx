@@ -101,6 +101,11 @@ export const createChannelContextMenuHandler = (opts: {
             `/app/servers/${data.server?.id}/settings/channels/${channelId}`,
           );
           break;
+        case "notification-settings":
+          router.navigate(
+            `/app/servers/${data.server?.id}/settings/notifications/${channelId}`,
+          );
+          break;
         case "mark_read":
           channelStore.dismissNotification(channelId);
           break;
@@ -223,7 +228,7 @@ const NotificationsSubmenu = (props: { channelId: string }) => {
           label={t`Mute`}
           type="SOUND"
         />
-        <ContextMenu.Item id="settings">
+        <ContextMenu.Item id="notification-settings">
           <ContextMenu.Icon name="settings" />
           <ContextMenu.Label>Settings</ContextMenu.Label>
         </ContextMenu.Item>

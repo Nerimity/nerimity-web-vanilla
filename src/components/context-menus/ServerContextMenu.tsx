@@ -96,6 +96,9 @@ export const createServerContextMenuHandler = (opts: {
         case "settings":
           router.navigate(`/app/servers/${serverId}/settings`);
           break;
+        case "notification-settings":
+          router.navigate(`/app/servers/${serverId}/settings/notifications`);
+          break;
         case "leave":
           LeaveServerModal(serverId);
           break;
@@ -231,7 +234,7 @@ const NotificationsSubmenu = (props: { serverId: string }) => {
           label={t`Mute`}
           type="SOUND"
         />
-        <ContextMenu.Item id="settings">
+        <ContextMenu.Item id="notification-settings">
           <ContextMenu.Icon name="settings" />
           <ContextMenu.Label>Settings</ContextMenu.Label>
         </ContextMenu.Item>

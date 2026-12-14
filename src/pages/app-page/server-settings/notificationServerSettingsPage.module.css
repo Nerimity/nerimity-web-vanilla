@@ -1,0 +1,17 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  [data-disabled="true"] {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+}
+
+.gap {
+  height: 8px;
+}
+.back {
+  border-radius: var(--radius-max);
+  justify-self: start;
+}

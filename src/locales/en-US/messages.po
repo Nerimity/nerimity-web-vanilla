@@ -58,20 +58,22 @@ msgstr "Explore"
 msgid "Home"
 msgstr "Home"
 
-#: src/components/context-menus/ChannelContextMenu.tsx:136
-#: src/components/context-menus/ServerContextMenu.tsx:147
+#: src/components/context-menus/ChannelContextMenu.tsx:141
+#: src/components/context-menus/ServerContextMenu.tsx:150
 msgid "Mark Read"
 msgstr "Mark Read"
 
-#: src/components/context-menus/ChannelContextMenu.tsx:140
-#: src/components/context-menus/ServerContextMenu.tsx:158
+#: src/components/context-menus/ChannelContextMenu.tsx:145
+#: src/components/context-menus/ServerContextMenu.tsx:161
 #: src/pages/app-page/createHomePane.tsx:232
+#: src/pages/app-page/server-settings/ServerSettings.ts:73
+#: src/pages/app-page/server-settings/ServerSettings.ts:81
 #: src/pages/app-page/settings/Settings.ts:78
 msgid "Notifications"
 msgstr "Notifications"
 
-#: src/components/context-menus/ChannelContextMenu.tsx:145
-#: src/components/context-menus/ServerContextMenu.tsx:164
+#: src/components/context-menus/ChannelContextMenu.tsx:150
+#: src/components/context-menus/ServerContextMenu.tsx:167
 #: src/components/miniProfile.tsx:364
 #: src/components/server-settings/createServerSettingsDrawer.tsx:21
 #: src/components/settings/createSettingsDrawer.tsx:16
@@ -79,63 +81,69 @@ msgstr "Notifications"
 msgid "Settings"
 msgstr "Settings"
 
-#: src/components/context-menus/ChannelContextMenu.tsx:151
-#: src/components/context-menus/ServerContextMenu.tsx:171
+#: src/components/context-menus/ChannelContextMenu.tsx:156
+#: src/components/context-menus/ServerContextMenu.tsx:174
 msgid "Leave"
 msgstr "Leave"
 
-#: src/components/context-menus/ChannelContextMenu.tsx:158
+#: src/components/context-menus/ChannelContextMenu.tsx:163
 #: src/components/context-menus/MessageContextMenu.tsx:114
 #: src/components/context-menus/PostContextMenu.tsx:119
-#: src/components/context-menus/ServerContextMenu.tsx:178
+#: src/components/context-menus/ServerContextMenu.tsx:181
 #: src/components/context-menus/UserContextMenu.tsx:265
 msgid "Copy ID"
 msgstr "Copy ID"
 
-#: src/components/context-menus/ChannelContextMenu.tsx:162
+#: src/components/context-menus/ChannelContextMenu.tsx:167
 #: src/components/context-menus/MessageContextMenu.tsx:118
 #: src/components/context-menus/PostContextMenu.tsx:123
-#: src/components/context-menus/ServerContextMenu.tsx:182
+#: src/components/context-menus/ServerContextMenu.tsx:185
 #: src/components/context-menus/UserContextMenu.tsx:269
 msgid "Copy Object"
 msgstr "Copy Object"
 
-#: src/components/context-menus/ChannelContextMenu.tsx:171
-#: src/components/context-menus/ServerContextMenu.tsx:191
+#: src/components/context-menus/ChannelContextMenu.tsx:176
+#: src/components/context-menus/ServerContextMenu.tsx:194
+#: src/pages/app-page/server-settings/notificationServerSettingsPage.tsx:120
 msgid "Ping"
 msgstr "Ping"
 
-#: src/components/context-menus/ChannelContextMenu.tsx:177
-#: src/components/context-menus/ChannelContextMenu.tsx:205
+#: src/components/context-menus/ChannelContextMenu.tsx:182
+#: src/components/context-menus/ChannelContextMenu.tsx:210
+#: src/pages/app-page/server-settings/notificationServerSettingsPage.tsx:74
 msgid "Initial"
 msgstr "Initial"
 
-#: src/components/context-menus/ChannelContextMenu.tsx:183
-#: src/components/context-menus/ChannelContextMenu.tsx:211
-#: src/components/context-menus/ServerContextMenu.tsx:197
-#: src/components/context-menus/ServerContextMenu.tsx:219
+#: src/components/context-menus/ChannelContextMenu.tsx:188
+#: src/components/context-menus/ChannelContextMenu.tsx:216
+#: src/components/context-menus/ServerContextMenu.tsx:200
+#: src/components/context-menus/ServerContextMenu.tsx:222
+#: src/pages/app-page/server-settings/notificationServerSettingsPage.tsx:82
 msgid "Everything"
 msgstr "Everything"
 
-#: src/components/context-menus/ChannelContextMenu.tsx:189
-#: src/components/context-menus/ChannelContextMenu.tsx:217
-#: src/components/context-menus/ServerContextMenu.tsx:203
-#: src/components/context-menus/ServerContextMenu.tsx:225
+#: src/components/context-menus/ChannelContextMenu.tsx:194
+#: src/components/context-menus/ChannelContextMenu.tsx:222
+#: src/components/context-menus/ServerContextMenu.tsx:206
+#: src/components/context-menus/ServerContextMenu.tsx:228
+#: src/pages/app-page/server-settings/notificationServerSettingsPage.tsx:89
 msgid "Mentions Only"
 msgstr "Mentions Only"
 
-#: src/components/context-menus/ChannelContextMenu.tsx:195
-#: src/components/context-menus/ChannelContextMenu.tsx:223
-#: src/components/context-menus/ServerContextMenu.tsx:209
-#: src/components/context-menus/ServerContextMenu.tsx:231
+#: src/components/context-menus/ChannelContextMenu.tsx:200
+#: src/components/context-menus/ChannelContextMenu.tsx:228
+#: src/components/context-menus/ServerContextMenu.tsx:212
+#: src/components/context-menus/ServerContextMenu.tsx:234
 #: src/components/context-menus/UserContextMenu.tsx:248
 #: src/components/modals/MuteMemberModal.tsx:94
 #: src/components/modals/MuteMemberModal.tsx:131
+#: src/pages/app-page/server-settings/notificationServerSettingsPage.tsx:95
 msgid "Mute"
 msgstr "Mute"
 
-#: src/components/context-menus/ChannelContextMenu.tsx:200
-#: src/components/context-menus/ServerContextMenu.tsx:214
+#: src/components/context-menus/ChannelContextMenu.tsx:205
+#: src/components/context-menus/ServerContextMenu.tsx:217
+#: src/pages/app-page/server-settings/notificationServerSettingsPage.tsx:132
 msgid "Sound"
 msgstr "Sound"
 
@@ -204,30 +212,30 @@ msgstr "Edit Post"
 msgid "Delete Post"
 msgstr "Delete Post"
 
-#: src/components/context-menus/ServerContextMenu.tsx:153
-#: src/pages/app-page/server-settings/ServerSettings.ts:152
+#: src/components/context-menus/ServerContextMenu.tsx:156
+#: src/pages/app-page/server-settings/ServerSettings.ts:169
 #: src/pages/app-page/server-settings/inviteSettingsPage.tsx:78
 msgid "Invites"
 msgstr "Invites"
 
-#: src/components/context-menus/ServerContextMenu.tsx:298
+#: src/components/context-menus/ServerContextMenu.tsx:301
 msgid "Leave {serverName}"
 msgstr "Leave {serverName}"
 
-#: src/components/context-menus/ServerContextMenu.tsx:300
+#: src/components/context-menus/ServerContextMenu.tsx:303
 msgid "Are you sure you want to leave {serverName}?"
 msgstr "Are you sure you want to leave {serverName}?"
 
-#: src/components/context-menus/ServerContextMenu.tsx:307
+#: src/components/context-menus/ServerContextMenu.tsx:310
 msgid "Don't Leave"
 msgstr "Don't Leave"
 
-#: src/components/context-menus/ServerContextMenu.tsx:314
-#: src/components/context-menus/ServerContextMenu.tsx:326
+#: src/components/context-menus/ServerContextMenu.tsx:317
+#: src/components/context-menus/ServerContextMenu.tsx:329
 msgid "Leave Server"
 msgstr "Leave Server"
 
-#: src/components/context-menus/ServerContextMenu.tsx:326
+#: src/components/context-menus/ServerContextMenu.tsx:329
 msgid "Leaving..."
 msgstr "Leaving..."
 
@@ -614,7 +622,7 @@ msgid "Mentions everyone."
 msgstr "Mentions everyone."
 
 #: src/components/message-pane/inputSuggestions.tsx:548
-#: src/pages/app-page/server-settings/ServerSettings.ts:88
+#: src/pages/app-page/server-settings/ServerSettings.ts:105
 msgid "Role"
 msgstr "Role"
 
@@ -724,7 +732,7 @@ msgstr "Logout"
 
 #: src/components/miniProfile.tsx:384
 #: src/pages/app-page/createServerMembersPane.tsx:120
-#: src/pages/app-page/server-settings/ServerSettings.ts:72
+#: src/pages/app-page/server-settings/ServerSettings.ts:89
 #: src/pages/app-page/server-settings/welcomeScreenQuestionServerSettingsPage.tsx:311
 msgid "Roles"
 msgstr "Roles"
@@ -1373,7 +1381,7 @@ msgid "GIFs"
 msgstr "GIFs"
 
 #: src/components/ui/expression-picker/ExpressionPicker.tsx:104
-#: src/pages/app-page/server-settings/ServerSettings.ts:137
+#: src/pages/app-page/server-settings/ServerSettings.ts:154
 msgid "Emojis"
 msgstr "Emojis"
 
@@ -1818,49 +1826,50 @@ msgstr "Unfriend"
 msgid "Unfriending..."
 msgstr "Unfriending..."
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:58
+#: src/pages/app-page/server-settings/ServerSettings.ts:59
 #: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:37
 msgid "General"
 msgstr "General"
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:65
+#: src/pages/app-page/server-settings/ServerSettings.ts:66
 msgid "Audit Logs"
 msgstr "Audit Logs"
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:96
+#: src/pages/app-page/server-settings/ServerSettings.ts:113
+#: src/pages/app-page/server-settings/notificationServerSettingsPage.tsx:215
 msgid "Channels"
 msgstr "Channels"
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:112
+#: src/pages/app-page/server-settings/ServerSettings.ts:129
 msgid "Channel"
 msgstr "Channel"
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:121
+#: src/pages/app-page/server-settings/ServerSettings.ts:138
 msgid "Welcome Screen"
 msgstr "Welcome Screen"
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:129
+#: src/pages/app-page/server-settings/ServerSettings.ts:146
 msgid "Welcome Screen Question"
 msgstr "Welcome Screen Question"
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:144
+#: src/pages/app-page/server-settings/ServerSettings.ts:161
 msgid "Bans"
 msgstr "Bans"
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:159
+#: src/pages/app-page/server-settings/ServerSettings.ts:176
 msgid "Publish Server"
 msgstr "Publish Server"
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:166
+#: src/pages/app-page/server-settings/ServerSettings.ts:183
 #: src/pages/app-page/settings/profileSettingsPage.tsx:37
 msgid "Clan Tag"
 msgstr "Clan Tag"
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:173
+#: src/pages/app-page/server-settings/ServerSettings.ts:190
 msgid "Verify"
 msgstr "Verify"
 
-#: src/pages/app-page/server-settings/ServerSettings.ts:180
+#: src/pages/app-page/server-settings/ServerSettings.ts:197
 msgid "External Embed"
 msgstr "External Embed"
 
@@ -2143,6 +2152,22 @@ msgstr "Copied to clipboard."
 #: src/pages/app-page/server-settings/inviteSettingsPage.tsx:208
 msgid "{0, plural, =0 {<0>No</0> Use} one {<1>#</1> Use} other {<2>#</2> uses}}"
 msgstr "{0, plural, =0 {<0>No</0> Use} one {<1>#</1> Use} other {<2>#</2> uses}}"
+
+#: src/pages/app-page/server-settings/notificationServerSettingsPage.tsx:109
+msgid "Back"
+msgstr "Back"
+
+#: src/pages/app-page/server-settings/notificationServerSettingsPage.tsx:119
+msgid "Display a notification indicator."
+msgstr "Display a notification indicator."
+
+#: src/pages/app-page/server-settings/notificationServerSettingsPage.tsx:131
+msgid "Make a sound when receiving a notification."
+msgstr "Make a sound when receiving a notification."
+
+#: src/pages/app-page/server-settings/notificationServerSettingsPage.tsx:216
+msgid "Manage notifications per channel."
+msgstr "Manage notifications per channel."
 
 #: src/pages/app-page/server-settings/publishServerSettingsPage.tsx:59
 msgid "Publishing your server will make it be available on the <0>explore page</0>."
