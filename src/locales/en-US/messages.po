@@ -421,7 +421,7 @@ msgid "Search messages..."
 msgstr "Search messages..."
 
 #: src/components/drawer-right/ServerInfoDrawer.tsx:46
-#: src/pages/app-page/createExploreRoute.tsx:936
+#: src/pages/app-page/createExploreRoute.tsx:961
 #: src/store/userPresenceStore.ts:44
 msgid "Offline"
 msgstr "Offline"
@@ -1109,14 +1109,14 @@ msgid "Don't Join"
 msgstr "Don't Join"
 
 #: src/components/modals/ServerInviteModal.tsx:85
-#: src/pages/app-page/createExploreRoute.tsx:164
+#: src/pages/app-page/createExploreRoute.tsx:165
 msgid "Visit Server"
 msgstr "Visit Server"
 
 #: src/components/modals/ServerInviteModal.tsx:94
 #: src/components/modals/ServerInviteModal.tsx:187
 #: src/components/modals/ServerInviteModal.tsx:198
-#: src/pages/app-page/createExploreRoute.tsx:164
+#: src/pages/app-page/createExploreRoute.tsx:165
 msgid "Join Server"
 msgstr "Join Server"
 
@@ -1125,7 +1125,7 @@ msgid "Login to Join"
 msgstr "Login to Join"
 
 #: src/components/modals/ServerInviteModal.tsx:120
-#: src/pages/app-page/createExploreRoute.tsx:124
+#: src/pages/app-page/createExploreRoute.tsx:125
 msgid "{memberCount, plural, =0 {<0>No</0> Members} one {<1>#</1> Member} other {<2>#</2> Members}}"
 msgstr "{memberCount, plural, =0 {<0>No</0> Members} one {<1>#</1> Member} other {<2>#</2> Members}}"
 
@@ -1226,6 +1226,18 @@ msgstr "Not Provided"
 #: src/components/modals/createAuthErrorModal.tsx:137
 msgid "Your account and data will be deleted in 15 days."
 msgstr "Your account and data will be deleted in 15 days."
+
+#: src/components/modals/createBumpExploreModal.tsx:33
+msgid "Bump {name}"
+msgstr "Bump {name}"
+
+#: src/components/modals/createBumpExploreModal.tsx:36
+msgid "Don't Bump"
+msgstr "Don't Bump"
+
+#: src/components/modals/createBumpExploreModal.tsx:37
+msgid "Bump"
+msgstr "Bump"
 
 #: src/components/modals/createPostModal.tsx:104
 msgid "Replies ~ {replyCount}"
@@ -1518,115 +1530,115 @@ msgstr "Password must be less than 72 characters."
 msgid "Registering..."
 msgstr "Registering..."
 
-#: src/pages/app-page/createExploreRoute.tsx:107
-#: src/pages/app-page/createExploreRoute.tsx:207
+#: src/pages/app-page/createExploreRoute.tsx:108
+#: src/pages/app-page/createExploreRoute.tsx:216
 msgid "by <0>{username}</0>"
 msgstr "by <0>{username}</0>"
 
-#: src/pages/app-page/createExploreRoute.tsx:145
-#: src/pages/app-page/createExploreRoute.tsx:245
+#: src/pages/app-page/createExploreRoute.tsx:146
+#: src/pages/app-page/createExploreRoute.tsx:254
 msgid "{count} Lifetime Bumps"
 msgstr "{count} Lifetime Bumps"
 
-#: src/pages/app-page/createExploreRoute.tsx:147
-#: src/pages/app-page/createExploreRoute.tsx:247
+#: src/pages/app-page/createExploreRoute.tsx:148
+#: src/pages/app-page/createExploreRoute.tsx:256
 msgid "Bumped <0>{date}</0>"
 msgstr "Bumped <0>{date}</0>"
 
-#: src/pages/app-page/createExploreRoute.tsx:168
-#: src/pages/app-page/createExploreRoute.tsx:262
+#: src/pages/app-page/createExploreRoute.tsx:172
+#: src/pages/app-page/createExploreRoute.tsx:274
 msgid "Bump ~ {bumpCount}"
 msgstr "Bump ~ {bumpCount}"
 
-#: src/pages/app-page/createExploreRoute.tsx:224
+#: src/pages/app-page/createExploreRoute.tsx:233
 msgid "{inServerCount, plural, =0 {<0>No</0> Servers} one {<1>#</1> Server} other {<2>#</2> Servers}}"
 msgstr "{inServerCount, plural, =0 {<0>No</0> Servers} one {<1>#</1> Server} other {<2>#</2> Servers}}"
 
-#: src/pages/app-page/createExploreRoute.tsx:259
+#: src/pages/app-page/createExploreRoute.tsx:268
 msgid "Invite Bot"
 msgstr "Invite Bot"
 
-#: src/pages/app-page/createExploreRoute.tsx:299
+#: src/pages/app-page/createExploreRoute.tsx:312
 msgid "Contributors: {maintainers}"
 msgstr "Contributors: {maintainers}"
 
-#: src/pages/app-page/createExploreRoute.tsx:315
+#: src/pages/app-page/createExploreRoute.tsx:328
 msgid "Apply Theme"
 msgstr "Apply Theme"
 
-#: src/pages/app-page/createExploreRoute.tsx:431
+#: src/pages/app-page/createExploreRoute.tsx:444
 msgid "A listing can be bumped once every 3 hours. All bumps reset every Monday at 0:00 UTC."
 msgstr "A listing can be bumped once every 3 hours. All bumps reset every Monday at 0:00 UTC."
 
-#: src/pages/app-page/createExploreRoute.tsx:435
+#: src/pages/app-page/createExploreRoute.tsx:448
 msgid "Please report bots that are malicious, broken themes or servers that break the TOS."
 msgstr "Please report bots that are malicious, broken themes or servers that break the TOS."
 
-#: src/pages/app-page/createExploreRoute.tsx:591
-#: src/pages/app-page/createExploreRoute.tsx:813
+#: src/pages/app-page/createExploreRoute.tsx:616
+#: src/pages/app-page/createExploreRoute.tsx:838
 msgid "Pinned Servers"
 msgstr "Pinned Servers"
 
-#: src/pages/app-page/createExploreRoute.tsx:603
+#: src/pages/app-page/createExploreRoute.tsx:628
 msgid "Bumped Servers"
 msgstr "Bumped Servers"
 
-#: src/pages/app-page/createExploreRoute.tsx:614
+#: src/pages/app-page/createExploreRoute.tsx:639
 msgid "Bumped Bots"
 msgstr "Bumped Bots"
 
-#: src/pages/app-page/createExploreRoute.tsx:621
+#: src/pages/app-page/createExploreRoute.tsx:646
 msgid "Recent Themes"
 msgstr "Recent Themes"
 
-#: src/pages/app-page/createExploreRoute.tsx:676
-#: src/pages/app-page/createExploreRoute.tsx:928
+#: src/pages/app-page/createExploreRoute.tsx:701
+#: src/pages/app-page/createExploreRoute.tsx:953
 #: src/pages/app-page/createServerMembersPane.tsx:100
 msgid "All"
 msgstr "All"
 
-#: src/pages/app-page/createExploreRoute.tsx:680
+#: src/pages/app-page/createExploreRoute.tsx:705
 msgid "Verified"
 msgstr "Verified"
 
-#: src/pages/app-page/createExploreRoute.tsx:684
+#: src/pages/app-page/createExploreRoute.tsx:709
 msgid "Clans"
 msgstr "Clans"
 
-#: src/pages/app-page/createExploreRoute.tsx:691
-#: src/pages/app-page/createExploreRoute.tsx:943
+#: src/pages/app-page/createExploreRoute.tsx:716
+#: src/pages/app-page/createExploreRoute.tsx:968
 msgid "Most Bumps"
 msgstr "Most Bumps"
 
-#: src/pages/app-page/createExploreRoute.tsx:695
-#: src/pages/app-page/createExploreRoute.tsx:947
+#: src/pages/app-page/createExploreRoute.tsx:720
+#: src/pages/app-page/createExploreRoute.tsx:972
 msgid "Most Members"
 msgstr "Most Members"
 
-#: src/pages/app-page/createExploreRoute.tsx:699
-#: src/pages/app-page/createExploreRoute.tsx:951
+#: src/pages/app-page/createExploreRoute.tsx:724
+#: src/pages/app-page/createExploreRoute.tsx:976
 msgid "Recently Added"
 msgstr "Recently Added"
 
-#: src/pages/app-page/createExploreRoute.tsx:703
-#: src/pages/app-page/createExploreRoute.tsx:955
+#: src/pages/app-page/createExploreRoute.tsx:728
+#: src/pages/app-page/createExploreRoute.tsx:980
 msgid "Recently Bumped"
 msgstr "Recently Bumped"
 
-#: src/pages/app-page/createExploreRoute.tsx:707
+#: src/pages/app-page/createExploreRoute.tsx:732
 msgid "Most Active"
 msgstr "Most Active"
 
-#: src/pages/app-page/createExploreRoute.tsx:932
+#: src/pages/app-page/createExploreRoute.tsx:957
 #: src/store/userPresenceStore.ts:20
 msgid "Online"
 msgstr "Online"
 
-#: src/pages/app-page/createExploreRoute.tsx:970
+#: src/pages/app-page/createExploreRoute.tsx:995
 msgid "Search servers..."
 msgstr "Search servers..."
 
-#: src/pages/app-page/createExploreRoute.tsx:982
+#: src/pages/app-page/createExploreRoute.tsx:1007
 msgid "Search bots..."
 msgstr "Search bots..."
 
@@ -2132,31 +2144,31 @@ msgstr "Copied to clipboard."
 msgid "{0, plural, =0 {<0>No</0> Use} one {<1>#</1> Use} other {<2>#</2> uses}}"
 msgstr "{0, plural, =0 {<0>No</0> Use} one {<1>#</1> Use} other {<2>#</2> uses}}"
 
-#: src/pages/app-page/server-settings/publishServerSettingsPage.tsx:58
+#: src/pages/app-page/server-settings/publishServerSettingsPage.tsx:59
 msgid "Publishing your server will make it be available on the <0>explore page</0>."
 msgstr "Publishing your server will make it be available on the <0>explore page</0>."
 
-#: src/pages/app-page/server-settings/publishServerSettingsPage.tsx:72
+#: src/pages/app-page/server-settings/publishServerSettingsPage.tsx:73
 msgid "Publish"
 msgstr "Publish"
 
-#: src/pages/app-page/server-settings/publishServerSettingsPage.tsx:73
+#: src/pages/app-page/server-settings/publishServerSettingsPage.tsx:74
 msgid "Publish this server to the explore page."
 msgstr "Publish this server to the explore page."
 
-#: src/pages/app-page/server-settings/publishServerSettingsPage.tsx:82
+#: src/pages/app-page/server-settings/publishServerSettingsPage.tsx:87
 msgid "Bump Server"
 msgstr "Bump Server"
 
-#: src/pages/app-page/server-settings/publishServerSettingsPage.tsx:83
+#: src/pages/app-page/server-settings/publishServerSettingsPage.tsx:88
 msgid "Bump this server to get to the top."
 msgstr "Bump this server to get to the top."
 
-#: src/pages/app-page/server-settings/publishServerSettingsPage.tsx:92
+#: src/pages/app-page/server-settings/publishServerSettingsPage.tsx:97
 msgid "Description"
 msgstr "Description"
 
-#: src/pages/app-page/server-settings/publishServerSettingsPage.tsx:191
+#: src/pages/app-page/server-settings/publishServerSettingsPage.tsx:196
 msgid "{bumpCount, plural, =0 {No bumps} one {# bump} other {# bumps}}"
 msgstr "{bumpCount, plural, =0 {No bumps} one {# bump} other {# bumps}}"
 
