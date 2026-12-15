@@ -7,6 +7,8 @@ export interface RecentEmoji {
   type: "default" | "custom";
   id: string;
 }
+
+export type CharBarOptions = "vm" | "gif" | "emoji" | "send";
 interface LocalStorageData {
   userToken: string;
   messageReplyShouldMention: boolean;
@@ -29,6 +31,8 @@ interface LocalStorageData {
   theme: Partial<Theme>;
   timeFormat: 12 | 24;
   language: string;
+  disabledCharBarOptions: CharBarOptions[];
+  disableAdvancedMarkupBar: boolean;
 }
 
 export type LocalStorageKeys = keyof LocalStorageData;

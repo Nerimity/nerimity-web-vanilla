@@ -2,12 +2,17 @@ import { t } from "@lingui/core/macro";
 
 import { SettingsBlock } from "../../../components/SettingsBlock";
 import { Button } from "../../../components/ui/button";
+import { Checkbox } from "../../../components/ui/checkbox";
 import { createColorPicker } from "../../../components/ui/ColorPicker";
 import { Dropdown } from "../../../components/ui/createDropdown";
 import { Input } from "../../../components/ui/input";
 import { alert } from "../../../components/ui/modal";
 import { closestFromEvent } from "../../../utils/dom";
-import { getLocalItem, setLocalItem } from "../../../utils/localStorage";
+import {
+  getLocalItem,
+  setLocalItem,
+  type CharBarOptions,
+} from "../../../utils/localStorage";
 import {
   CategoryThemes,
   getCurrentTheme,
@@ -15,6 +20,7 @@ import {
   ThemeType,
   updateTheme,
 } from "../../../utils/theme";
+import { userAgent } from "../../../utils/userAgent";
 import { type SettingsContext } from "./Settings";
 
 import style from "./interfaceSettingsPage.module.css";
@@ -24,6 +30,8 @@ const getStrings = () => ({
   twelveHour: t`12-Hour`,
   twentyFourHour: t`24-Hour`,
   customizeColors: t`Customize Colors`,
+  ChatbarOptions: t`Chat bar Options`,
+  disableAdvancedMarkupBar: t`Disable Advanced Markup Bar`,
 });
 
 const TimeFormat = () => [
@@ -49,6 +57,7 @@ const interfaceSettingsPage = (context: SettingsContext) => {
   let el = (
     <div class={style.page}>
       <TimeFormatBlock signal={signal} />
+      <ChatBarOptionsBlock signal={signal} />
       <ColorSettings signal={signal} />
     </div>
   ) as HTMLDivElement;
@@ -271,13 +280,106 @@ const ColorSettings = (props: { signal: AbortSignal }) => {
   return el;
 };
 
+const ChatBarOptionsBlock = (props: { signal: AbortSignal }) => {
+  const strings = getStrings();
+
+  const options = [
+    {
+      id: "vm",
+      icon: "mic",
+      label: t`Voice Message`,
+    },
+    {
+      id: "gif",
+      icon: "gif",
+      label: t`GIF Picker`,
+    },
+    {
+      id: "emoji",
+      icon: "face",
+      label: t`Emoji Picker`,
+    },
+    ...(!userAgent.mobile
+      ? [
+          {
+            id: "send",
+            icon: "send",
+            label: t`Send Message`,
+          } as const,
+        ]
+      : []),
+  ] as const;
+
+  const el = (<SettingsBlock.Group></SettingsBlock.Group>) as HTMLDivElement;
+
+  const rerender = () => {
+    el.replaceChildren(
+      <>
+        <SettingsBlock.Root>
+          <SettingsBlock.Icon name="chat" />
+          <SettingsBlock.Details title={strings.ChatbarOptions} />
+        </SettingsBlock.Root>
+        {options.map((o) => (
+          <SettingsBlock.Root clickable hideArrow data-id={o.id}>
+            <SettingsBlock.Icon name={o.icon} />
+            <SettingsBlock.Details title={o.label} />
+            <Checkbox.Root
+              checked={!getLocalItem("disabledCharBarOptions")?.includes(o.id)}
+            >
+              <Checkbox.Box />
+            </Checkbox.Root>
+          </SettingsBlock.Root>
+        ))}
+        <SettingsBlock.Root clickable hideArrow data-id={"advanced-markup-bar"}>
+          <SettingsBlock.Icon name="mobile_dots" />
+          <SettingsBlock.Details title={strings.disableAdvancedMarkupBar} />
+          <Checkbox.Root checked={!!getLocalItem("disableAdvancedMarkupBar")}>
+            <Checkbox.Box />
+          </Checkbox.Root>
+        </SettingsBlock.Root>
+      </>,
+    );
+  };
+  rerender();
+
+  el.addEventListener(
+    "click",
+    (e) => {
+      const clickedBlock = closestFromEvent(e, "[data-id]");
+      const id = clickedBlock?.dataset.id as
+        | CharBarOptions
+        | "advanced-markup-bar";
+      if (!id) return;
+
+      if (id === "advanced-markup-bar") {
+        setLocalItem(
+          "disableAdvancedMarkupBar",
+          !getLocalItem("disableAdvancedMarkupBar"),
+        );
+        rerender();
+        return;
+      }
+
+      let items = getLocalItem("disabledCharBarOptions") || [];
+      const isDisabled = items?.includes(id);
+      if (isDisabled) items = items.filter((itemId) => itemId !== id);
+      else items.push(id);
+      setLocalItem("disabledCharBarOptions", items);
+      rerender();
+    },
+    { signal: props.signal },
+  );
+
+  return el;
+};
+
+export { getStrings, interfaceSettingsPage as create };
+
 export function dashesToTitleCase(input: string): string {
   return input
     .replace(/-/g, " ")
     .replace(/(^|\s)\S/g, (match) => match.toUpperCase());
 }
-
-export { getStrings, interfaceSettingsPage as create };
 
 function getVarName(value: string): string | null {
   return value.match(/var\(\s*--([\w-]+)/)?.[1] ?? null;

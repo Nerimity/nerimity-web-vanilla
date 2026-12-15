@@ -14,6 +14,7 @@ import { MessageType } from "../../Types";
 import { formatTimestampRelative } from "../../utils/date";
 import type { CustomEmoji, EmojiData } from "../../utils/emojis";
 import { storeEmitter } from "../../utils/EventEmitter";
+import { getLocalItem, type CharBarOptions } from "../../utils/localStorage";
 import { userAgent } from "../../utils/userAgent";
 import { createFileInput } from "../FileInput";
 import { Icon } from "../icon";
@@ -48,6 +49,14 @@ export const createChatbar = () => {
   const jumpToPresent = createJumpToPresent({ signal });
   const slowdownModeIndicator = createSlowdownModeIndicator({ signal });
 
+  let gifPickerButton = (
+    <Button
+      class={[style.button!, style.gifPickerButton]}
+      icon="gif"
+      hoverBorder
+    />
+  ) as HTMLElement;
+
   let emojiPickerButton = (
     <Button class={[style.button!]} icon="face" hoverBorder />
   ) as HTMLElement;
@@ -75,9 +84,13 @@ export const createChatbar = () => {
     />
   ) as HTMLElement;
 
+  const disabledOptions = getLocalItem("disabledCharBarOptions") || [];
+
+  const isDisabled = (id: CharBarOptions) => disabledOptions.includes(id);
+
   let inputContainerEl = (
     <Input
-      showFormatBar
+      showFormatBar={!getLocalItem("disableAdvancedMarkupBar")}
       type="textarea"
       id="message-input"
       class={style.chatInput}
@@ -89,8 +102,9 @@ export const createChatbar = () => {
       }
       suffix={
         <div class={style.buttons}>
-          {emojiPickerButton}
-          {sendButton}
+          {!isDisabled("emoji") && emojiPickerButton}
+          {!isDisabled("gif") && gifPickerButton}
+          {!isDisabled("send") && sendButton}
           {editButton}
         </div>
       }
@@ -99,6 +113,14 @@ export const createChatbar = () => {
   let inputEl = inputContainerEl.querySelector(
     "textarea",
   )! as HTMLTextAreaElement;
+
+  const updateSendButtonVisibility = () => {
+    const property = channelStore.currentChannelProperty();
+    const isEditing = !!property?.editingMessage;
+    const hasContent = !!inputEl.value.trim() || !!property?.attachment;
+    sendButton.classList.toggle(style.hide!, isEditing || !hasContent);
+  };
+  updateSendButtonVisibility();
 
   handleFormatBar({
     signal,
@@ -145,23 +167,27 @@ export const createChatbar = () => {
     inputEl.setRangeText(`:${shortcode}: `, selStart, selEnd, "end");
     const property = channelStore.currentChannelProperty()!;
     property.content = inputEl.value;
+    updateSendButtonVisibility();
   };
 
   const onGifPick = (gif: KlipyItem) => {
-    inputEl.focus();
     inputEl.focus();
     const selStart = inputEl.selectionStart;
     const selEnd = inputEl.selectionEnd;
     inputEl.setRangeText(`${gif.url} `, selStart, selEnd, "end");
     const property = channelStore.currentChannelProperty()!;
     property.content = inputEl.value;
+    updateSendButtonVisibility();
   };
 
-  const handleEmojiClick = () => {
+  const handleExpressionClick = (type: "emoji" | "gif") => {
+    const showTabs = isDisabled("emoji") || isDisabled("gif");
     ExpressionPickerLazy({
       targetEl: emojiPickerButton,
       anchorEl: inputContainerEl,
       offset: { top: -34 },
+      defaultTab: type === "emoji" ? "emojis" : "GIFs",
+      tabs: showTabs ? undefined : [],
       onEmojiPick,
       onGifPick,
     });
@@ -197,6 +223,7 @@ export const createChatbar = () => {
   const handleInput = () => {
     const property = channelStore.currentChannelProperty()!;
     property.content = inputEl.value;
+    updateSendButtonVisibility();
     if (lastInputAt >= Date.now() - 4000) {
       return;
     }
@@ -216,7 +243,7 @@ export const createChatbar = () => {
     if (!value && !hasAttachment) return;
     property.content = "";
     inputEl.value = "";
-
+    updateSendButtonVisibility();
     textHeight.adjust();
 
     const formattedContent = formatMessage({ content: value });
@@ -297,7 +324,16 @@ export const createChatbar = () => {
   sendButton.addEventListener("click", sendMessage, { signal });
   editButton.addEventListener("click", sendMessage, { signal });
   attachButton.addEventListener("click", handleAttachClick, { signal });
-  emojiPickerButton.addEventListener("click", handleEmojiClick, { signal });
+  emojiPickerButton.addEventListener(
+    "click",
+    () => handleExpressionClick("emoji"),
+    { signal },
+  );
+  gifPickerButton.addEventListener(
+    "click",
+    () => handleExpressionClick("gif"),
+    { signal },
+  );
   const textHeight = createTextareaHeightHandler({ textarea: inputEl, signal });
 
   const render = () => {
@@ -337,6 +373,7 @@ export const createChatbar = () => {
 
     sendButton.classList.toggle(style.hide!, isEditing);
     editButton.classList.toggle(style.hide!, !isEditing);
+    updateSendButtonVisibility();
   };
 
   let visibilityTimeout: any;
@@ -374,7 +411,7 @@ export const createChatbar = () => {
         const muted = member?.isMuted();
         if (muted) {
           const timestamp = formatTimestampRelative(
-            member?.muteExpireAt!,
+            member?.muteExpireAt || 0,
             "none",
           );
           icon = "volume_off";
@@ -437,6 +474,7 @@ export const createChatbar = () => {
     () => {
       inputEl.focus();
       updateCancelButton();
+      updateSendButtonVisibility();
     },
     signal,
   );
