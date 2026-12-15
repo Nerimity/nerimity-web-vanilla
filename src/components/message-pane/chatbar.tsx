@@ -15,6 +15,7 @@ import { formatTimestampRelative } from "../../utils/date";
 import type { CustomEmoji, EmojiData } from "../../utils/emojis";
 import { storeEmitter } from "../../utils/EventEmitter";
 import { getLocalItem, type CharBarOptions } from "../../utils/localStorage";
+import { createMediaRecorder } from "../../utils/mediaRecorder";
 import { userAgent } from "../../utils/userAgent";
 import { createFileInput } from "../FileInput";
 import { Icon } from "../icon";
@@ -104,6 +105,7 @@ export const createChatbar = () => {
         <div class={style.buttons}>
           {!isDisabled("emoji") && emojiPickerButton}
           {!isDisabled("gif") && gifPickerButton}
+          {!isDisabled("vm") && <MicButton signal={signal} />}
           {!isDisabled("send") && sendButton}
           {editButton}
         </div>
@@ -555,5 +557,107 @@ const createFileClipboardHandler = (opts: { signal: AbortSignal }) => {
       channelStore.updateAttachment(channelStore.currentChannelId!, file);
     },
     { signal: opts.signal },
+  );
+};
+
+const MicButton = (props: { signal: AbortSignal }) => {
+  let stopButton = (
+    <Button class={[style.button!]} alert icon="mic" hoverBorder primary />
+  ) as HTMLElement;
+  let startButton = (
+    <Button class={[style.button!]} icon="mic" hoverBorder />
+  ) as HTMLElement;
+  let counterEl = (<div class={style.counter}>0:00</div>) as HTMLDivElement;
+
+  let recording = false;
+  let elapsedTime = 0;
+  let startedAt = 0;
+  let counterInterval: number | undefined;
+
+  const recorder = createMediaRecorder();
+
+  const updateCounter = () => {
+    const elapsedSeconds = Math.floor(
+      (elapsedTime + (recording ? Date.now() - startedAt : 0)) / 1000,
+    );
+    const minutes = Math.floor(elapsedSeconds / 60);
+    const seconds = elapsedSeconds % 60;
+    counterEl.textContent = `${minutes}:${seconds.toString().padStart(2, "0")}`;
+  };
+
+  const updateButton = () => {
+    stopButton.classList.add(style.hide!);
+    startButton.classList.add(style.hide!);
+    counterEl.classList.add(style.hide!);
+    if (recording) {
+      counterEl.classList.remove(style.hide!);
+      stopButton.classList.remove(style.hide!);
+    } else {
+      startButton.classList.remove(style.hide!);
+    }
+  };
+  updateButton();
+
+  let abort = false;
+  const handleStop = () => {
+    window.clearInterval(counterInterval);
+    counterInterval = undefined;
+    recording = false;
+    elapsedTime = 0;
+    startedAt = 0;
+    updateCounter();
+    updateButton();
+    recorder.stop();
+  };
+  const handleStart = async () => {
+    recording = true;
+    startedAt = Date.now();
+    counterInterval = window.setInterval(updateCounter, 1000);
+    updateButton();
+    const blob = await recorder.record().catch(() => {
+      window.clearInterval(counterInterval);
+      counterInterval = undefined;
+      recording = false;
+      elapsedTime = 0;
+      startedAt = 0;
+      updateCounter();
+      updateButton();
+    });
+    if (!blob) return;
+
+    if (abort) return;
+
+    const mimeType = blob.type || "audio/webm";
+    const extension = mimeType.includes("ogg")
+      ? "ogg"
+      : mimeType.includes("webm")
+        ? "webm"
+        : mimeType.includes("mp4")
+          ? "m4a"
+          : "webm";
+    const file = new File([blob], `voice.${extension}`, {
+      type: mimeType,
+    });
+    channelStore.updateAttachment(channelStore.currentChannelId!, file);
+  };
+
+  startButton.addEventListener("click", handleStart, { signal: props.signal });
+  stopButton.addEventListener("click", handleStop, { signal: props.signal });
+  props.signal.addEventListener(
+    "abort",
+    () => {
+      abort = true;
+      window.clearInterval(counterInterval);
+      recorder.stop();
+    },
+    { once: true },
+  );
+
+  return (
+    <>
+      {counterEl}
+      {startButton}
+      {stopButton}
+    </>
   );
 };

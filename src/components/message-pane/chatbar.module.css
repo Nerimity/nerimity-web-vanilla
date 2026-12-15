@@ -88,3 +88,13 @@
     border-radius: var(--radius-max);
   }
 }
+
+.counter {
+  align-self: center;
+  opacity: 0.6;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  &.hide {
+    display: none;
+  }
+}
