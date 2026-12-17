@@ -132,7 +132,6 @@ const connectionsSettingsPage = (context: SettingsContext) => {
 
       if (closestFromEvent(e, `[data-action="unlink"]`)) {
         if (appId) {
-          console.log(appId);
           OAuth2Unauthorize(appId).then(([, err]) => {
             if (err) {
               alert({ message: err.message });
