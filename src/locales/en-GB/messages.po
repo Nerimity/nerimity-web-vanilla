@@ -44,7 +44,7 @@ msgstr ""
 #: src/components/appHeader.tsx:44
 #: src/components/miniProfile.tsx:351
 #: src/components/sidebar.tsx:871
-#: src/pages/app-page/settings/Settings.ts:57
+#: src/pages/app-page/settings/Settings.ts:58
 #: src/pages/app-page/settings/accountSettingsPage.tsx:204
 msgid "Profile"
 msgstr ""
@@ -65,10 +65,10 @@ msgstr ""
 
 #: src/components/context-menus/ChannelContextMenu.tsx:145
 #: src/components/context-menus/ServerContextMenu.tsx:161
-#: src/pages/app-page/createHomePane.tsx:232
+#: src/pages/app-page/createHomePane.tsx:237
 #: src/pages/app-page/server-settings/ServerSettings.ts:73
 #: src/pages/app-page/server-settings/ServerSettings.ts:81
-#: src/pages/app-page/settings/Settings.ts:78
+#: src/pages/app-page/settings/Settings.ts:79
 msgid "Notifications"
 msgstr ""
 
@@ -551,28 +551,28 @@ msgstr ""
 msgid "{username} pinned a message."
 msgstr ""
 
-#: src/components/message-pane/chatbar.tsx:322
+#: src/components/message-pane/chatbar.tsx:360
 msgid "Message in {name}"
 msgstr ""
 
-#: src/components/message-pane/chatbar.tsx:328
+#: src/components/message-pane/chatbar.tsx:366
 msgid "Message {name}"
 msgstr ""
 
-#: src/components/message-pane/chatbar.tsx:359
+#: src/components/message-pane/chatbar.tsx:398
 msgid "You don't have permission to send messages in this channel."
 msgstr ""
 
-#: src/components/message-pane/chatbar.tsx:369
+#: src/components/message-pane/chatbar.tsx:408
 msgid "Confirm your email to send messages."
 msgstr ""
 
-#: src/components/message-pane/chatbar.tsx:371
+#: src/components/message-pane/chatbar.tsx:410
 #: src/components/modals/ConfirmEmailModal.tsx:137
 msgid "Confirm Email"
 msgstr ""
 
-#: src/components/message-pane/chatbar.tsx:381
+#: src/components/message-pane/chatbar.tsx:420
 msgid "You're muted until {timestamp}"
 msgstr ""
 
@@ -1650,52 +1650,52 @@ msgstr ""
 msgid "Search bots..."
 msgstr ""
 
-#: src/pages/app-page/createHomePane.tsx:224
+#: src/pages/app-page/createHomePane.tsx:229
 msgid "Feed"
 msgstr ""
 
-#: src/pages/app-page/createHomePane.tsx:228
+#: src/pages/app-page/createHomePane.tsx:233
 #: src/pages/app-page/profile-pane/createProfilePane.tsx:917
 msgid "Following"
 msgstr ""
 
-#: src/pages/app-page/createHomePane.tsx:252
+#: src/pages/app-page/createHomePane.tsx:257
 msgid "Latest"
 msgstr ""
 
-#: src/pages/app-page/createHomePane.tsx:253
+#: src/pages/app-page/createHomePane.tsx:258
 msgid "Liked in 7 Days"
 msgstr ""
 
-#: src/pages/app-page/createHomePane.tsx:254
+#: src/pages/app-page/createHomePane.tsx:259
 msgid "Liked in 30 Days"
 msgstr ""
 
-#: src/pages/app-page/createHomePane.tsx:255
+#: src/pages/app-page/createHomePane.tsx:260
 msgid "Liked All Time"
 msgstr ""
 
-#: src/pages/app-page/createHomePane.tsx:396
+#: src/pages/app-page/createHomePane.tsx:401
 msgid "<0><1>{username}</1></0> liked your post"
 msgstr ""
 
-#: src/pages/app-page/createHomePane.tsx:413
+#: src/pages/app-page/createHomePane.tsx:418
 msgid "<0><1>{username}</1></0> replied to your post"
 msgstr ""
 
-#: src/pages/app-page/createHomePane.tsx:431
+#: src/pages/app-page/createHomePane.tsx:436
 msgid "<0><1>{username}</1></0> followed you"
 msgstr ""
 
-#: src/pages/app-page/createHomePane.tsx:449
+#: src/pages/app-page/createHomePane.tsx:454
 msgid "<0><1>{username}</1></0> reposted your post"
 msgstr ""
 
-#: src/pages/app-page/createHomePane.tsx:466
+#: src/pages/app-page/createHomePane.tsx:471
 msgid "<0><1>{username}</1></0> mentioned you"
 msgstr ""
 
-#: src/pages/app-page/createHomePane.tsx:483
+#: src/pages/app-page/createHomePane.tsx:488
 msgid "Unknown notification"
 msgstr ""
 
@@ -1785,7 +1785,7 @@ msgid "Mutual Servers"
 msgstr ""
 
 #: src/pages/app-page/profile-pane/createProfilePane.tsx:677
-#: src/pages/app-page/settings/Settings.ts:71
+#: src/pages/app-page/settings/Settings.ts:72
 msgid "Badges"
 msgstr ""
 
@@ -2144,7 +2144,7 @@ msgid "{0, plural, =0 {No invites} one {# invite  } other {# invites}}"
 msgstr ""
 
 #: src/pages/app-page/server-settings/inviteSettingsPage.tsx:155
-#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:259
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:268
 msgid "Copied to clipboard."
 msgstr ""
 
@@ -2463,55 +2463,85 @@ msgstr ""
 msgid "Your posts and messages may take weeks to delete."
 msgstr ""
 
-#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:23
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:29
 #: src/pages/app-page/settings/languageSettingsPage.tsx:14
 msgid "Time Format"
 msgstr ""
 
-#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:24
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:30
 #: src/pages/app-page/settings/languageSettingsPage.tsx:15
 msgid "12-Hour"
 msgstr ""
 
-#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:25
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:31
 #: src/pages/app-page/settings/languageSettingsPage.tsx:16
 msgid "24-Hour"
 msgstr ""
 
-#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:26
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:32
 #: src/pages/app-page/settings/languageSettingsPage.tsx:17
 msgid "Customize Colors"
 msgstr "Customise Colours"
 
-#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:116
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:33
+msgid "Chat bar Options"
+msgstr ""
+
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:34
+msgid "Disable Advanced Markup Bar"
+msgstr ""
+
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:125
 msgid "Edit theme colors & import/export."
 msgstr "Edit theme colours & import/export."
 
-#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:124
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:133
 msgid "Export"
 msgstr ""
 
-#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:127
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:136
 msgid "Import"
 msgstr ""
 
-#: src/pages/app-page/settings/Settings.ts:50
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:290
+msgid "Voice Message"
+msgstr ""
+
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:295
+msgid "GIF Picker"
+msgstr ""
+
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:300
+msgid "Emoji Picker"
+msgstr ""
+
+#: src/pages/app-page/settings/InterfaceSettingsPage.tsx:307
+#: src/utils/RolePermissionFlag.ts:12
+#: src/utils/channelPermissionFlag.ts:12
+msgid "Send Message"
+msgstr ""
+
+#: src/pages/app-page/settings/Settings.ts:51
 msgid "Account"
 msgstr ""
 
-#: src/pages/app-page/settings/Settings.ts:64
+#: src/pages/app-page/settings/Settings.ts:65
 msgid "Sessions"
 msgstr ""
 
-#: src/pages/app-page/settings/Settings.ts:85
+#: src/pages/app-page/settings/Settings.ts:86
+msgid "Connections"
+msgstr ""
+
+#: src/pages/app-page/settings/Settings.ts:93
 msgid "Privacy"
 msgstr ""
 
-#: src/pages/app-page/settings/Settings.ts:92
+#: src/pages/app-page/settings/Settings.ts:100
 msgid "Interface"
 msgstr ""
 
-#: src/pages/app-page/settings/Settings.ts:99
+#: src/pages/app-page/settings/Settings.ts:107
 msgid "Language"
 msgstr ""
 
@@ -2579,6 +2609,30 @@ msgstr ""
 
 #: src/pages/app-page/settings/badgeSettingsPage.tsx:203
 msgid "Support Methods"
+msgstr ""
+
+#: src/pages/app-page/settings/connectionsSettingsPage.tsx:49
+msgid "Linking your Google account will allow you to login using Google quickly and easily."
+msgstr ""
+
+#: src/pages/app-page/settings/connectionsSettingsPage.tsx:57
+msgid "Unlink"
+msgstr ""
+
+#: src/pages/app-page/settings/connectionsSettingsPage.tsx:60
+msgid "Link"
+msgstr ""
+
+#: src/pages/app-page/settings/connectionsSettingsPage.tsx:67
+msgid "Third Party Connections"
+msgstr ""
+
+#: src/pages/app-page/settings/connectionsSettingsPage.tsx:69
+msgid "{count, plural, =0 {No connections} one {# connection} other {# connections}}"
+msgstr ""
+
+#: src/pages/app-page/settings/connectionsSettingsPage.tsx:92
+msgid "Unauthorise"
 msgstr ""
 
 #: src/pages/app-page/settings/createSettingsRoute.tsx:53
@@ -2763,23 +2817,23 @@ msgstr ""
 msgid "Last seen {date}"
 msgstr ""
 
-#: src/store/accountStore.ts:214
+#: src/store/accountStore.ts:216
 msgid "Invalid token."
 msgstr ""
 
-#: src/store/accountStore.ts:218
+#: src/store/accountStore.ts:220
 msgid "Authentication error."
 msgstr ""
 
-#: src/store/accountStore.ts:222
+#: src/store/accountStore.ts:224
 msgid "Authenticating..."
 msgstr ""
 
-#: src/store/accountStore.ts:225
+#: src/store/accountStore.ts:227
 msgid "Connecting..."
 msgstr ""
 
-#: src/store/accountStore.ts:227
+#: src/store/accountStore.ts:229
 msgid "Connected!"
 msgstr ""
 
@@ -2805,11 +2859,6 @@ msgstr ""
 
 #: src/utils/RolePermissionFlag.ts:8
 msgid "Enables all permissions."
-msgstr ""
-
-#: src/utils/RolePermissionFlag.ts:12
-#: src/utils/channelPermissionFlag.ts:12
-msgid "Send Message"
 msgstr ""
 
 #: src/utils/RolePermissionFlag.ts:16
@@ -3105,6 +3154,18 @@ msgstr "English (British)"
 #: src/utils/lingui.ts:9
 msgid "!meta.flag"
 msgstr "🇬🇧"
+
+#: src/utils/mediaRecorder.ts:30
+msgid "MediaRecorder is not supported in this browser."
+msgstr ""
+
+#: src/utils/mediaRecorder.ts:39
+msgid "Microphone permission was denied."
+msgstr ""
+
+#: src/utils/mediaRecorder.ts:60
+msgid "Unable to record audio."
+msgstr ""
 
 #: src/utils/notifications.ts:136
 msgid "Attachment"
