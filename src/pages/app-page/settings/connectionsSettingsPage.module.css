@@ -1,0 +1,15 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.thirdPartyIcons {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.connectionCount {
+  opacity: 0.6;
+  font-size: 14px;
+}

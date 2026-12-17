@@ -7,6 +7,7 @@ import {
   type RawNotice,
   type RawReminder,
   type RawServerFolder,
+  type RawUserConnection,
   type RawUserNotificationSettings,
 } from "../Types";
 import { Collection } from "../utils/Collection";
@@ -58,6 +59,7 @@ export type CurrentUser = User & {
   hideFollowing: boolean;
 
   reminders: RawReminder[];
+  connections: RawUserConnection[];
 };
 
 function createAccountStore() {

@@ -357,6 +357,31 @@ export interface RawMessageReaction {
   count: number;
 }
 
+export interface RawApplication {
+  id: string;
+  name: string;
+  description?: string;
+  avatar?: string;
+
+  botUserId?: string;
+  botUser?: RawUser;
+
+  creatorAccount?: {
+    user: RawUser;
+  };
+  creatorAccountId: string;
+  createdAt: number;
+  redirectUris: string[];
+  clientSecret?: string;
+}
+
+export type UserConnectionProvider = "GOOGLE" | "GOOGLE_DRIVE";
+export interface RawUserConnection {
+  id: string;
+  provider: UserConnectionProvider;
+  connectedAt: number;
+}
+
 export interface PartialMessage {
   id: string;
   content?: string;

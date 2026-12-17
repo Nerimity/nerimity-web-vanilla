@@ -3,6 +3,7 @@ import { t } from "@lingui/core/macro";
 import type { CropPoints } from "../../../components/ui/ImageCropModal";
 import * as accountSettingsPage from "./accountSettingsPage";
 import * as badgeSettingsPage from "./badgeSettingsPage";
+import * as connectionsSettingsPage from "./connectionsSettingsPage";
 import * as InterfaceSettingsPage from "./InterfaceSettingsPage";
 import * as languageSettingsPage from "./languageSettingsPage";
 import * as notificationSettingsPage from "./notificationSettingsPage";
@@ -78,6 +79,13 @@ export const Settings: Setting[] = [
     name: () => t`Notifications`,
     path: "/notifications",
     load: notificationSettingsPage,
+  },
+  {
+    id: "connections",
+    icon: "hub",
+    name: () => t`Connections`,
+    path: "/connections",
+    load: connectionsSettingsPage,
   },
   {
     id: "privacy",

@@ -297,3 +297,9 @@ export function createGoogleAccountLink(login?: boolean) {
     useToken: true,
   });
 }
+export function unlinkGoogleAccount() {
+  return request<string>("/connections/google/unlink-account", {
+    method: "POST",
+    useToken: true,
+  });
+}

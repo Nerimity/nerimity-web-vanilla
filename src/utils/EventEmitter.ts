@@ -89,6 +89,7 @@ type StoreEvents = {
   "post:updated": RawPost;
   quote_message: { message: Message };
   "reminders:update": void;
+  "user:connections_update": void;
 };
 
 export const storeEmitter = createEventEmitter<StoreEvents>();

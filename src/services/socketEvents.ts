@@ -32,6 +32,7 @@ import {
   type RawServerRole,
   type RawUser,
   type RawUserActivity,
+  type RawUserConnection,
   type RawUserNotificationSettings,
   type RawUserPresence,
   type ServerClan,
@@ -98,6 +99,9 @@ const handlers: Record<string, (payload: any) => void> = {
   "user:reminder_remove": onReminderRemove,
   "user:reminder_add": onReminderAdd,
   "user:reminder_update": onReminderUpdate,
+
+  "user:connection_removed": onUserConnectionRemoved,
+  "user:connection_added": onUserConnectionAdded,
 };
 
 const dispatch = (event: string, payload: any) => {
@@ -177,10 +181,6 @@ function onAuthenticated(payload: any) {
 
   showWarnModal();
 }
-
-// function onServerChannelUpdated  (payload: any){
-//   // channelStore.updateChannel(payload.channelId, payload);
-// };
 
 function onUserPresenceUpdate(payload: {
   userId: string;
@@ -634,4 +634,19 @@ function onReminderUpdate(payload: RawReminder) {
   user.reminders = user.reminders.filter((r) => r.id !== payload.id);
   user.reminders.push(payload);
   storeEmitter.emit("reminders:update");
+}
+
+function onUserConnectionRemoved(payload: { connectionId: string }) {
+  const user = accountStore.currentUser;
+  if (!user) return;
+  user.connections = user.connections.filter(
+    (c) => c.id !== payload.connectionId,
+  );
+  storeEmitter.emit("user:connections_update");
+}
+function onUserConnectionAdded(payload: { connection: RawUserConnection }) {
+  const user = accountStore.currentUser;
+  if (!user) return;
+  user.connections.push(payload.connection);
+  storeEmitter.emit("user:connections_update");
 }

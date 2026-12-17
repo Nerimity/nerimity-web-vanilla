@@ -24,6 +24,8 @@ export default defineConfig({
     devRerenderHighlighter(),
     googleFontsLocal({
       icons: [
+        "link_off",
+        "hub",
         "mobile_dots",
         "mic",
         "library_add_check",

@@ -10,8 +10,8 @@ live: https://vanilla.nerimity.com
 - [x] `user:updated`
 - [x] `user:notice_created`
 
-- [ ] `user:connection_added`
-- [ ] `user:connection_removed`
+- [x] `user:connection_added`
+- [x] `user:connection_removed`
 
 - [x] `user:notification_settings_update`
 
