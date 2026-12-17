@@ -227,3 +227,14 @@
     }
   }
 }
+
+.announceItem {
+  position: relative;
+}
+.closeButton {
+  position: absolute;
+  z-index: 1111;
+  top: 4px;
+  right: 7px;
+  padding: 4px;
+}

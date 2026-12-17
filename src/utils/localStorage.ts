@@ -1,5 +1,6 @@
 import type { KlipyItem } from "../services/klipyService";
 import type { DiscoverSort } from "../services/PostService";
+import type { RawPost } from "../Types";
 import type { Sound, SoundType } from "./sounds";
 import type { Theme } from "./theme";
 
@@ -33,6 +34,8 @@ interface LocalStorageData {
   language: string;
   disabledCharBarOptions: CharBarOptions[];
   disableAdvancedMarkupBar: boolean;
+  announcementsCache: RawPost[];
+  hiddenAnnouncementIds: string[];
 }
 
 export type LocalStorageKeys = keyof LocalStorageData;

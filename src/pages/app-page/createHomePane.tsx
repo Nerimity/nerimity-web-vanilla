@@ -14,6 +14,7 @@ import {
 import { PostsArea } from "../../components/posts/PostsArea";
 import { SettingsBlock } from "../../components/SettingsBlock";
 import { Avatar } from "../../components/ui/avatar";
+import { Button } from "../../components/ui/button";
 import { Dropdown } from "../../components/ui/createDropdown";
 import { Item } from "../../components/ui/item";
 import { Link } from "../../components/ui/link";
@@ -22,6 +23,7 @@ import { cdnUrl } from "../../config";
 import { Dynamic } from "../../dynamic";
 import {
   dismissPostNotifications,
+  getAnnouncementPosts,
   getPostNotificationCount,
   getPostNotifications,
   type DiscoverSort,
@@ -34,10 +36,12 @@ import {
 import { userStore } from "../../store/userStore";
 import {
   PostNotificationType,
+  type RawPost,
   type RawPostNotification,
   type RawUserActivity,
 } from "../../Types";
 import { dateMarkerLabel, getTime } from "../../utils/date";
+import { closestFromEvent } from "../../utils/dom";
 import { storeEmitter } from "../../utils/EventEmitter";
 import { getFont } from "../../utils/font";
 import { getLocalItem, setLocalItem } from "../../utils/localStorage";
@@ -53,6 +57,7 @@ const createHomePane = ({ content }: RouteContext) => {
   let el = (
     <div class={style.container}>
       <div class={style.mainContent}>
+        <AnnouncementPosts signal={signal} />
         <PostSection signal={signal} />
       </div>
       <Sidebar signal={signal} />
@@ -550,5 +555,81 @@ const NotificationItemItem = (props: {
         </SettingsBlock.Root>
       )}
     </>
+  );
+};
+
+const AnnouncementPosts = (props: { signal: AbortSignal }) => {
+  const el = (<div></div>) as HTMLDivElement;
+
+  let posts = getLocalItem("announcementsCache") || [];
+
+  const hiddenAnnouncementIds = () => {
+    return getLocalItem("hiddenAnnouncementIds") || [];
+  };
+
+  const rerender = () => {
+    el.replaceChildren(
+      <>
+        {posts
+          .filter((p) => !hiddenAnnouncementIds().includes(p.id))
+          .map((p) => (
+            <AnnounceItem post={p} container={el} />
+          ))}
+      </>,
+    );
+  };
+
+  createPostHandler({
+    signal: props.signal,
+    container: el,
+  });
+
+  getAnnouncementPosts().then(([res, err]) => {
+    if (err) return;
+    posts = res || [];
+    setLocalItem("announcementsCache", posts);
+
+    hiddenAnnouncementIds().forEach((id) => {
+      if (!posts.find((post) => post.id === id)) {
+        setLocalItem(
+          "hiddenAnnouncementIds",
+          hiddenAnnouncementIds().filter((id) => id !== id),
+        );
+      }
+    });
+
+    rerender();
+  });
+
+  el.addEventListener(
+    "click",
+    (e) => {
+      const announceItem = closestFromEvent(e, "[data-announce-post-id]");
+      const postId = announceItem?.dataset.announcePostId;
+      if (!postId) return;
+      if (closestFromEvent(e, `.${style.closeButton}`)) {
+        const ids = hiddenAnnouncementIds();
+        ids.push(postId);
+        setLocalItem("hiddenAnnouncementIds", ids);
+        rerender();
+      }
+    },
+    { signal: props.signal },
+  );
+
+  rerender();
+  return el;
+};
+
+const AnnounceItem = (props: { post: RawPost; container: HTMLDivElement }) => {
+  return (
+    <div class={style.announceItem} data-announce-post-id={props.post.id}>
+      <PostItem
+        post={props.post}
+        container={props.container}
+        hideNewDayMarker
+      />
+      <Button class={style.closeButton} icon="close" alert />
+    </div>
   );
 };

@@ -274,3 +274,10 @@ export const editPost = async (postId: string, content: string) => {
   });
   return data;
 };
+
+export const getAnnouncementPosts = async () => {
+  return request<RawPost[]>("/posts/announcement", {
+    useToken: true,
+    method: "GET",
+  });
+};
