@@ -1121,11 +1121,11 @@ msgstr ""
 
 #: src/components/modals/OauthAuthorizeModal.tsx:128
 msgid "Don't Authorize"
-msgstr ""
+msgstr "Don't Authorise"
 
 #: src/components/modals/OauthAuthorizeModal.tsx:130
 msgid "Authorize"
-msgstr ""
+msgstr "Authorise"
 
 #: src/components/modals/OauthAuthorizeModal.tsx:151
 msgid "{appName} wants to access your account"
