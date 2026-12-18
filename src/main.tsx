@@ -36,6 +36,7 @@ updateFavicon();
   const HomePage = () => import("./pages/HomePage");
   const TestingPage = () => import("./pages/TestingPage");
   const ServerInvitePage = () => import("./pages/ServerInvitePage");
+  const OauthAuthorizePage = () => import("./pages/OauthAuthorizePage");
   const BotInvitePage = () => import("./pages/BotInvitePage");
 
   const App = async () => {
@@ -121,6 +122,11 @@ updateFavicon();
     router.createMatchListener(
       "/i/:code",
       handleEnter(() => navigate(ServerInvitePage)),
+      { signal },
+    );
+    router.createMatchListener(
+      "/authorize",
+      handleEnter(() => navigate(OauthAuthorizePage)),
       { signal },
     );
     router.createMatchListener(

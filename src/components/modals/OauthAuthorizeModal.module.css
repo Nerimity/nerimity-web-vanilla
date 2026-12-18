@@ -1,0 +1,144 @@
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 8px;
+}
+.group {
+  width: 100%;
+  max-width: 400px;
+  margin-right: 10px;
+  margin-left: 10px;
+}
+
+.fontContainer {
+  padding: 10px;
+  font-size: 16px;
+  .text {
+    background-color: rgb(44, 44, 44);
+  }
+}
+
+body .oauthAuthorizeModal {
+  .info {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .errorContainer {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    height: 200px;
+
+    padding: 16px;
+    font-size: 16px;
+    gap: 8px;
+    .errorIcon {
+      color: var(--alert-color);
+      font-size: 38px;
+    }
+  }
+}
+
+.title {
+  margin-top: 24px;
+  margin-bottom: 28px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: bold;
+}
+.oauthAuthorizeModal .info > .titleSkeleton {
+  width: 280px;
+  max-width: 80%;
+  height: 16px;
+  margin-top: 24px;
+  margin-bottom: 28px;
+  border-radius: 4px;
+}
+.userPreviewContainer {
+  display: flex;
+  align-items: center;
+
+  justify-content: center;
+  gap: 80px;
+}
+
+.displayUser {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  .avatar {
+    margin-bottom: 18px;
+  }
+}
+.avatarSkeleton {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+}
+.usernameSkeleton {
+  width: 80px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.subtitle {
+  align-self: flex-start;
+}
+
+.subtitle {
+  opacity: 0.6;
+  font-weight: bold;
+}
+.subtitleSkeleton {
+  width: 72px;
+  height: 14px;
+  align-self: flex-start;
+  border-radius: 4px;
+}
+
+.permissions {
+  display: flex;
+  align-self: flex-start;
+  flex-direction: column;
+  margin-top: 6px;
+  margin-left: 2px;
+  pointer-events: none;
+  gap: 8px;
+}
+.permissionSkeleton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.checkboxSkeleton {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+}
+.permissionLabelSkeleton {
+  width: 180px;
+  height: 12px;
+  border-radius: 4px;
+}
+.otherDetails {
+  display: flex;
+
+  align-self: flex-start;
+  flex-direction: column;
+  margin-top: 12px;
+  opacity: 0.7;
+  font-size: 12px;
+  gap: 8px;
+}
+.detailSkeleton {
+  width: 160px;
+  height: 10px;
+  border-radius: 4px;
+}

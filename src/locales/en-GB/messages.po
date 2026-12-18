@@ -595,7 +595,7 @@ msgstr ""
 #: src/components/posts/deletePostModal.tsx:70
 #: src/pages/app-page/server-settings/welcomeScreenQuestionServerSettingsPage.tsx:290
 #: src/pages/app-page/server-settings/welcomeScreenServerSettingsPage.tsx:111
-#: src/pages/app-page/settings/UpdateDMNoticeModal.tsx:23
+#: src/pages/app-page/settings/UpdateNoticeModal.tsx:31
 msgid "Delete"
 msgstr ""
 
@@ -603,7 +603,7 @@ msgstr ""
 #: src/components/modals/GenericDeleteModal.tsx:76
 #: src/components/posts/deletePostModal.tsx:56
 #: src/pages/app-page/settings/DeleteAccountModal.tsx:108
-#: src/pages/app-page/settings/UpdateDMNoticeModal.tsx:23
+#: src/pages/app-page/settings/UpdateNoticeModal.tsx:31
 msgid "Deleting..."
 msgstr ""
 
@@ -696,7 +696,7 @@ msgstr ""
 
 #: src/components/message-pane/slowdownModeIndicator.tsx:18
 #: src/components/message-pane/slowdownModeIndicator.tsx:55
-#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:43
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:44
 msgid "Slow Mode"
 msgstr ""
 
@@ -726,6 +726,7 @@ msgstr ""
 #: src/components/miniProfile.tsx:371
 #: src/components/modals/LogoutModal.tsx:40
 #: src/components/modals/LogoutModal.tsx:53
+#: src/components/modals/OauthAuthorizeModal.tsx:276
 #: src/components/modals/createAuthErrorModal.tsx:53
 msgid "Logout"
 msgstr ""
@@ -792,6 +793,7 @@ msgstr ""
 #: src/components/modals/AddFriendModal.tsx:44
 #: src/components/modals/BotInviteModal.tsx:89
 #: src/components/modals/BotInviteModal.tsx:121
+#: src/components/modals/OauthAuthorizeModal.tsx:117
 #: src/components/modals/ServerInviteModal.tsx:71
 msgid "Close"
 msgstr ""
@@ -864,6 +866,7 @@ msgstr ""
 
 #: src/components/modals/BotInviteModal.tsx:89
 #: src/components/modals/BotInviteModal.tsx:121
+#: src/components/modals/OauthAuthorizeModal.tsx:117
 #: src/components/modals/ServerInviteModal.tsx:71
 msgid "Back to Nerimity"
 msgstr ""
@@ -936,13 +939,13 @@ msgid "Update Folder"
 msgstr ""
 
 #: src/components/modals/EditFolderModal.tsx:71
-#: src/pages/app-page/settings/UpdateDMNoticeModal.tsx:57
+#: src/pages/app-page/settings/UpdateNoticeModal.tsx:68
 #: src/pages/app-page/settings/profileSettingsPage.tsx:459
 msgid "Don't Update"
 msgstr ""
 
 #: src/components/modals/EditFolderModal.tsx:78
-#: src/pages/app-page/settings/UpdateDMNoticeModal.tsx:24
+#: src/pages/app-page/settings/UpdateNoticeModal.tsx:32
 msgid "Update"
 msgstr ""
 
@@ -1106,6 +1109,40 @@ msgstr ""
 
 #: src/components/modals/MuteMemberModal.tsx:180
 msgid "Don't Unmute"
+msgstr ""
+
+#: src/components/modals/OauthAuthorizeModal.tsx:101
+msgid "No scopes provided."
+msgstr ""
+
+#: src/components/modals/OauthAuthorizeModal.tsx:104
+msgid "Invalid scopes provided."
+msgstr ""
+
+#: src/components/modals/OauthAuthorizeModal.tsx:128
+msgid "Don't Authorize"
+msgstr ""
+
+#: src/components/modals/OauthAuthorizeModal.tsx:130
+msgid "Authorize"
+msgstr ""
+
+#: src/components/modals/OauthAuthorizeModal.tsx:151
+msgid "{appName} wants to access your account"
+msgstr ""
+
+#: src/components/modals/OauthAuthorizeModal.tsx:169
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:46
+#: src/pages/app-page/server-settings/roleServerSettingsPage.tsx:33
+msgid "Permissions"
+msgstr ""
+
+#: src/components/modals/OauthAuthorizeModal.tsx:188
+msgid "App created by <0>{creatorUsername}</0>"
+msgstr ""
+
+#: src/components/modals/OauthAuthorizeModal.tsx:200
+msgid "App created at {createdAt}"
 msgstr ""
 
 #: src/components/modals/PinsModal.tsx:88
@@ -1827,7 +1864,7 @@ msgid "Unfriending..."
 msgstr ""
 
 #: src/pages/app-page/server-settings/ServerSettings.ts:59
-#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:37
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:38
 msgid "General"
 msgstr ""
 
@@ -1942,63 +1979,67 @@ msgstr ""
 msgid "<0>Banned At: </0><1>{bannedAt}</1>"
 msgstr ""
 
-#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:38
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:39
 msgid "Webhooks"
 msgstr ""
 
-#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:39
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:40
 #: src/pages/app-page/server-settings/generalServerSettingsPage.tsx:27
 #: src/pages/app-page/server-settings/roleServerSettingsPage.tsx:27
 msgid "Name"
 msgstr ""
 
-#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:40
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:41
 msgid "Channel Icon"
 msgstr ""
 
-#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:41
-#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:329
-#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:513
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:42
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:345
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:529
 msgid "Delete Channel"
 msgstr ""
 
-#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:42
-#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:752
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:43
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:768
 msgid "Delete Webhook"
 msgstr ""
 
-#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:45
-#: src/pages/app-page/server-settings/roleServerSettingsPage.tsx:33
-msgid "Permissions"
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:47
+#: src/pages/app-page/settings/UpdateNoticeModal.tsx:49
+msgid "Channel Notice"
 msgstr ""
 
-#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:250
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:252
 msgid "Specify how long a user must wait before they can send a message."
 msgstr ""
 
-#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:268
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:266
+msgid "Show a notice when a user enters this channel for the first time."
+msgstr ""
+
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:277
 msgid "Permanently delete this channel and all associated data."
 msgstr ""
 
-#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:563
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:579
 #: src/pages/app-page/server-settings/channelsServerSettingsPage.tsx:44
 #: src/pages/app-page/server-settings/inviteSettingsPage.tsx:85
 msgid "Create"
 msgstr ""
 
-#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:655
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:671
 msgid "Execute actions using this link"
 msgstr ""
 
-#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:670
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:686
 msgid "Permanently delete this webhook and all associated data."
 msgstr ""
 
-#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:720
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:736
 msgid "Copied Webhook URL"
 msgstr ""
 
-#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:722
+#: src/pages/app-page/server-settings/channelServerSettingsPage.tsx:738
 msgid "Webhook URL copied To clipboard."
 msgstr ""
 
@@ -2545,11 +2586,11 @@ msgstr ""
 msgid "Language"
 msgstr ""
 
-#: src/pages/app-page/settings/UpdateDMNoticeModal.tsx:24
+#: src/pages/app-page/settings/UpdateNoticeModal.tsx:32
 msgid "Updating..."
 msgstr ""
 
-#: src/pages/app-page/settings/UpdateDMNoticeModal.tsx:40
+#: src/pages/app-page/settings/UpdateNoticeModal.tsx:49
 #: src/pages/app-page/settings/accountSettingsPage.tsx:36
 msgid "DM Notice"
 msgstr ""
@@ -2851,6 +2892,30 @@ msgstr ""
 
 #: src/store/userPresenceStore.ts:38
 msgid "Do Not Disturb"
+msgstr ""
+
+#: src/utils/ApplicationPermissionFlag.ts:5
+msgid "User Info"
+msgstr ""
+
+#: src/utils/ApplicationPermissionFlag.ts:6
+msgid "Access to your user information."
+msgstr ""
+
+#: src/utils/ApplicationPermissionFlag.ts:11
+msgid "User Email"
+msgstr ""
+
+#: src/utils/ApplicationPermissionFlag.ts:12
+msgid "Access to your email address"
+msgstr ""
+
+#: src/utils/ApplicationPermissionFlag.ts:17
+msgid "User Servers\""
+msgstr ""
+
+#: src/utils/ApplicationPermissionFlag.ts:18
+msgid "Get the list of servers you are in"
 msgstr ""
 
 #: src/utils/RolePermissionFlag.ts:5
