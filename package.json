@@ -47,7 +47,7 @@
     "@lingui/react": "^6.13.0",
     "@lingui/vite-plugin": "^6.13.0",
     "@types/sortablejs": "^1.15.9",
-    "eslint-plugin-lingui": "^0.17.0",
+    "eslint-plugin-lingui": "^0.17.1",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
     "typescript": "~7.0.2",
