@@ -6,11 +6,13 @@ import { Button } from "../../../components/ui/button";
 import { Input } from "../../../components/ui/input";
 import { alert } from "../../../components/ui/modal";
 import {
+  createAppBotUser,
   getApplication,
   updateApp,
 } from "../../../services/applicationService";
 import type { RawApplication } from "../../../Types";
 import { createUpdatedHandler } from "../../../utils/createUpdatedHandler";
+import { closestFromEvent } from "../../../utils/dom";
 import { router } from "../../../utils/router";
 import { type SettingsContext } from "./Settings";
 
@@ -41,6 +43,26 @@ const applicationSettingsPage = (context: SettingsContext) => {
   const actions = createSettingsActions({ signal });
   const updateHandler = createUpdatedHandler(initialValues, signal);
 
+  const otherEl = (<div></div>) as HTMLDivElement;
+
+  const rerenderOther = () => {
+    otherEl.replaceChildren(
+      <SettingsBlock.Group>
+        <SettingsBlock.Root href={app?.botUser ? `./bot` : undefined}>
+          <SettingsBlock.Icon name="robot_2" />
+          <SettingsBlock.Details title={t`Bot User`} />
+          {!app?.botUser && (
+            <Button data-action="create-bot" icon="add" label={t`Create Bot`} />
+          )}
+        </SettingsBlock.Root>
+        <SettingsBlock.Root href="#">
+          <SettingsBlock.Icon name="lock" />
+          <SettingsBlock.Details title={t`OAuth2`} />
+        </SettingsBlock.Root>
+      </SettingsBlock.Group>,
+    );
+  };
+
   let el = (
     <div class={style.page}>
       <div>
@@ -64,17 +86,7 @@ const applicationSettingsPage = (context: SettingsContext) => {
           <Input disabled value={""} data-id />
         </SettingsBlock.Root>
       </SettingsBlock.Group>
-
-      <SettingsBlock.Group>
-        <SettingsBlock.Root href="#">
-          <SettingsBlock.Icon name="robot_2" />
-          <SettingsBlock.Details title={t`Bot User`} />
-        </SettingsBlock.Root>
-        <SettingsBlock.Root href="#">
-          <SettingsBlock.Icon name="lock" />
-          <SettingsBlock.Details title={t`OAuth2`} />
-        </SettingsBlock.Root>
-      </SettingsBlock.Group>
+      {otherEl}
 
       <div class={style.separator}></div>
       <SettingsBlock.Root alert data-action="delete-account" clickable>
@@ -102,14 +114,28 @@ const applicationSettingsPage = (context: SettingsContext) => {
   );
   context.content.replaceChildren(el);
   getApplication(route?.params.applicationId!).then(([res, err]) => {
+    if (signal.aborted) return;
     if (err) {
       return alert(err);
     }
     app = res;
     updateHandler.undo();
+    rerenderOther();
   });
 
-  el.addEventListener("click", async (_e) => {}, { signal });
+  el.addEventListener(
+    "click",
+    async (e) => {
+      const actionEl = closestFromEvent(e, "[data-action]");
+      const action = actionEl?.dataset.action;
+      if (action == "create-bot") {
+        const [, err] = await createAppBotUser(route?.params.applicationId!);
+        if (err) return alert(err);
+        router.navigate("./bot");
+      }
+    },
+    { signal },
+  );
 
   actions.handleSaveClick(async (done) => {
     updateApp(route?.params.applicationId!, {

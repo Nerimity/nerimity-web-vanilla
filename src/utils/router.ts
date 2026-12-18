@@ -29,6 +29,22 @@ const createRouter = () => {
   const stripTrailingSlash = (path: string) =>
     path.length > 1 ? path.replace(/\/+$/, "") : path;
 
+  const resolveHref = (href: string) => {
+    const currentPathname = stripTrailingSlash(location.pathname);
+    const isRelative =
+      href === "." ||
+      href === ".." ||
+      href.startsWith("./") ||
+      href.startsWith("../");
+
+    if (!isRelative) return href;
+
+    const resolved = new URL(href, location.origin + currentPathname + "/");
+    return (
+      stripTrailingSlash(resolved.pathname) + resolved.search + resolved.hash
+    );
+  };
+
   type ShouldNavigate = boolean | void;
 
   const beforeNavigateCallbacks: Array<
@@ -53,24 +69,9 @@ const createRouter = () => {
     pathname: string,
     options?: { replace?: boolean; state?: any },
   ) => {
-    let newPath = pathname;
+    const newPath = resolveHref(pathname);
     const currentPathname = stripTrailingSlash(location.pathname);
     const currentSearchAndHash = getSearchAndHash();
-
-    const isRelative =
-      newPath === "." ||
-      newPath === ".." ||
-      newPath.startsWith("./") ||
-      newPath.startsWith("../");
-
-    if (isRelative) {
-      const resolved = new URL(
-        newPath,
-        location.origin + currentPathname + "/",
-      );
-      newPath =
-        stripTrailingSlash(resolved.pathname) + resolved.search + resolved.hash;
-    }
 
     const pathAndSearch = currentPathname + currentSearchAndHash;
     if (pathAndSearch === newPath) return;
@@ -265,6 +266,7 @@ const createRouter = () => {
 
   return {
     navigate,
+    resolveHref,
     match,
     beforeNavigate,
     createMatchListener,

@@ -1,3 +1,5 @@
+import { router } from "../../utils/router";
+
 import style from "./link.module.css";
 
 type LinkProps = Partial<Omit<HTMLAnchorElement, keyof HTMLElement>> & {
@@ -8,11 +10,12 @@ type LinkProps = Partial<Omit<HTMLAnchorElement, keyof HTMLElement>> & {
 };
 
 export const Link = (props: LinkProps) => {
-  const { children, decoration, ...rest } = props;
+  const { children, decoration, href, ...rest } = props;
 
   return (
     <a
       {...rest}
+      href={href === undefined ? undefined : router.resolveHref(href)}
       class={[style.link, decoration && style.decoration, props.class]}
       data-route
     >
