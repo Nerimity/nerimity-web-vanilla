@@ -2,8 +2,10 @@ import { t } from "@lingui/core/macro";
 
 import type { CropPoints } from "../../../components/ui/ImageCropModal";
 import * as accountSettingsPage from "./accountSettingsPage";
+import * as applicationSettingsPage from "./applicationSettingsPage";
 import * as badgeSettingsPage from "./badgeSettingsPage";
 import * as connectionsSettingsPage from "./connectionsSettingsPage";
+import * as developerSettingsPage from "./developerSettingsPage";
 import * as InterfaceSettingsPage from "./InterfaceSettingsPage";
 import * as languageSettingsPage from "./languageSettingsPage";
 import * as notificationSettingsPage from "./notificationSettingsPage";
@@ -38,6 +40,8 @@ export interface Setting {
   icon: string;
   name: () => string;
   path: string;
+  hideFromDrawer?: boolean;
+  pattern?: string;
   load: {
     create: (context: SettingsContext) => Page;
     getStrings: () => Record<string, string>;
@@ -107,5 +111,21 @@ export const Settings: Setting[] = [
     name: () => t`Language`,
     path: "/language",
     load: languageSettingsPage,
+  },
+  {
+    id: "application",
+    icon: "extension",
+    hideFromDrawer: true,
+    load: applicationSettingsPage,
+    path: "/developer/applications/:applicationId",
+    name: () => t`Application`,
+  },
+  {
+    id: "developer",
+    icon: "code",
+    name: () => t`Developer`,
+    pattern: "/developer{/*}?",
+    path: "/developer",
+    load: developerSettingsPage,
   },
 ];

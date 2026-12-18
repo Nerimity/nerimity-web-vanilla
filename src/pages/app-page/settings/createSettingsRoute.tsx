@@ -176,7 +176,7 @@ const createSettingsRoute = ({ leftDrawer, content }: RouteContext) => {
 
   const renderPage = () => {
     const matchedRoute = Settings.find((s) =>
-      router.match("/app/settings" + s.path),
+      router.match("/app/settings" + (s.pattern || s.path)),
     );
     if (!matchedRoute) {
       router.navigate("/app/settings" + Settings[0]!.path, { replace: true });

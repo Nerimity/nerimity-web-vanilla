@@ -19,12 +19,14 @@ const HeaderPill = () => {
 const createItemHelper = () => {
   const create = (props: { setting: Setting }) => {
     const fullPath = "/app/settings" + props.setting.path;
+    const fullPatternPath =
+      "/app/settings" + (props.setting.pattern || props.setting.path);
     return (
       <Item.Base
         class={style.item}
         data-id={props.setting.id}
         href={fullPath}
-        selected={!!router.match(fullPath)}
+        selected={!!router.match(fullPatternPath)}
       >
         <Item.Icon name={props.setting.icon} />
         <Item.Label>{props.setting.name()}</Item.Label>
@@ -96,12 +98,16 @@ export const createSettingsDrawer = () => {
   const renderList = () => {
     const val = searchInputEl.value;
 
-    const results = matchSorter(Settings, val, {
+    const settingsWithoutHidden = Settings.filter((s) => !s.hideFromDrawer);
+    const results = matchSorter(settingsWithoutHidden, val, {
       keys: [
         (item) => item.name(),
         (item) => Object.values(item.load.getStrings()),
       ],
-    }).sort((a, b) => Settings.indexOf(a) - Settings.indexOf(b));
+    }).sort(
+      (a, b) =>
+        settingsWithoutHidden.indexOf(a) - settingsWithoutHidden.indexOf(b),
+    );
 
     listEl.replaceChildren(
       <> {results.map((s) => itemHelper.create({ setting: s }))}</>,
@@ -119,7 +125,7 @@ export const createSettingsDrawer = () => {
     "/app/settings/*",
     () => {
       const matchedRoute = Settings.find((s) =>
-        router.match("/app/settings" + s.path),
+        router.match("/app/settings" + (s.pattern || s.path)),
       );
       if (!matchedRoute) return;
       itemHelper.updateSelected(listEl, matchedRoute.id);

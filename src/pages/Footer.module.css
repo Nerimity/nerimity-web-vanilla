@@ -30,7 +30,7 @@
   align-items: center;
   padding: 8px;
   border-radius: var(--radius-16);
-  gap: 4px;
+  gap: 8px;
   &:hover {
     background-color: var(--surface-overlay-bg);
   }

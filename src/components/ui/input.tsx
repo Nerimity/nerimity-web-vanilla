@@ -39,6 +39,7 @@ interface InputProps {
   placeholder?: string;
   id?: string;
   value?: string;
+  disabled?: boolean;
   maxLength?: number;
   showFormatBar?: boolean;
   showFormatBarHtml?: boolean;
@@ -58,6 +59,7 @@ export const Input = (props: InputProps) => {
     placeholder,
     id,
     value,
+    disabled,
     maxLength,
     showFormatBar,
     showFormatBarHtml,
@@ -90,6 +92,7 @@ export const Input = (props: InputProps) => {
             type={type || "text"}
             value={type != "textarea" ? value : undefined}
             autocomplete={autocomplete}
+            disabled={disabled}
           >
             {type === "textarea" ? value || "" : ""}
           </Dynamic>

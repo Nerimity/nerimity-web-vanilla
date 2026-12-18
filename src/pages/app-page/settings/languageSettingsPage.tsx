@@ -1,5 +1,3 @@
-import { t } from "@lingui/core/macro";
-
 import { Emoji } from "../../../components/markup/Emoji";
 import { SettingsBlock } from "../../../components/SettingsBlock";
 import { Checkbox } from "../../../components/ui/checkbox";
@@ -10,12 +8,7 @@ import { type SettingsContext } from "./Settings";
 
 import style from "./languageSettingsPage.module.css";
 
-const getStrings = () => ({
-  timeFormat: t`Time Format`,
-  twelveHour: t`12-Hour`,
-  twentyFourHour: t`24-Hour`,
-  customizeColors: t`Customize Colors`,
-});
+const getStrings = () => ({});
 
 const languageSettingsPage = (context: SettingsContext) => {
   const ac = new AbortController();

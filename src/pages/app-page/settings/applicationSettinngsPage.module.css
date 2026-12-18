@@ -1,0 +1,17 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.separator {
+  align-self: center;
+  width: 96%;
+  height: 1px;
+  margin-top: 16px;
+  margin-bottom: 16px;
+  background-color: var(--surface-interactive-bg);
+}
+.back {
+  border-radius: var(--radius-max);
+  justify-self: start;
+}

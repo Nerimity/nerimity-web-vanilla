@@ -54,6 +54,9 @@ const createRegisterPage = () => {
       />
       {captcha.element}
       <div class={style.error}></div>
+      <div class={style.terms}>
+        {t`By creating an account, you agree to the Terms And Conditions and the Privacy Policy.`}
+      </div>
       <Button
         class={style.loginButton}
         icon="add"
