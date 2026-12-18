@@ -20,7 +20,32 @@ export const getAttachments = async (channelId: string) => {
   );
 };
 
-const getChannelNotice = async (channelId: string) => {
+export const updateChannelNotice = async (
+  serverId: string,
+  channelId: string,
+  content: string,
+) => {
+  return request<{ notice: { content: string } }>(
+    `/servers/${serverId}/channels/${channelId}/notice`,
+    {
+      useToken: true,
+      method: "PUT",
+      body: { content },
+    },
+  );
+};
+
+export const deleteChannelNotice = async (
+  serverId: string,
+  channelId: string,
+) => {
+  return request(`/servers/${serverId}/channels/${channelId}/notice`, {
+    useToken: true,
+    method: "DELETE",
+  });
+};
+
+export const getChannelNotice = async (channelId: string) => {
   return request<{ notice: { content: string } }>(
     `/channels/${channelId}/notice`,
     {

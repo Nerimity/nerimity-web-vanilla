@@ -5,15 +5,23 @@ import { Button } from "../../../components/ui/button";
 import { handleFormatBar, Input } from "../../../components/ui/input";
 import { createModal, Modal } from "../../../components/ui/modal";
 import {
+  deleteChannelNotice,
+  getChannelNotice,
+  updateChannelNotice,
+} from "../../../services/channelService";
+import {
   deleteUserChannelNotice,
   getUserChannelNotice,
   updateUserChannelNotice,
 } from "../../../services/userService";
 import { closestFromEvent } from "../../../utils/dom";
 
-import style from "./UpdateDMNoticeModal.module.css";
+import style from "./UpdateNoticeModal.module.css";
 
-export const createUpdateDMNoticeModal = () => {
+export const createUpdateNoticeModal = (props?: {
+  channelId: string;
+  serverId: string;
+}) => {
   const abortController = new AbortController();
   const { signal } = abortController;
 
@@ -37,7 +45,10 @@ export const createUpdateDMNoticeModal = () => {
   let buttonEl = (<UpdateButton mode="update" />) as HTMLDivElement;
   const modal = (
     <Modal.Root ignoreBgClick>
-      <Modal.Header label={t`DM Notice`} icon="info" />
+      <Modal.Header
+        label={props?.channelId ? t`Channel Notice` : t`DM Notice`}
+        icon="info"
+      />
       <Modal.Body width="400px">
         <div class={style.body}>
           <Input
@@ -110,8 +121,8 @@ export const createUpdateDMNoticeModal = () => {
         updateButton();
 
         const [, error] = await (newContent
-          ? updateUserChannelNotice(formatMessage({ content: newContent }))
-          : deleteUserChannelNotice());
+          ? updateNotice(formatMessage({ content: newContent }))
+          : deleteNotice());
 
         changing = false;
         updateButton();
@@ -137,9 +148,27 @@ export const createUpdateDMNoticeModal = () => {
     { signal },
   );
 
+  const deleteNotice = () => {
+    return props?.channelId
+      ? deleteChannelNotice(props.serverId, props.channelId)
+      : deleteUserChannelNotice();
+  };
+
+  const updateNotice = (message: string) => {
+    return props?.channelId
+      ? updateChannelNotice(props.serverId, props.channelId, message)
+      : updateUserChannelNotice(message);
+  };
+
+  const getNotice = () => {
+    return props?.channelId
+      ? getChannelNotice(props.channelId)
+      : getUserChannelNotice();
+  };
+
   (async () => {
     inputEl().disabled = true;
-    const [res] = await getUserChannelNotice();
+    const [res] = await getNotice();
     if (signal.aborted) return;
     initialContent = res?.notice.content.trim() || "";
     inputEl().value = initialContent;

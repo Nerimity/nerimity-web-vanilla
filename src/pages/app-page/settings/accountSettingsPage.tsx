@@ -21,7 +21,7 @@ import { fileToDataUrl } from "../../../utils/file";
 import { createChangePasswordModal } from "./ChangePasswordModal";
 import { createDeleteAccountModal } from "./DeleteAccountModal";
 import type { SettingsContext } from "./Settings";
-import { createUpdateDMNoticeModal } from "./UpdateDMNoticeModal";
+import { createUpdateNoticeModal } from "./UpdateNoticeModal";
 
 import style from "./accountSettingsPage.module.css";
 
@@ -458,7 +458,7 @@ const accountSettingsPage = (context: SettingsContext) => {
         createChangePasswordModal();
       }
       if (action === "update-dm-notice") {
-        createUpdateDMNoticeModal();
+        createUpdateNoticeModal();
       }
       if (action === "delete-account") {
         createDeleteAccountModal();

@@ -29,6 +29,7 @@ import { ChannelPermissionFlag } from "../../../utils/channelPermissionFlag";
 import { createUpdatedHandler } from "../../../utils/createUpdatedHandler";
 import { closestFromEvent } from "../../../utils/dom";
 import { router } from "../../../utils/router";
+import { createUpdateNoticeModal } from "../settings/UpdateNoticeModal";
 import type { ServerSettingsContext } from "./ServerSettings";
 
 import style from "./channelServerSettingsPage.module.css";
@@ -43,6 +44,7 @@ const getStrings = () => ({
   slowMode: t`Slow Mode`,
   webhookUrl: "Webhook URL",
   permissions: t`Permissions`,
+  channelNotice: t`Channel Notice`,
   ...Object.fromEntries(
     Object.entries(ChannelPermissionFlag).map(([k, v]) => [k, v.name()]),
   ),
@@ -257,6 +259,13 @@ const GeneralPage = (props: { signal: AbortSignal }) => {
             />
           </SettingsBlock.Root>
         )}
+        <SettingsBlock.Root clickable data-action="update-notice">
+          <SettingsBlock.Icon name="info" />
+          <SettingsBlock.Details
+            title={strings.channelNotice}
+            description={t`Show a notice when a user enters this channel for the first time.`}
+          />
+        </SettingsBlock.Root>
       </SettingsBlock.Group>
 
       <div class={style.separator}></div>
@@ -322,6 +331,13 @@ const GeneralPage = (props: { signal: AbortSignal }) => {
       const button = closestFromEvent(event, "[data-action]");
       if (!button) return;
       const action = button.dataset.action;
+
+      if (action === "update-notice") {
+        createUpdateNoticeModal({
+          channelId: getChannelId()!,
+          serverId: getServerId()!,
+        });
+      }
 
       if (action === "delete-channel") {
         createGenericDeleteModal({
