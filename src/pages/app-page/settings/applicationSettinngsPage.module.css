@@ -2,6 +2,12 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
+
+  [data-link],
+  [data-redirect-uri-input] {
+    width: 100%;
+    max-width: 350px;
+  }
 }
 .separator {
   align-self: center;

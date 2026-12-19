@@ -18,11 +18,7 @@ import { type SettingsContext } from "./Settings";
 
 import style from "./applicationSettinngsPage.module.css";
 
-const getStrings = () => ({
-  applications: t`Applications`,
-  apiDocs: t`API Documentation`,
-  nerimityJs: "Nerimity.js",
-});
+const getStrings = () => ({});
 
 const applicationSettingsPage = (context: SettingsContext) => {
   const ac = new AbortController();
@@ -55,7 +51,7 @@ const applicationSettingsPage = (context: SettingsContext) => {
             <Button data-action="create-bot" icon="add" label={t`Create Bot`} />
           )}
         </SettingsBlock.Root>
-        <SettingsBlock.Root href="#">
+        <SettingsBlock.Root href="./oauth2">
           <SettingsBlock.Icon name="lock" />
           <SettingsBlock.Details title={t`OAuth2`} />
         </SettingsBlock.Root>
@@ -138,11 +134,17 @@ const applicationSettingsPage = (context: SettingsContext) => {
   );
 
   actions.handleSaveClick(async (done) => {
-    updateApp(route?.params.applicationId!, {
+    const [res, err] = await updateApp(route?.params.applicationId!, {
       name: updateHandler.values.name,
     });
+    if (err) {
+      return done(err.message);
+    }
+    if (app) {
+      app.name = res.name || "";
+      done();
+    }
 
-    done();
     updateHandler.undo();
   });
 

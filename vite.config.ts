@@ -24,6 +24,7 @@ export default defineConfig({
     devRerenderHighlighter(),
     googleFontsLocal({
       icons: [
+        "refresh",
         "id_card",
         "fiber_manual_record",
         "extension",

@@ -2,6 +2,7 @@ import { t } from "@lingui/core/macro";
 
 import type { CropPoints } from "../../../components/ui/ImageCropModal";
 import * as accountSettingsPage from "./accountSettingsPage";
+import * as applicationOAuth2SettingsPage from "./applicationOAuth2SettingsPage";
 import * as applicationSettingsPage from "./applicationSettingsPage";
 import * as badgeSettingsPage from "./badgeSettingsPage";
 import * as connectionsSettingsPage from "./connectionsSettingsPage";
@@ -119,6 +120,14 @@ export const Settings: Setting[] = [
     load: applicationSettingsPage,
     path: "/developer/applications/:applicationId",
     name: () => t`Application`,
+  },
+  {
+    id: "oauth2",
+    icon: "lock",
+    hideFromDrawer: true,
+    load: applicationOAuth2SettingsPage,
+    path: "/developer/applications/:applicationId/oauth2",
+    name: () => "OAuth2",
   },
   {
     id: "developer",

@@ -14,9 +14,9 @@ export const ApplicationPermissionFlag = {
     icon: "mail",
   },
   USER_SERVERS: {
-    name: () => t`User Servers"`,
+    name: () => t`User Servers`,
     description: () => t`Get the list of servers you are in`,
     bit: 4,
-    icon: "server",
+    icon: "dns",
   },
 };
