@@ -14,13 +14,16 @@ import {
   getUserChannelNotice,
   updateUserChannelNotice,
 } from "../../../services/userService";
+import type { RawUser } from "../../../Types";
 import { closestFromEvent } from "../../../utils/dom";
 
 import style from "./UpdateNoticeModal.module.css";
 
 export const createUpdateNoticeModal = (props?: {
-  channelId: string;
-  serverId: string;
+  channelId?: string;
+  serverId?: string;
+  bot?: () => RawUser | undefined;
+  botToken?: () => string | null | undefined;
 }) => {
   const abortController = new AbortController();
   const { signal } = abortController;
@@ -150,20 +153,20 @@ export const createUpdateNoticeModal = (props?: {
 
   const deleteNotice = () => {
     return props?.channelId
-      ? deleteChannelNotice(props.serverId, props.channelId)
-      : deleteUserChannelNotice();
+      ? deleteChannelNotice(props?.serverId!, props.channelId)
+      : deleteUserChannelNotice(props?.botToken?.());
   };
 
   const updateNotice = (message: string) => {
     return props?.channelId
-      ? updateChannelNotice(props.serverId, props.channelId, message)
-      : updateUserChannelNotice(message);
+      ? updateChannelNotice(props?.serverId!, props.channelId, message)
+      : updateUserChannelNotice(message, props?.botToken?.());
   };
 
   const getNotice = () => {
     return props?.channelId
       ? getChannelNotice(props.channelId)
-      : getUserChannelNotice();
+      : getUserChannelNotice(props?.botToken?.());
   };
 
   (async () => {

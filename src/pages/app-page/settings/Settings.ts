@@ -2,6 +2,7 @@ import { t } from "@lingui/core/macro";
 
 import type { CropPoints } from "../../../components/ui/ImageCropModal";
 import * as accountSettingsPage from "./accountSettingsPage";
+import * as applicationBotUserPage from "./applicationBotUserPage";
 import * as applicationOAuth2SettingsPage from "./applicationOAuth2SettingsPage";
 import * as applicationSettingsPage from "./applicationSettingsPage";
 import * as badgeSettingsPage from "./badgeSettingsPage";
@@ -42,6 +43,7 @@ export interface Setting {
   name: () => string;
   path: string;
   hideFromDrawer?: boolean;
+  hideHeader?: boolean;
   pattern?: string;
   load: {
     create: (context: SettingsContext) => Page;
@@ -116,6 +118,7 @@ export const Settings: Setting[] = [
   {
     id: "application",
     icon: "extension",
+    hideHeader: true,
     hideFromDrawer: true,
     load: applicationSettingsPage,
     path: "/developer/applications/:applicationId",
@@ -124,10 +127,20 @@ export const Settings: Setting[] = [
   {
     id: "oauth2",
     icon: "lock",
+    hideHeader: true,
     hideFromDrawer: true,
     load: applicationOAuth2SettingsPage,
     path: "/developer/applications/:applicationId/oauth2",
     name: () => "OAuth2",
+  },
+  {
+    id: "bot-user",
+    icon: "account_circle",
+    hideHeader: true,
+    hideFromDrawer: true,
+    load: applicationBotUserPage,
+    path: "/developer/applications/:applicationId/bot",
+    name: () => "Bot",
   },
   {
     id: "developer",

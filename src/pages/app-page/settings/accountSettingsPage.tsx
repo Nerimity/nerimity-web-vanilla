@@ -15,6 +15,7 @@ import { nerimityCDNUploadRequest } from "../../../services/cdnService";
 import { postResetPassword, updateUser } from "../../../services/userService";
 import { accountStore, type CurrentUser } from "../../../store/accountStore";
 import { userStore } from "../../../store/userStore";
+import type { RawUser } from "../../../Types";
 import { createUpdatedHandler } from "../../../utils/createUpdatedHandler";
 import { closestFromEvent } from "../../../utils/dom";
 import { fileToDataUrl } from "../../../utils/file";
@@ -37,13 +38,21 @@ const getStrings = () => ({
   deleteAccount: t`Delete Account`,
 });
 
-const accountSettingsPage = (context: SettingsContext) => {
+const accountSettingsPage = (
+  context: SettingsContext,
+  opts?: {
+    bot?: () => RawUser | undefined;
+    botToken?: () => string | undefined | null;
+    onUpdate?: (user: Partial<RawUser>) => void;
+  },
+) => {
   const ac = new AbortController();
   const { signal } = ac;
   const strings = getStrings();
 
   const initialValues = () => {
-    const currentUser = accountStore.currentUser;
+    const bot = opts?.bot?.();
+    const currentUser = (bot || accountStore.currentUser) as CurrentUser;
     return {
       email: currentUser?.email || "",
       username: currentUser?.username || "",
@@ -115,7 +124,7 @@ const accountSettingsPage = (context: SettingsContext) => {
 
   let el = (
     <div class={style.page}>
-      {emailContainer}
+      {!opts?.bot?.() && emailContainer}
       <SettingsBlock.Group>
         {/* Username */}
         <SettingsBlock.Root>
@@ -171,24 +180,28 @@ const accountSettingsPage = (context: SettingsContext) => {
         </SettingsBlock.Root>
       </SettingsBlock.Group>
 
-      <SettingsBlock.Group>
-        {/* Change Password */}
-        <SettingsBlock.Root clickable data-action="change-password">
-          <SettingsBlock.Icon name="password" />
-          <SettingsBlock.Details
-            title={strings.changePassword}
-            description="You'll need to enter your current password to set a new one."
-          />
-        </SettingsBlock.Root>
+      {!opts?.bot?.() && (
+        <>
+          <SettingsBlock.Group>
+            {/* Change Password */}
+            <SettingsBlock.Root clickable data-action="change-password">
+              <SettingsBlock.Icon name="password" />
+              <SettingsBlock.Details
+                title={strings.changePassword}
+                description="You'll need to enter your current password to set a new one."
+              />
+            </SettingsBlock.Root>
 
-        <SettingsBlock.Root clickable data-action="forgor">
-          <SettingsBlock.Icon name="cognition" />
-          <SettingsBlock.Details
-            title={strings.forgotPassword}
-            description={t`Send a password reset link to your email.`}
-          />
-        </SettingsBlock.Root>
-      </SettingsBlock.Group>
+            <SettingsBlock.Root clickable data-action="forgor">
+              <SettingsBlock.Icon name="cognition" />
+              <SettingsBlock.Details
+                title={strings.forgotPassword}
+                description={t`Send a password reset link to your email.`}
+              />
+            </SettingsBlock.Root>
+          </SettingsBlock.Group>
+        </>
+      )}
 
       <SettingsBlock.Root clickable data-action="update-dm-notice">
         <SettingsBlock.Icon name="info" />
@@ -206,15 +219,19 @@ const accountSettingsPage = (context: SettingsContext) => {
         />
       </SettingsBlock.Root>
 
-      <div class={style.separator}></div>
+      {!opts?.bot?.() && (
+        <>
+          <div class={style.separator}></div>
 
-      <SettingsBlock.Root alert data-action="delete-account" clickable>
-        <SettingsBlock.Icon name="delete" alert />
-        <SettingsBlock.Details
-          title={strings.deleteAccount}
-          description={t`Permanently delete your account and all associated data.`}
-        />
-      </SettingsBlock.Root>
+          <SettingsBlock.Root alert data-action="delete-account" clickable>
+            <SettingsBlock.Icon name="delete" alert />
+            <SettingsBlock.Details
+              title={strings.deleteAccount}
+              description={t`Permanently delete your account and all associated data.`}
+            />
+          </SettingsBlock.Root>
+        </>
+      )}
       {actions.el}
     </div>
   ) as HTMLDivElement;
@@ -308,7 +325,7 @@ const accountSettingsPage = (context: SettingsContext) => {
     const { avatar, avatarCropPoints, banner, bannerCropPoints, ...updates } =
       updateHandler.changedValues;
 
-    const userId = accountStore.currentUser?.id!;
+    const userId = opts?.bot?.()?.id || accountStore.currentUser?.id!;
 
     let avatarId: string | undefined = undefined;
     let bannerId: string | undefined = undefined;
@@ -319,6 +336,7 @@ const accountSettingsPage = (context: SettingsContext) => {
         groupId: userId,
         file: avatar.file,
         points: avatarCropPoints!,
+        userToken: opts?.botToken?.(),
       });
       if (error) {
         return done("Avatar upload failed: " + error.message);
@@ -331,6 +349,7 @@ const accountSettingsPage = (context: SettingsContext) => {
         groupId: userId,
         file: banner.file,
         points: bannerCropPoints!,
+        userToken: opts?.botToken?.(),
       });
       if (error) {
         return done("Banner upload failed: " + error.message);
@@ -345,10 +364,15 @@ const accountSettingsPage = (context: SettingsContext) => {
       password,
     };
 
-    const [res, error] = await updateUser(body);
+    const [res, error] = await updateUser(
+      body,
+      opts?.botToken?.() || undefined,
+    );
     if (error) {
       return done(error.message);
     }
+
+    opts?.onUpdate?.(res.user);
 
     userStore.users.get(userId)?.update({
       ...res.user,
@@ -364,7 +388,7 @@ const accountSettingsPage = (context: SettingsContext) => {
 
     const passwordRequired = updates.email || updates.username || updates.tag;
 
-    if (passwordRequired) {
+    if (!opts?.bot?.() && passwordRequired) {
       createConfirmPasswordModal({
         onConfirm(password) {
           if (password === undefined) return done();
@@ -458,7 +482,10 @@ const accountSettingsPage = (context: SettingsContext) => {
         createChangePasswordModal();
       }
       if (action === "update-dm-notice") {
-        createUpdateNoticeModal();
+        createUpdateNoticeModal({
+          bot: () => opts?.bot?.(),
+          botToken: () => opts?.botToken?.(),
+        });
       }
       if (action === "delete-account") {
         createDeleteAccountModal();

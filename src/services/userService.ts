@@ -118,10 +118,10 @@ export interface UpdateUserOptions {
   hideFollowing?: boolean;
 }
 
-export async function updateUser(body: UpdateUserOptions) {
+export async function updateUser(body: UpdateUserOptions, token?: string) {
   return request<{ user: any; newToken?: string }>(`/users`, {
     method: "POST",
-    useToken: true,
+    useToken: token || true,
     body,
   });
 }
@@ -134,22 +134,25 @@ export async function postResetPassword(email: string) {
   });
 }
 
-export const getUserChannelNotice = async () => {
+export const getUserChannelNotice = async (token?: string | null) => {
   return request<{ notice: { content: string } }>(`/users/channel-notice`, {
-    useToken: true,
+    useToken: token || true,
     method: "GET",
   });
 };
-export const updateUserChannelNotice = async (content: string) => {
+export const updateUserChannelNotice = async (
+  content: string,
+  token?: string | null,
+) => {
   return request<{ notice: { content: string } }>(`/users/channel-notice`, {
-    useToken: true,
+    useToken: token || true,
     method: "PUT",
     body: { content },
   });
 };
-export const deleteUserChannelNotice = async () => {
+export const deleteUserChannelNotice = async (token?: string | null) => {
   return request<{ notice: { content: string } }>(`/users/channel-notice`, {
-    useToken: true,
+    useToken: token || true,
     method: "DELETE",
   });
 };

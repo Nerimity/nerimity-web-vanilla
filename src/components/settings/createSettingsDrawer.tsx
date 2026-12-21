@@ -124,11 +124,17 @@ export const createSettingsDrawer = () => {
   router.createMatchListener(
     "/app/settings/*",
     () => {
+      const matchedRoutePattern = Settings.filter((s) => s.pattern).find((s) =>
+        router.match("/app/settings" + s.pattern),
+      );
       const matchedRoute = Settings.find((s) =>
         router.match("/app/settings" + (s.pattern || s.path)),
       );
       if (!matchedRoute) return;
-      itemHelper.updateSelected(listEl, matchedRoute.id);
+      itemHelper.updateSelected(
+        listEl,
+        (matchedRoutePattern || matchedRoute).id,
+      );
     },
     { signal, always: true },
   );

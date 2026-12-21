@@ -31,7 +31,6 @@
 .detailsSection {
   font-size: 16px;
   .nameAndTag {
-    margin-bottom: 6px;
     .username {
       --font-size: 16px;
     }
@@ -53,7 +52,7 @@
 .stats {
   display: flex;
   flex-wrap: wrap;
-  margin-top: 6px;
+  margin-top: 12px;
   color: var(--text-muted-color);
   font-size: 14px;
   gap: 8px;

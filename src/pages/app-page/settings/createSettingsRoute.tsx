@@ -94,8 +94,14 @@ const Stats = () => {
 };
 
 let headerAc: AbortController | null = null;
-const Header = ({ overrides }: { overrides: HeaderOverrides }) => {
-  const user = accountStore.currentUser;
+export const SettingsHeader = ({
+  overrides,
+  bot,
+}: {
+  bot?: RawUser;
+  overrides: HeaderOverrides;
+}) => {
+  const user = bot || accountStore.currentUser;
   if (!user) return null;
 
   headerAc?.abort();
@@ -133,7 +139,7 @@ const Header = ({ overrides }: { overrides: HeaderOverrides }) => {
           }}
         />
 
-        <Stats />
+        {!bot && <Stats />}
       </div>
     </div>
   );
@@ -160,11 +166,15 @@ const createSettingsRoute = ({ leftDrawer, content }: RouteContext) => {
     },
   };
 
-  const renderHeader = () => {
+  const renderHeader = (show?: boolean) => {
+    if (!show) {
+      headerContainerEl.replaceChildren();
+      return;
+    }
     morphdom(
       headerContainerEl,
       <div>
-        <Header overrides={headerOverride} />
+        <SettingsHeader overrides={headerOverride} />
       </div>,
       {
         childrenOnly: true,
@@ -172,7 +182,7 @@ const createSettingsRoute = ({ leftDrawer, content }: RouteContext) => {
     );
   };
 
-  storeEmitter.on("drawer:modeChange", renderHeader, signal);
+  storeEmitter.on("drawer:modeChange", () => renderHeader(), signal);
 
   const renderPage = () => {
     const matchedRoute = Settings.find((s) =>
@@ -182,6 +192,7 @@ const createSettingsRoute = ({ leftDrawer, content }: RouteContext) => {
       router.navigate("/app/settings" + Settings[0]!.path, { replace: true });
       return;
     }
+    renderHeader(!matchedRoute.hideHeader);
     getAppHeader()?.updateHeader({
       icon: matchedRoute.icon,
       label: matchedRoute.name(),

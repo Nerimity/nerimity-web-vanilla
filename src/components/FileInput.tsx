@@ -34,6 +34,7 @@ export const createFileInput = (opts: {
           alert({
             message: t`Maximum file size allowed is ${ph({ size: opts.maxSize / (1024 * 1024) })} MB`,
           });
+          return;
         }
       }
 
