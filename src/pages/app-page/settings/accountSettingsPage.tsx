@@ -188,7 +188,7 @@ const accountSettingsPage = (
               <SettingsBlock.Icon name="password" />
               <SettingsBlock.Details
                 title={strings.changePassword}
-                description="You'll need to enter your current password to set a new one."
+                description={t`You'll need to enter your current password to set a new one.`}
               />
             </SettingsBlock.Root>
 
