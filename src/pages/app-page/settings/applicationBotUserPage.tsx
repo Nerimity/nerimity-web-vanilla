@@ -1,12 +1,16 @@
 import { t } from "@lingui/core/macro";
 import morphdom from "morphdom";
 
+import { SettingsBlock } from "../../../components/SettingsBlock";
 import { Button } from "../../../components/ui/button";
+import { alert } from "../../../components/ui/modal";
 import {
   getAppBotToken,
   getApplication,
+  refreshAppBotToken,
 } from "../../../services/applicationService";
 import type { RawApplication } from "../../../Types";
+import { closestFromEvent } from "../../../utils/dom";
 import { router } from "../../../utils/router";
 import { create as accountSettingsPage } from "./accountSettingsPage";
 import { SettingsHeader } from "./createSettingsRoute";
@@ -78,6 +82,7 @@ const applicationBotUserPage = (context: SettingsContext) => {
     let el = (
       <div class={style.page}>
         {headerContainerEl}
+
         <div>
           <Button
             icon="chevron_backward"
@@ -87,12 +92,54 @@ const applicationBotUserPage = (context: SettingsContext) => {
             primary
           />
         </div>
+        <SettingsBlock.Group>
+          <SettingsBlock.Root href="./link">
+            <SettingsBlock.Icon name="link" />
+            <SettingsBlock.Details title={t`Create Invite Link`} />
+          </SettingsBlock.Root>
+          <SettingsBlock.Root>
+            <SettingsBlock.Icon name="key" />
+            <SettingsBlock.Details title={t`Token`} />
+            <Button
+              label={t`Refresh`}
+              icon="refresh"
+              data-action="refresh-token"
+            />
+            <Button
+              label={t`Copy`}
+              icon="content_copy"
+              data-action="copy-token"
+            />
+          </SettingsBlock.Root>
+        </SettingsBlock.Group>
+
         {botContext.content}
       </div>
     ) as HTMLDivElement;
 
     context.content.replaceChildren(el);
   });
+
+  context.content.addEventListener(
+    "click",
+    async (e) => {
+      if (closestFromEvent(e, `[data-action="refresh-token"]`)) {
+        const [, err] = await refreshAppBotToken(route?.params.applicationId!);
+        if (err) return alert(err);
+        const [tokenRes] = await getAppBotToken(route?.params.applicationId!);
+        if (!tokenRes) return;
+        if (signal.aborted) return;
+        botToken = tokenRes.token;
+        navigator.clipboard.writeText(botToken!);
+        alert({ message: t`Token copied to clipboard` });
+      }
+      if (closestFromEvent(e, `[data-action="copy-token"]`)) {
+        navigator.clipboard.writeText(botToken!);
+        alert({ message: t`Token copied to clipboard` });
+      }
+    },
+    { signal },
+  );
 
   ac.signal.addEventListener(
     "abort",
