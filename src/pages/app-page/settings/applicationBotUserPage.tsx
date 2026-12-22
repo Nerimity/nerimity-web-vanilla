@@ -111,6 +111,13 @@ const applicationBotUserPage = (context: SettingsContext) => {
               data-action="copy-token"
             />
           </SettingsBlock.Root>
+          <SettingsBlock.Root href="./publish">
+            <SettingsBlock.Icon name="explore" />
+            <SettingsBlock.Details
+              title={t`Publish Bot`}
+              description={t`Publish your bot to the explore page so other users can find it.`}
+            />
+          </SettingsBlock.Root>
         </SettingsBlock.Group>
 
         {botContext.content}

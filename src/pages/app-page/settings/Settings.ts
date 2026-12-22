@@ -2,6 +2,7 @@ import { t } from "@lingui/core/macro";
 
 import type { CropPoints } from "../../../components/ui/ImageCropModal";
 import * as accountSettingsPage from "./accountSettingsPage";
+import * as applicationBotUserCreateLinkPage from "./applicationBotUserCreateLinkPage";
 import * as applicationBotUserPage from "./applicationBotUserPage";
 import * as applicationOAuth2SettingsPage from "./applicationOAuth2SettingsPage";
 import * as applicationSettingsPage from "./applicationSettingsPage";
@@ -13,6 +14,7 @@ import * as languageSettingsPage from "./languageSettingsPage";
 import * as notificationSettingsPage from "./notificationSettingsPage";
 import * as privacySettingsPage from "./privacySettingsPage";
 import * as profileSettingsPage from "./profileSettingsPage";
+import * as publishBotSettingsPage from "./publishBotSettingsPage";
 import * as sessionsSettingsPage from "./sessionsSettingsPage";
 
 export interface Page {
@@ -141,6 +143,24 @@ export const Settings: Setting[] = [
     load: applicationBotUserPage,
     path: "/developer/applications/:applicationId/bot",
     name: () => "Bot",
+  },
+  {
+    id: "bot-user-link",
+    icon: "link",
+    hideHeader: true,
+    hideFromDrawer: true,
+    load: applicationBotUserCreateLinkPage,
+    path: "/developer/applications/:applicationId/bot/link",
+    name: () => "Bot Invite Link",
+  },
+  {
+    id: "bot-publish",
+    icon: "explore",
+    hideHeader: true,
+    hideFromDrawer: true,
+    load: publishBotSettingsPage,
+    path: "/developer/applications/:applicationId/bot/publish",
+    name: () => "Publish Bot",
   },
   {
     id: "developer",

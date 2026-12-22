@@ -39,6 +39,26 @@ export const getExploreServerItem = async (serverId: string) => {
     method: "GET",
   });
 };
+
+export const getExploreBotItem = async (appId: string) => {
+  return request<RawExploreItem>(`/explore/bots/${appId}`, {
+    useToken: true,
+    method: "GET",
+  });
+};
+
+export const updateExploreBot = async (
+  appId: string,
+  description: string,
+  permissions: number,
+) => {
+  return request<RawExploreItem>(`/explore/bots/${appId}`, {
+    useToken: true,
+    method: "POST",
+    body: { description, permissions },
+  });
+};
+
 export const updateExploreServer = async (
   serverId: string,
   description: string,

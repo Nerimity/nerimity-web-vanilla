@@ -1,0 +1,18 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.descriptionTitleBlock {
+}
+.descriptionBlock {
+  padding-top: 0;
+  margin-top: -2px;
+  .textArea {
+    width: 100%;
+    textarea {
+      min-height: 100px;
+    }
+  }
+}
