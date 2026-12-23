@@ -41,6 +41,10 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  &:hover {
+    border-radius: var(--radius-6);
+    background-color: var(--surface-overlay-bg);
+  }
   .displayName {
     font-weight: 500;
   }

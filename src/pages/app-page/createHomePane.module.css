@@ -29,6 +29,10 @@
     gap: 8px;
   }
   .username {
+    overflow: hidden;
+    min-width: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     font-weight: 500;
   }
   .title {

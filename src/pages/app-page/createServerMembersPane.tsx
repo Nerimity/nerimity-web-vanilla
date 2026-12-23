@@ -9,6 +9,7 @@ import { Button } from "../../components/ui/button";
 import { GradientText } from "../../components/ui/gradientText";
 import { Input } from "../../components/ui/input";
 import { Item } from "../../components/ui/item";
+import { Link } from "../../components/ui/link";
 import { createTable, type OrderBy } from "../../components/ui/Table";
 import { ServerMember, serverMemberStore } from "../../store/serverMemberStore";
 import type { ServerRole } from "../../store/serverRoleStore";
@@ -269,7 +270,11 @@ const MemberCell = ({ user, member }: { user: User; member: ServerMember }) => {
   const color =
     resolveGradient(topRoleColor?.gradient || topRoleColor?.color) ?? "";
   return (
-    <div class={style.memberCell}>
+    <Link
+      class={style.memberCell}
+      data-user-id={user.id}
+      href={`/app/profile/${user.id}`}
+    >
       <Avatar size={28} user={user} />
       <div>
         <GradientText class={style.displayName} color={color}>
@@ -279,7 +284,7 @@ const MemberCell = ({ user, member }: { user: User; member: ServerMember }) => {
           {user?.username}:<span class={style.dim}>{user?.tag}</span>
         </div>
       </div>
-    </div>
+    </Link>
   );
 };
 const RoleCell = ({ member }: { member: ServerMember }) => {
