@@ -581,7 +581,7 @@ msgid "Are you sure you want to delete this message?"
 msgstr "Are you sure you want to delete this message?"
 
 #: src/components/message-pane/deleteMessageModal.tsx:46
-#: src/components/modals/GenericDeleteModal.tsx:38
+#: src/components/modals/GenericDeleteModal.tsx:40
 #: src/components/posts/deletePostModal.tsx:35
 #: src/pages/app-page/settings/DeleteAccountModal.tsx:74
 msgid "Don't Delete"
@@ -589,8 +589,8 @@ msgstr "Don't Delete"
 
 #: src/components/message-pane/deleteMessageModal.tsx:53
 #: src/components/message-pane/deleteMessageModal.tsx:74
-#: src/components/modals/GenericDeleteModal.tsx:44
-#: src/components/modals/GenericDeleteModal.tsx:81
+#: src/components/modals/GenericDeleteModal.tsx:46
+#: src/components/modals/GenericDeleteModal.tsx:83
 #: src/components/posts/deletePostModal.tsx:42
 #: src/components/posts/deletePostModal.tsx:70
 #: src/pages/app-page/server-settings/welcomeScreenQuestionServerSettingsPage.tsx:290
@@ -600,7 +600,7 @@ msgid "Delete"
 msgstr "Delete"
 
 #: src/components/message-pane/deleteMessageModal.tsx:67
-#: src/components/modals/GenericDeleteModal.tsx:76
+#: src/components/modals/GenericDeleteModal.tsx:78
 #: src/components/posts/deletePostModal.tsx:56
 #: src/pages/app-page/settings/DeleteAccountModal.tsx:108
 #: src/pages/app-page/settings/UpdateNoticeModal.tsx:34
@@ -962,11 +962,11 @@ msgstr "{memberCount, plural, =0 {No members} one {# member} other {# members}}"
 msgid "Working..."
 msgstr "Working..."
 
-#: src/components/modals/GenericDeleteModal.tsx:26
+#: src/components/modals/GenericDeleteModal.tsx:28
 msgid "Type <0>{confirmLabel}</0> to confirm"
 msgstr "Type <0>{confirmLabel}</0> to confirm"
 
-#: src/components/modals/GenericDeleteModal.tsx:73
+#: src/components/modals/GenericDeleteModal.tsx:75
 msgid "Text doesn't match, try again."
 msgstr "Text doesn't match, try again."
 
@@ -2204,7 +2204,7 @@ msgstr "{0, plural, =0 {<0>No</0> Use} one {<1>#</1> Use} other {<2>#</2> uses}}
 #: src/pages/app-page/settings/applicationBotUserPage.tsx:90
 #: src/pages/app-page/settings/applicationBotUserProfilePage.tsx:86
 #: src/pages/app-page/settings/applicationOAuth2SettingsPage.tsx:79
-#: src/pages/app-page/settings/applicationSettingsPage.tsx:68
+#: src/pages/app-page/settings/applicationSettingsPage.tsx:70
 msgid "Back"
 msgstr "Back"
 
@@ -2722,33 +2722,41 @@ msgstr "Generate Link"
 msgid "Redirect URI"
 msgstr "Redirect URI"
 
-#: src/pages/app-page/settings/applicationSettingsPage.tsx:49
+#: src/pages/app-page/settings/applicationSettingsPage.tsx:51
 msgid "Bot User"
 msgstr "Bot User"
 
-#: src/pages/app-page/settings/applicationSettingsPage.tsx:51
+#: src/pages/app-page/settings/applicationSettingsPage.tsx:53
 msgid "Create Bot"
 msgstr "Create Bot"
 
-#: src/pages/app-page/settings/applicationSettingsPage.tsx:56
+#: src/pages/app-page/settings/applicationSettingsPage.tsx:58
 msgid "OAuth2"
 msgstr "OAuth2"
 
-#: src/pages/app-page/settings/applicationSettingsPage.tsx:76
+#: src/pages/app-page/settings/applicationSettingsPage.tsx:78
 msgid "App Name"
 msgstr "App Name"
 
-#: src/pages/app-page/settings/applicationSettingsPage.tsx:81
+#: src/pages/app-page/settings/applicationSettingsPage.tsx:83
 msgid "App/Client ID"
 msgstr "App/Client ID"
 
-#: src/pages/app-page/settings/applicationSettingsPage.tsx:91
+#: src/pages/app-page/settings/applicationSettingsPage.tsx:93
 msgid "Delete App"
 msgstr "Delete App"
 
-#: src/pages/app-page/settings/applicationSettingsPage.tsx:92
+#: src/pages/app-page/settings/applicationSettingsPage.tsx:94
 msgid "Permanently delete ths app and all associated data."
 msgstr "Permanently delete ths app and all associated data."
+
+#: src/pages/app-page/settings/applicationSettingsPage.tsx:138
+msgid "Posts and messages will not be deleted. You may manually delete them."
+msgstr "Posts and messages will not be deleted. You may manually delete them."
+
+#: src/pages/app-page/settings/applicationSettingsPage.tsx:139
+msgid "Delete {name}"
+msgstr "Delete {name}"
 
 #: src/pages/app-page/settings/badgeSettingsPage.tsx:27
 msgid "Owned Badges"

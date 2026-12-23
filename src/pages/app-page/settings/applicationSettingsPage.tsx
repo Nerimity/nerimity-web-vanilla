@@ -1,5 +1,6 @@
 import { t } from "@lingui/core/macro";
 
+import { createGenericDeleteModal } from "../../../components/modals/GenericDeleteModal";
 import { createSettingsActions } from "../../../components/settings-actions/SettingsActions";
 import { SettingsBlock } from "../../../components/SettingsBlock";
 import { Button } from "../../../components/ui/button";
@@ -7,6 +8,7 @@ import { Input } from "../../../components/ui/input";
 import { alert } from "../../../components/ui/modal";
 import {
   createAppBotUser,
+  deleteApp,
   getApplication,
   updateApp,
 } from "../../../services/applicationService";
@@ -85,7 +87,7 @@ const applicationSettingsPage = (context: SettingsContext) => {
       {otherEl}
 
       <div class={style.separator}></div>
-      <SettingsBlock.Root alert data-action="delete-account" clickable>
+      <SettingsBlock.Root alert data-action="delete-app" clickable>
         <SettingsBlock.Icon name="delete" alert />
         <SettingsBlock.Details
           title={t`Delete App`}
@@ -128,6 +130,20 @@ const applicationSettingsPage = (context: SettingsContext) => {
         const [, err] = await createAppBotUser(route?.params.applicationId!);
         if (err) return alert(err);
         router.navigate("./bot");
+      }
+      if (action === "delete-app") {
+        const name = app?.name!;
+        createGenericDeleteModal({
+          confirmLabel: name,
+          body: t`Posts and messages will not be deleted. You may manually delete them.`,
+          title: t`Delete ${name}`,
+          async onDelete(done) {
+            const [, err] = await deleteApp(app?.id!);
+            if (err) return done(err.message);
+            done();
+            router.navigate("../../");
+          },
+        });
       }
     },
     { signal },

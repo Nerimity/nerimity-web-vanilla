@@ -12,6 +12,7 @@ interface GenericDeleteModalOpts {
   title: string;
   confirmLabel: string;
   onDelete: (done: (error?: string | null) => void) => void;
+  body?: any;
 }
 
 export const createGenericDeleteModal = (opts: GenericDeleteModalOpts) => {
@@ -22,6 +23,7 @@ export const createGenericDeleteModal = (opts: GenericDeleteModalOpts) => {
     <Modal.Root>
       <Modal.Header label={opts.title} alert icon="delete" />
       <Modal.Body class={style.body}>
+        <div>{opts.body}</div>
         <span class={style.text}>
           <Trans>
             Type{" "}
