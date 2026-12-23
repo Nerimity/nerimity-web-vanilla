@@ -23,6 +23,7 @@ import {
 import { accountStore } from "../../../store/accountStore";
 import { Server, serverStore } from "../../../store/serverStore";
 import { userStore } from "../../../store/userStore";
+import type { RawUser } from "../../../Types";
 import { createUpdatedHandler } from "../../../utils/createUpdatedHandler";
 import { closestFromEvent } from "../../../utils/dom";
 import { FocusAnimator } from "../../../utils/FocusAnimator";
@@ -42,10 +43,19 @@ const getStrings = () => ({
   bio: t`Bio`,
 });
 
-const profileSettingsPage = (context: SettingsContext) => {
+const profileSettingsPage = (
+  context: SettingsContext,
+  opts?: {
+    bot?: () => RawUser | undefined;
+    botToken?: () => string | undefined | null;
+    onUpdate?: (user: Partial<RawUser>) => void;
+  },
+) => {
   const ac = new AbortController();
   const { signal } = ac;
   const strings = getStrings();
+
+  const currentUserId = opts?.bot?.()?.id || accountStore.currentUser?.id!;
 
   let miniProfileContainer = (
     <div class={style.miniProfileContainer}></div>
@@ -100,7 +110,7 @@ const profileSettingsPage = (context: SettingsContext) => {
       <MiniProfile
         abort={miniProfileAc}
         class={style.miniProfile}
-        userId={accountStore.currentUser?.id!}
+        userId={currentUserId!}
         overrides={updateHandler.values}
         animationMode="focus"
       />,
@@ -136,7 +146,10 @@ const profileSettingsPage = (context: SettingsContext) => {
     gradientColorTwoPicker.update();
   };
 
-  getUserDetails({ userId: accountStore.currentUser?.id! }).then(([res]) => {
+  getUserDetails({
+    userId: currentUserId!,
+    token: opts?.botToken?.(),
+  }).then(([res]) => {
     if (ac.signal.aborted) return;
     if (!res) return;
     userDetails = res;
@@ -164,7 +177,7 @@ const profileSettingsPage = (context: SettingsContext) => {
       if (button.dataset.action === "preview") {
         createMiniProfileModal({
           overrides: updateHandler.values,
-          userId: accountStore.currentUser?.id!,
+          userId: currentUserId!,
           triggerEl: button,
         });
       }
@@ -383,14 +396,15 @@ const profileSettingsPage = (context: SettingsContext) => {
   };
 
   actions.handleSaveClick(async (done) => {
-    const userId = accountStore.currentUser?.id!;
+    const userId = currentUserId!;
     const payload = buildProfileUpdatePayload(updateHandler.changedValues);
 
-    const [res, error] = await updateUser(payload);
+    const [res, error] = await updateUser(payload, opts?.botToken?.());
     if (error) {
       return done(error.message);
     }
 
+    opts?.onUpdate?.(res.user);
     userStore.users.get(userId)?.update(res.user);
     userDetails = { ...userDetails!, profile: res.user.profile };
     done();

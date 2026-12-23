@@ -3,7 +3,7 @@ import { safeParseJson } from "../utils/json";
 import { getLocalItem } from "../utils/localStorage";
 
 interface RequestOpts {
-  useToken?: boolean | string;
+  useToken?: boolean | string | null;
   body?: any;
   method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   params?: Record<string, any>;

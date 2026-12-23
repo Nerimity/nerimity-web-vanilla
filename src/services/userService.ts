@@ -13,6 +13,7 @@ import { request } from "./request";
 interface GetUserDetailsOpts {
   userId: string;
   includePinnedPosts?: boolean;
+  token?: string | null;
 }
 
 export type UserDetails = {
@@ -54,7 +55,7 @@ export type UserDetails = {
 export const getUserDetails = async (opts: GetUserDetailsOpts) => {
   return request<UserDetails>(`/users/${opts.userId}`, {
     method: "GET",
-    useToken: true,
+    useToken: opts.token,
     params: {
       includePinnedPosts: opts.includePinnedPosts,
     },
@@ -118,7 +119,10 @@ export interface UpdateUserOptions {
   hideFollowing?: boolean;
 }
 
-export async function updateUser(body: UpdateUserOptions, token?: string) {
+export async function updateUser(
+  body: UpdateUserOptions,
+  token?: string | null,
+) {
   return request<{ user: any; newToken?: string }>(`/users`, {
     method: "POST",
     useToken: token || true,

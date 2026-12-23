@@ -211,7 +211,9 @@ const accountSettingsPage = (
         />
       </SettingsBlock.Root>
 
-      <SettingsBlock.Root href="/app/settings/profile">
+      <SettingsBlock.Root
+        href={opts?.bot?.() ? "./profile" : "/app/settings/profile"}
+      >
         <SettingsBlock.Icon name="person" />
         <SettingsBlock.Details
           title={t`Profile`}

@@ -4,6 +4,7 @@ import type { CropPoints } from "../../../components/ui/ImageCropModal";
 import * as accountSettingsPage from "./accountSettingsPage";
 import * as applicationBotUserCreateLinkPage from "./applicationBotUserCreateLinkPage";
 import * as applicationBotUserPage from "./applicationBotUserPage";
+import * as applicationBotUserProfilePage from "./applicationBotUserProfilePage";
 import * as applicationOAuth2SettingsPage from "./applicationOAuth2SettingsPage";
 import * as applicationSettingsPage from "./applicationSettingsPage";
 import * as badgeSettingsPage from "./badgeSettingsPage";
@@ -160,6 +161,15 @@ export const Settings: Setting[] = [
     hideFromDrawer: true,
     load: publishBotSettingsPage,
     path: "/developer/applications/:applicationId/bot/publish",
+    name: () => "Publish Bot",
+  },
+  {
+    id: "bot-profile",
+    icon: "person",
+    hideHeader: true,
+    hideFromDrawer: true,
+    load: applicationBotUserProfilePage,
+    path: "/developer/applications/:applicationId/bot/profile",
     name: () => "Publish Bot",
   },
   {
