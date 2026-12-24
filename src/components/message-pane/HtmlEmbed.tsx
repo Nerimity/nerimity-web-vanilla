@@ -22,8 +22,12 @@ const splitSelectors = (selectorText: string) => {
 
   for (let i = 0; i < selectorText.length; i++) {
     const char = selectorText[i];
+    if (char === "\\") {
+      i++;
+      continue;
+    }
     if (quote) {
-      if (char === quote && selectorText[i - 1] !== "\\") quote = "";
+      if (char === quote) quote = "";
       continue;
     }
     if (char === '"' || char === "'") {
@@ -103,8 +107,11 @@ export const HtmlEmbed = (props: { htmlEmbed: HtmlNode[] | HtmlNode }) => {
     contain: htmlEmbedContainerStyles.contain,
   });
 
+  const content = document.createElement("div");
+  content.style.display = "flex";
+  content.style.flex = "1";
   const scope = `html-embed-${++nextEmbedId}`;
-  container.classList.add(scope);
+  content.classList.add(scope);
 
   if (styleItem) {
     try {
@@ -119,7 +126,8 @@ export const HtmlEmbed = (props: { htmlEmbed: HtmlNode[] | HtmlNode }) => {
     }
   }
 
-  container.append(<HTMLEmbedItem items={embed} />);
+  content.append(<HTMLEmbedItem items={embed} />);
+  container.append(content);
 
   return container;
 };
