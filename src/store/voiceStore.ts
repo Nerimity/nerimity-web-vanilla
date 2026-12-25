@@ -67,7 +67,7 @@ function createVoiceStore() {
   };
 
   const getVoiceUsersByChannelId = (channelId: string) => {
-    return voiceUsers.get(channelId);
+    return voiceUsers.get(channelId)?.array() || ([] as VoiceUser[]);
   };
 
   return {

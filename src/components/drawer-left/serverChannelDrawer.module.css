@@ -94,3 +94,42 @@
     }
   }
 }
+.voiceUserList {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+  margin-bottom: 12px;
+  .callTitle {
+    display: flex;
+    align-items: center;
+    align-self: flex-start;
+    padding: 4px;
+    padding-right: 6px;
+    margin-right: 6px;
+    margin-bottom: 8px;
+    margin-left: 6px;
+    border-radius: var(--radius-max);
+    color: var(--text-muted);
+    background-color: var(--surface-raised-bg);
+
+    font-size: 12px;
+    font-weight: bold;
+    gap: 6px;
+    :global(.icon) {
+      color: var(--success-color);
+      font-size: 18px;
+    }
+  }
+  .voiceUser {
+    display: flex;
+    align-items: center;
+    padding: 6px;
+    margin-right: 6px;
+    margin-left: 6px;
+    border-radius: var(--radius-8);
+    gap: 6px;
+    &:hover {
+      background-color: var(--surface-raised-bg);
+    }
+  }
+}

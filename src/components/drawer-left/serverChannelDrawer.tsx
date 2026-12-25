@@ -3,9 +3,11 @@ import morphdom from "morphdom";
 
 import { channelStore, type Channel } from "../../store/channelStore";
 import { serverStore } from "../../store/serverStore";
+import { voiceStore } from "../../store/voiceStore";
 import { ChannelType } from "../../Types";
 import { closestFromEvent } from "../../utils/dom";
 import { storeEmitter } from "../../utils/EventEmitter";
+import { getFont } from "../../utils/font";
 import { HoverAnimator } from "../../utils/HoverAnimator";
 import { reconcile } from "../../utils/html";
 import { router } from "../../utils/router";
@@ -18,9 +20,11 @@ import {
 } from "../message-pane/typingIndicator";
 import { NotificationPill } from "../NotificationPill";
 import { createPillUpdater, Pill } from "../Pill";
+import { Avatar } from "../ui/avatar";
 import { Button } from "../ui/button";
 import { Drawer } from "../ui/drawer";
 import { Item } from "../ui/item";
+import { Link } from "../ui/link";
 
 import style from "./serverChannelDrawer.module.css";
 
@@ -272,7 +276,8 @@ const createChannelItemHelper = () => {
 
     const notification = channelStore.notificationsMemo.value()[channel.id];
 
-    // const voiceUsers = voiceStore.getVoiceUsersByChannelId(channel.id);
+    const voiceUsers = voiceStore.getVoiceUsersByChannelId(channel.id);
+    const voiceCount = voiceUsers.length;
 
     return (
       <div data-channel-id={channel.id} data-category-id={channel.categoryId}>
@@ -316,6 +321,29 @@ const createChannelItemHelper = () => {
             />
           </>
         </Item.Base>
+
+        {!!voiceCount && (
+          <div class={style.voiceUserList}>
+            <div class={style.callTitle}>
+              <Icon name="call" />
+              <div>{t`In Call ~ ${voiceCount}`}</div>
+            </div>
+            {voiceUsers.map((v) => {
+              const user = v.user;
+              const font = getFont(v.user?.profile?.font);
+              return (
+                <Link
+                  data-user-id={user?.id}
+                  href={`/app/profile/${user?.id}`}
+                  class={style.voiceUser}
+                >
+                  <Avatar size={18} user={v.user} />
+                  <div class={[font?.class, "font"]}>{user?.username}</div>
+                </Link>
+              );
+            })}
+          </div>
+        )}
       </div>
     );
   };
