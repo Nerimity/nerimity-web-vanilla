@@ -20,8 +20,8 @@ live: https://vanilla.nerimity.com
 
 - [x] `user:presence_update`
 
-- [ ] `user:blocked`
-- [ ] `user:unblocked`
+- [x] `user:blocked`
+- [x] `user:unblocked`
 
 - [x] `user:reminder_add`
 - [x] `user:reminder_update`
