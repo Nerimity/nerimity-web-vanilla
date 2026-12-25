@@ -26,6 +26,12 @@ export interface RawExploreItem {
   };
 }
 
+export interface RawVoice {
+  serverId?: string;
+  channelId: string;
+  userId: string;
+}
+
 export interface RawFriend {
   status: FriendStatus;
   createdAt: number;

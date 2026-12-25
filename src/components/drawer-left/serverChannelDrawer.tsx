@@ -145,6 +145,15 @@ export const createServerChannelDrawer = () => {
   );
 
   storeEmitter.on(
+    ["voice:joined", "voice:left"],
+    (event) => {
+      const currentServer = event.serverId === serverStore.currentServerId;
+      if (!currentServer) return;
+      renderList(event);
+    },
+    signal,
+  );
+  storeEmitter.on(
     "channel:notify_update",
     (event) => {
       const currentServer = event.serverId === serverStore.currentServerId;
@@ -244,7 +253,7 @@ export const createServerChannelDrawer = () => {
         ) as HTMLDivElement;
         typingEl?.classList.toggle(
           style.hide!,
-          !typingChannels[el.dataset.channelId!],
+          !typingChannels[(el.parentElement as HTMLElement).dataset.channelId!],
         );
       });
     },
@@ -263,48 +272,51 @@ const createChannelItemHelper = () => {
 
     const notification = channelStore.notificationsMemo.value()[channel.id];
 
-    return (
-      <Item.Base
-        class={[style.item, isCategory && style.categoryItem]}
-        data-channel-id={channel.id}
-        title={channel.name}
-        href={
-          isCategory
-            ? undefined
-            : `/app/servers/${channel.serverId}/${channel.id}`
-        }
-        disabled={isCategory}
-        selected={channelStore.currentChannelId === channel.id}
-        alert={!!notification}
-        data-category-id={channel.categoryId}
-      >
-        <>
-          <CdnIcon
-            class="channelIcon"
-            size={isCategory ? 10 : 16}
-            channel={channel}
-          />
-          <Item.Label
-            class={[style.itemLabel, isCategory && style.categoryLabel]}
-            size={isCategory ? 12 : 14}
-          >
-            {channel.name}
-          </Item.Label>
-          {notification && notification > 0 ? (
-            <NotificationPill count={notification} />
-          ) : null}
+    // const voiceUsers = voiceStore.getVoiceUsersByChannelId(channel.id);
 
-          <Icon
-            class={[
-              style.typingIcon,
-              !handleTypingIndicator?.typingUsers.get(channel.id)?.size &&
-                style.hide,
-            ]}
-            name="more_horiz"
-            outlined
-          />
-        </>
-      </Item.Base>
+    return (
+      <div data-channel-id={channel.id} data-category-id={channel.categoryId}>
+        <Item.Base
+          class={[style.item, isCategory && style.categoryItem]}
+
+          title={channel.name}
+          href={
+            isCategory
+              ? undefined
+              : `/app/servers/${channel.serverId}/${channel.id}`
+          }
+          disabled={isCategory}
+          selected={channelStore.currentChannelId === channel.id}
+          alert={!!notification}
+        >
+          <>
+            <CdnIcon
+              class="channelIcon"
+              size={isCategory ? 10 : 16}
+              channel={channel}
+            />
+            <Item.Label
+              class={[style.itemLabel, isCategory && style.categoryLabel]}
+              size={isCategory ? 12 : 14}
+            >
+              {channel.name}
+            </Item.Label>
+            {notification && notification > 0 ? (
+              <NotificationPill count={notification} />
+            ) : null}
+
+            <Icon
+              class={[
+                style.typingIcon,
+                !handleTypingIndicator?.typingUsers.get(channel.id)?.size &&
+                  style.hide,
+              ]}
+              name="more_horiz"
+              outlined
+            />
+          </>
+        </Item.Base>
+      </div>
     );
   };
 
@@ -318,7 +330,7 @@ const createChannelItemHelper = () => {
     }
 
     const item = container.querySelector(
-      `.${style.item}[data-channel-id="${channelId}"]`,
+      `[data-channel-id="${channelId}"] .${style.item}`,
     );
 
     item?.setAttribute("data-selected", "true");

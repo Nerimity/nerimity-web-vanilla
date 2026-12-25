@@ -12,6 +12,7 @@ import type { ServerRole } from "../store/serverRoleStore";
 import type { Server } from "../store/serverStore";
 import type { UserPresence } from "../store/userPresenceStore";
 import type { User } from "../store/userStore";
+import type { VoiceUser } from "../store/voiceStore";
 import type {
   RawBotCommand,
   RawMessage,
@@ -90,6 +91,8 @@ type StoreEvents = {
   quote_message: { message: Message };
   "reminders:update": void;
   "user:connections_update": void;
+  "voice:joined": VoiceUser;
+  "voice:left": VoiceUser;
 };
 
 export const storeEmitter = createEventEmitter<StoreEvents>();

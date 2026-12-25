@@ -15,6 +15,7 @@ import {
   UserPresenceType,
 } from "../store/userPresenceStore";
 import { userStore } from "../store/userStore";
+import { voiceStore } from "../store/voiceStore";
 import {
   ChannelType,
   FriendStatus,
@@ -35,6 +36,7 @@ import {
   type RawUserConnection,
   type RawUserNotificationSettings,
   type RawUserPresence,
+  type RawVoice,
   type ServerClan,
 } from "../Types";
 import {
@@ -102,6 +104,8 @@ const handlers: Record<string, (payload: any) => void> = {
 
   "user:connection_removed": onUserConnectionRemoved,
   "user:connection_added": onUserConnectionAdded,
+  "voice:user_joined": onVoiceJoined,
+  "voice:user_left": onVoiceLeft,
 };
 
 const dispatch = (event: string, payload: any) => {
@@ -159,6 +163,7 @@ async function onAuthError(payload: any) {
 }
 
 function onAuthenticated(payload: any) {
+  voiceStore.setVoiceUsers(payload.voiceChannelUsers);
   accountStore.setNotificationSettings(payload.notificationSettings);
   channelStore.setChannels(payload.channels);
   channelStore.setLastSeenChannelIds(payload.lastSeenServerChannelIds);
@@ -649,4 +654,11 @@ function onUserConnectionAdded(payload: { connection: RawUserConnection }) {
   if (!user) return;
   user.connections.push(payload.connection);
   storeEmitter.emit("user:connections_update");
+}
+
+function onVoiceJoined(payload: RawVoice) {
+  voiceStore.createVoiceUser(payload);
+}
+function onVoiceLeft(payload: { channelId: string; userId: string }) {
+  voiceStore.removeVoiceUser(payload.channelId, payload.userId);
 }
