@@ -183,7 +183,7 @@ export const createAppHeader = () => {
       const pinPopupBtn = headerContainer.querySelector<HTMLDivElement>(
         "[data-action=show_pins_popup]",
       )!;
-      pinPopupBtn.style.display = isChannelRoute() ? "block" : "none";
+      pinPopupBtn.style.display = isChannelRoute() ? "flex" : "none";
     },
     { signal, always: true },
   );
