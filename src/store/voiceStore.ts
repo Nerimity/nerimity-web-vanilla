@@ -2,15 +2,53 @@ import type { Instance as SimplePeerInstance } from "@thaunknown/simple-peer";
 
 import { alert } from "../components/ui/modal";
 import { socket } from "../services/socket";
-import { postJoinVoice, postLeaveVoice } from "../services/voiceService";
+import {
+  getCachedCredentials,
+  postGenerateCredential,
+  postJoinVoice,
+  postLeaveVoice,
+} from "../services/voiceService";
 import { type RawVoice } from "../Types";
 import { Collection } from "../utils/Collection";
 import { storeEmitter } from "../utils/EventEmitter";
 import { LazySimplePeer, loadSimplePeer } from "../utils/LazySimplePeer";
+import { getLocalItem } from "../utils/localStorage";
 import { accountStore } from "./accountStore";
 import { userStore } from "./userStore";
 
 export const voiceStore = createVoiceStore();
+
+const createIceServers = () => [
+  ...(getLocalItem("voiceUseTurnServers", true)
+    ? [getCachedCredentials()]
+    : []),
+  {
+    urls: ["stun:stun.l.google.com:19302"],
+  },
+  {
+    urls: "stun:stun.relay.metered.ca:80",
+  },
+  {
+    urls: "turn:a.relay.metered.ca:80",
+    username: "b9fafdffb3c428131bd9ae10",
+    credential: "DTk2mXfXv4kJYPvD",
+  },
+  {
+    urls: "turn:a.relay.metered.ca:80?transport=tcp",
+    username: "b9fafdffb3c428131bd9ae10",
+    credential: "DTk2mXfXv4kJYPvD",
+  },
+  {
+    urls: "turn:a.relay.metered.ca:443",
+    username: "b9fafdffb3c428131bd9ae10",
+    credential: "DTk2mXfXv4kJYPvD",
+  },
+  {
+    urls: "turn:a.relay.metered.ca:443?transport=tcp",
+    username: "b9fafdffb3c428131bd9ae10",
+    credential: "DTk2mXfXv4kJYPvD",
+  },
+];
 
 const VoiceState = {
   Connecting: 0,
@@ -102,6 +140,11 @@ function createVoiceStore() {
     if (joining) return;
     joining = true;
     await loadSimplePeer();
+
+    if (getLocalItem("voiceUseTurnServers", true)) {
+      await postGenerateCredential();
+    }
+
     const [, err] = await postJoinVoice(channelId, socket.socketId);
     joining = false;
     if (err) {
@@ -134,6 +177,10 @@ function createVoiceStore() {
   const createPeer = (voiceUser: VoiceUser, initiator: boolean) => {
     const peer: SimplePeerInstance = new LazySimplePeer!({
       initiator,
+      trickle: true,
+      config: {
+        iceServers: createIceServers(),
+      },
     });
 
     peer.on("signal", (signal) => {

@@ -36,6 +36,7 @@ interface LocalStorageData {
   disableAdvancedMarkupBar: boolean;
   announcementsCache: RawPost[];
   hiddenAnnouncementIds: string[];
+  voiceUseTurnServers: boolean;
 }
 
 export type LocalStorageKeys = keyof LocalStorageData;
