@@ -30,11 +30,6 @@ jobs:
       - name: Lingui compile & Extract
         run: pnpm lingui extract --clean && pnpm lingui compile
 
-      - name: Install wasm-bindgen CLI
-        uses: taiki-e/install-action@v2
-        with:
-          tool: wasm-bindgen@0.2.131
-
       - name: Build
         run: pnpm run build
 
