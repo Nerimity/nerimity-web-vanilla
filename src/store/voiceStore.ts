@@ -1,18 +1,40 @@
+import type { Instance as SimplePeerInstance } from "@thaunknown/simple-peer";
+
+import { alert } from "../components/ui/modal";
+import { socket } from "../services/socket";
+import { postJoinVoice, postLeaveVoice } from "../services/voiceService";
 import { type RawVoice } from "../Types";
 import { Collection } from "../utils/Collection";
 import { storeEmitter } from "../utils/EventEmitter";
+import { LazySimplePeer, loadSimplePeer } from "../utils/LazySimplePeer";
+import { accountStore } from "./accountStore";
 import { userStore } from "./userStore";
 
 export const voiceStore = createVoiceStore();
+
+const VoiceState = {
+  Connecting: 0,
+  Connected: 1,
+} as const;
+
+type VoiceState = (typeof VoiceState)[keyof typeof VoiceState];
 
 export class VoiceUser {
   serverId?: string;
   channelId: string;
   userId: string;
+  state: VoiceState;
+
+  peer?: SimplePeerInstance;
+
   constructor(data: RawVoice) {
     this.serverId = data.serverId;
     this.channelId = data.channelId;
     this.userId = data.userId;
+    this.state = VoiceState.Connecting;
+    if (this.userId === accountStore.currentUser?.id) {
+      this.state = VoiceState.Connected;
+    }
   }
   get user() {
     return userStore.users.get(this.userId);
@@ -24,6 +46,7 @@ type VoiceUsersMap = Collection<string, ChannelUsersMap>;
 
 function createVoiceStore() {
   const voiceUsers = new Collection() as VoiceUsersMap;
+  let joinedChannelId: string | null;
 
   const setVoiceUsers = (rawVoices: RawVoice[]) => {
     voiceUsers.clear();
@@ -63,6 +86,10 @@ function createVoiceStore() {
     if (!channelVoiceUsers.size) {
       voiceUsers.delete(channelId);
     }
+    if (userId === accountStore.currentUser?.id) {
+      destroyAll();
+      joinedChannelId = null;
+    }
     storeEmitter.emit("voice:left", voiceUser);
   };
 
@@ -70,7 +97,88 @@ function createVoiceStore() {
     return voiceUsers.get(channelId)?.array() || ([] as VoiceUser[]);
   };
 
+  let joining = false;
+  const joinCall = async (channelId: string) => {
+    if (joining) return;
+    joining = true;
+    await loadSimplePeer();
+    const [, err] = await postJoinVoice(channelId, socket.socketId);
+    joining = false;
+    if (err) {
+      return alert({ message: err.message });
+    }
+    joinedChannelId = channelId;
+    storeEmitter.emit("voice:self_joined", { channelId });
+  };
+
+  const destroyAll = () => {
+    voiceUsers.array().forEach((u) =>
+      u.array().forEach((voiceUser) => {
+        if (voiceUser.peer) {
+          voiceUser.peer?.destroy();
+          voiceUser.peer = undefined;
+        }
+      }),
+    );
+  };
+
+  const leaveCall = async (channelId: string) => {
+    destroyAll();
+    const [, err] = await postLeaveVoice(channelId);
+    destroyAll();
+    if (err) {
+      return alert({ message: err.message });
+    }
+  };
+
+  const createPeer = (voiceUser: VoiceUser, initiator: boolean) => {
+    const peer: SimplePeerInstance = new LazySimplePeer!({
+      initiator,
+    });
+
+    peer.on("signal", (signal) => {
+      socket.emitVoiceSignal(voiceUser.channelId, voiceUser.userId, signal);
+    });
+    peer.on("connect", () => {
+      console.log("connected to", voiceUser.user?.username);
+      voiceUser.state = VoiceState.Connected;
+      storeEmitter.emit("voice:updateUser", voiceUser);
+    });
+
+    peer.on("error", (err) => console.error(voiceUser.user?.username, err));
+    peer.on("close", () => {
+      console.log("disconnected to", voiceUser.user?.username);
+      voiceUser.state = VoiceState.Connecting;
+      storeEmitter.emit("voice:updateUser", voiceUser);
+    });
+
+    return peer;
+  };
+
+  const handleSignalReceived = (opts: {
+    userId: string;
+    channelId: string;
+    signal: any;
+  }) => {
+    if (!joinedChannelId) return;
+    if (joinedChannelId !== opts.channelId) return;
+    const channelVoiceUsers = voiceUsers.get(opts.channelId);
+    const voiceUser = channelVoiceUsers?.get(opts.userId);
+    if (!voiceUser) return;
+
+    const peer = voiceUser.peer || createPeer(voiceUser, false);
+    peer.signal(opts.signal);
+
+    voiceUser.peer = peer;
+  };
+
   return {
+    get joinedChannelId() {
+      return joinedChannelId;
+    },
+    handleSignalReceived,
+    joinCall,
+    leaveCall,
     getVoiceUsersByChannelId,
     setVoiceUsers,
     createVoiceUser,

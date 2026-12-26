@@ -16,6 +16,7 @@ export default defineConfig({
       "@nerimity/jsx": "/src/jsx-runtime",
     },
   },
+
   plugins: [
     localesPlugin(),
     checker({ typescript: true, oxlint: true, enableBuild: false }),
@@ -24,6 +25,9 @@ export default defineConfig({
     devRerenderHighlighter(),
     googleFontsLocal({
       icons: [
+        "mic_off",
+        "headset_off",
+        "headset_mic",
         "refresh",
         "id_card",
         "fiber_manual_record",

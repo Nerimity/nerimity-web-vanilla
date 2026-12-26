@@ -11,7 +11,6 @@ import { getLocalItem } from "./utils/localStorage";
 import { portalElement } from "./utils/portal";
 import { router, type MatchResult } from "./utils/router";
 import { userAgent } from "./utils/userAgent";
-
 updateFavicon();
 
 (async () => {

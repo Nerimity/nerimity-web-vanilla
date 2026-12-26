@@ -1,9 +1,11 @@
-.header {
+.headerContainer {
   position: sticky;
   z-index: 1111111111111;
   top: 0;
   right: 0;
   left: 0;
+}
+.header {
   display: flex;
   align-items: center;
   flex-shrink: 0;

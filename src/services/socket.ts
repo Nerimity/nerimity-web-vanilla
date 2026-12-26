@@ -1,3 +1,5 @@
+import type SimplePeer from "@thaunknown/simple-peer";
+
 import { wsUrl } from "../config";
 import { accountStore } from "../store/accountStore";
 import { serverStore } from "../store/serverStore";
@@ -12,6 +14,11 @@ interface ClientEvents {
     currentServerId?: string | null;
     compression: "zstd";
     partial: boolean;
+  };
+  "voice:signal_send": {
+    channelId: string;
+    toUserId: string;
+    signal: SimplePeer.SignalData;
   };
 }
 
@@ -196,9 +203,22 @@ function createSocket() {
     emit("notification:dismiss", { channelId });
   };
 
+  const emitVoiceSignal = (
+    channelId: string,
+    toUserId: string,
+    signal: SimplePeer.SignalData,
+  ) => {
+    emit("voice:signal_send", {
+      channelId,
+      toUserId,
+      signal,
+    });
+  };
+
   return {
     disconnect,
     connect,
+    emitVoiceSignal,
     requestServerMembers,
     dismissNotification,
     get socketId() {

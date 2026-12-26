@@ -23,7 +23,8 @@
     "noFallthroughCasesInSwitch": true,
     "paths": {
       "@trans": ["./src/Trans.ts"],
-      "@nerimity/jsx/*": ["./src/jsx-runtime/*"]
+      "@nerimity/jsx/*": ["./src/jsx-runtime/*"],
+      "@thaunknown/simple-peer": ["./node_modules/@types/simple-peer"]
     }
   },
   "include": ["src", "vite.config.ts", "zoomist.d.ts", "turnstile.d.ts"]

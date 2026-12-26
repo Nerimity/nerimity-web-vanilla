@@ -9,6 +9,7 @@ import type { RawUser } from "../Types";
 import { closestFromEvent } from "../utils/dom";
 import { storeEmitter } from "../utils/EventEmitter";
 import { isChannelRoute, router } from "../utils/router";
+import { CallHeader } from "./Callheader";
 import { createMentionsModal } from "./modals/MentionsModal";
 import { createPinsModal } from "./modals/PinsModal";
 import { createPillUpdater, Pill } from "./Pill";
@@ -79,33 +80,36 @@ export const createAppHeader = () => {
   const { signal } = abortController;
 
   let headerContainer = (
-    <header class={style.header}>
-      <Button
-        data-action="toggle_left_drawer"
-        icon="side_navigation"
-        class={style.button}
-      />
-      <div class={style.details}>
-        <AppPill />
-      </div>
-      <div class={style.actions}>
+    <div class={style.headerContainer}>
+      <header class={style.header}>
         <Button
-          data-action="show_pins_popup"
-          icon="push_pin"
+          data-action="toggle_left_drawer"
+          icon="side_navigation"
           class={style.button}
         />
-        <Button
-          data-action="show_mentions_popup"
-          icon="alternate_email"
-          class={style.button}
-        />
-        <Button
-          data-action="toggle_right_drawer"
-          icon="info"
-          class={style.button}
-        />
-      </div>
-    </header>
+        <div class={style.details}>
+          <AppPill />
+        </div>
+        <div class={style.actions}>
+          <Button
+            data-action="show_pins_popup"
+            icon="push_pin"
+            class={style.button}
+          />
+          <Button
+            data-action="show_mentions_popup"
+            icon="alternate_email"
+            class={style.button}
+          />
+          <Button
+            data-action="toggle_right_drawer"
+            icon="info"
+            class={style.button}
+          />
+        </div>
+      </header>
+      <CallHeader signal={signal} />
+    </div>
   ) as HTMLDivElement;
 
   let container = (

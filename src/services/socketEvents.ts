@@ -106,6 +106,7 @@ const handlers: Record<string, (payload: any) => void> = {
   "user:connection_added": onUserConnectionAdded,
   "voice:user_joined": onVoiceJoined,
   "voice:user_left": onVoiceLeft,
+  "voice:signal_received": onVoiceSignal,
 };
 
 const dispatch = (event: string, payload: any) => {
@@ -661,4 +662,16 @@ function onVoiceJoined(payload: RawVoice) {
 }
 function onVoiceLeft(payload: { channelId: string; userId: string }) {
   voiceStore.removeVoiceUser(payload.channelId, payload.userId);
+}
+
+function onVoiceSignal(payload: {
+  fromUserId: string;
+  channelId: string;
+  signal: any;
+}) {
+  voiceStore.handleSignalReceived({
+    userId: payload.fromUserId,
+    channelId: payload.channelId,
+    signal: payload.signal,
+  });
 }

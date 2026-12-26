@@ -93,6 +93,8 @@ type StoreEvents = {
   "user:connections_update": void;
   "voice:joined": VoiceUser;
   "voice:left": VoiceUser;
+  "voice:updateUser": VoiceUser;
+  "voice:self_joined": { channelId: string };
 };
 
 export const storeEmitter = createEventEmitter<StoreEvents>();
