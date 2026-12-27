@@ -8,7 +8,6 @@ import { createModal, Modal } from "../../../components/ui/modal";
 import { deleteAccount } from "../../../services/userService";
 import { serverStore } from "../../../store/serverStore";
 import { closestFromEvent } from "../../../utils/dom";
-import { logout } from "../../../utils/logout";
 
 import style from "./DeleteAccountModal.module.css";
 
@@ -120,7 +119,7 @@ export const createDeleteAccountModal = () => {
           setError(error.message);
           return;
         }
-        logout({ keepCache: false, redirect: true });
+        location.reload();
       }
       if (button.dataset.action === "close") {
         abortController.abort();

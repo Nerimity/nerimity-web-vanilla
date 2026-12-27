@@ -8,16 +8,19 @@ interface LoginOpts {
 export const postLogin = (opts: LoginOpts) => {
   const isUsernameAndTag = opts.email.includes(":");
 
-  return request<{ token: string }>(`/users/login`, {
-    method: "POST",
-    body: {
-      ...(isUsernameAndTag
-        ? { usernameAndTag: opts.email }
-        : { email: opts.email }),
-      password: opts.password,
-      ...(opts.googleCode ? { googleCode: opts.googleCode } : {}),
+  return request<{ token: string; wasScheduledDeletion: boolean }>(
+    `/users/login`,
+    {
+      method: "POST",
+      body: {
+        ...(isUsernameAndTag
+          ? { usernameAndTag: opts.email }
+          : { email: opts.email }),
+        password: opts.password,
+        ...(opts.googleCode ? { googleCode: opts.googleCode } : {}),
+      },
     },
-  });
+  );
 };
 
 interface RegisterOpts {

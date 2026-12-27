@@ -105,20 +105,23 @@ const createLoginPage = () => {
     }
     setLocalItem("userToken", res.token);
 
-    const redirect = getQuery().redirect;
+    let target = new URL("/app/", window.location.origin);
 
+    const redirect = getQuery().redirect;
     if (redirect) {
       try {
         const redirectUrl = new URL(redirect, window.location.origin);
-
         if (redirectUrl.origin === window.location.origin) {
-          location.replace(redirectUrl.href);
-          return;
+          target = redirectUrl;
         }
       } catch {}
     }
 
-    location.replace("/app/");
+    if (res.wasScheduledDeletion) {
+      target.searchParams.set("wasScheduledDeletion", "true");
+    }
+
+    location.replace(target.href);
   };
 
   if (getQuery().code) {

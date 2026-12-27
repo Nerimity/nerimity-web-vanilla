@@ -1,3 +1,5 @@
+import { t } from "@lingui/core/macro";
+
 import { createAppHeader } from "../../components/appHeader";
 import { createChannelContextMenuHandler } from "../../components/context-menus/ChannelContextMenu";
 import { createPostContextMenuHandler } from "../../components/context-menus/PostContextMenu";
@@ -15,6 +17,7 @@ import { createBotInviteModalLazy } from "../../components/modals/LazyBotInviteM
 import { createServerInviteModalLazy } from "../../components/modals/LazyServerInviteModal";
 import { createSidebar } from "../../components/sidebar";
 import { Drawer } from "../../components/ui/drawer";
+import { alert } from "../../components/ui/modal";
 import { socket } from "../../services/socket";
 import { channelStore } from "../../store/channelStore";
 import { serverStore } from "../../store/serverStore";
@@ -272,6 +275,17 @@ const createAppPage = () => {
 
   router.navigate(location.pathname + location.search, {
     replace: true,
+  });
+
+  router.createQueryListener<{ wasScheduledDeletion?: string }>((value) => {
+    if (value?.wasScheduledDeletion === "true") {
+      router.setQuery("wasScheduledDeletion", null, { replace: true });
+      alert({
+        alert: false,
+        title: t`Account Deletion Canceled`,
+        message: t`Your request to delete your account was canceled since you've logged back in.`,
+      });
+    }
   });
 
   router.beforeNavigate((event) => {

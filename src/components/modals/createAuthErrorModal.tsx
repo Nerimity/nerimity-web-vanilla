@@ -19,6 +19,7 @@ const AuthErrorModal = () => {
   const type = error?.data?.type;
   const suspended = type === "suspend";
   const ipBanned = type === "ip-ban";
+  const accountDeletion = type === "account_deletion";
 
   const label = (() => {
     if (suspended) return t`Suspended`;
@@ -29,7 +30,8 @@ const AuthErrorModal = () => {
   const main = (() => {
     if (!hasToken) return t`Token not provided.`;
     if (suspended) return t`You are suspended.`;
-    if (ipBanned) return `You are IP Banned.`;
+    if (ipBanned) return t`You are IP Banned.`;
+    if (accountDeletion) return t`You've requested to delete your account.`;
     return error?.message;
   })();
 
@@ -41,6 +43,7 @@ const AuthErrorModal = () => {
 
         <div class={style.extra}>{suspended && <SuspendedBody />}</div>
         <div class={style.extra}>{ipBanned && <IpBanBody />}</div>
+        <div class={style.extra}>{accountDeletion && <AccountDeletion />}</div>
       </Modal.Body>
       <Modal.Footer>
         {hasToken && (
@@ -71,6 +74,25 @@ const AuthErrorModal = () => {
   );
 };
 
+const AccountDeletion = () => {
+  const error = accountStore.authError;
+  const data = error?.data;
+  if (data?.type !== "account_deletion") return null;
+
+  return (
+    <div class={style.extraContainer}>
+      <div>
+        <Trans>
+          <span class={style.dim}>Days Remaining: </span>
+          <span>{ph({ days: data.daysRemaining })}</span>
+        </Trans>
+      </div>
+      <div
+        class={style.notice}
+      >{t`You may login again to cancel this request.`}</div>
+    </div>
+  );
+};
 const IpBanBody = () => {
   const error = accountStore.authError;
   const data = error?.data;

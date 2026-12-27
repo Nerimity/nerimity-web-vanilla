@@ -78,6 +78,10 @@ function createAccountStore() {
       | {
           type: "ip-ban";
           expire: number;
+        }
+      | {
+          type: "account_deletion";
+          daysRemaining: number;
         };
   } | null = null;
 
