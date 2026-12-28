@@ -113,6 +113,7 @@ export const Header = (props: {
     if (props.signal.aborted) return;
     if (err) {
       alert(err.message);
+      renderActions("LoggedOutActions");
       return;
     }
     details = res;

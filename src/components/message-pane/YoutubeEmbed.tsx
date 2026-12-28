@@ -11,7 +11,13 @@ interface OGEmbedProps {
   customHeight?: number;
 }
 
-const THUMBNAIL_FALLBACKS = ["sddefault", "hqdefault", "mqdefault"];
+const THUMBNAIL_FALLBACKS = [
+  "maxresdefault",
+  "sddefault",
+  "hqdefault",
+  "mqdefault",
+  "default",
+];
 
 const ToSecRegex = /(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?/;
 
@@ -24,8 +30,11 @@ const toSeconds = (t: string) => {
 
 function applyThumbnailFallback(el: HTMLImageElement, code: string, index = 0) {
   el.onload = () => {
-    if (el.naturalWidth === 120 && el.naturalHeight === 90) {
+    const isPlaceholder = el.naturalWidth === 120 && el.naturalHeight === 90;
+    if (isPlaceholder && index < THUMBNAIL_FALLBACKS.length - 1) {
       applyThumbnailFallback(el, code, index + 1);
+    } else {
+      el.onload = null;
     }
   };
   el.src = `https://i.ytimg.com/vi/${code}/${THUMBNAIL_FALLBACKS[index]}.jpg`;
