@@ -8,6 +8,7 @@ import * as applicationBotUserProfilePage from "./applicationBotUserProfilePage"
 import * as applicationOAuth2SettingsPage from "./applicationOAuth2SettingsPage";
 import * as applicationSettingsPage from "./applicationSettingsPage";
 import * as badgeSettingsPage from "./badgeSettingsPage";
+import * as callSettingsPage from "./callSettingsPage";
 import * as connectionsSettingsPage from "./connectionsSettingsPage";
 import * as developerSettingsPage from "./developerSettingsPage";
 import * as InterfaceSettingsPage from "./InterfaceSettingsPage";
@@ -89,6 +90,13 @@ export const Settings: Setting[] = [
     name: () => t`Notifications`,
     path: "/notifications",
     load: notificationSettingsPage,
+  },
+  {
+    id: "call",
+    icon: "call",
+    name: () => t`Call`,
+    path: "/call",
+    load: callSettingsPage,
   },
   {
     id: "connections",

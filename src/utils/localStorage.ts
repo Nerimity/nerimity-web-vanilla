@@ -37,6 +37,9 @@ interface LocalStorageData {
   announcementsCache: RawPost[];
   hiddenAnnouncementIds: string[];
   voiceUseTurnServers: boolean;
+  voiceMicConstraints: { echo: boolean; noise: boolean; gain: boolean };
+  inputDeviceId: string;
+  outputDeviceId: string;
 }
 
 export type LocalStorageKeys = keyof LocalStorageData;
@@ -52,6 +55,8 @@ const defaultValues: Partial<LocalStorageData> = {
     CALL_JOIN: "default-call-join",
     CALL_LEAVE: "default-call-leave",
   },
+  voiceMicConstraints: { echo: true, noise: true, gain: true },
+  voiceUseTurnServers: true,
 };
 
 export const getLocalItem = <T extends keyof LocalStorageData>(

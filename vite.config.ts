@@ -25,6 +25,11 @@ export default defineConfig({
     devRerenderHighlighter(),
     googleFontsLocal({
       icons: [
+        "cloud",
+        "speaker",
+        "record_voice_over",
+        "noise_aware",
+        "settings_voice",
         "mic_off",
         "headset_off",
         "headset_mic",

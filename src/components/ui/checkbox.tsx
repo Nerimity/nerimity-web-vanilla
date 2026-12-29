@@ -34,14 +34,17 @@ const Box = () => {
   );
 };
 
-const createHandler = (opts: {
-  el: HTMLDivElement;
-  onChange?: (checked: boolean, el: HTMLElement) => void;
-  signal: AbortSignal;
-  disableUpdateState?: boolean;
-  initialState?: () => boolean;
-  triggerEl?: HTMLDivElement;
-}) => {
+const createHandler = (
+  opts: {
+    onChange?: (checked: boolean, el: HTMLElement) => void;
+    signal: AbortSignal;
+    disableUpdateState?: boolean;
+    initialState?: () => boolean;
+  } & (
+    | { el: HTMLDivElement; triggerEl?: HTMLDivElement }
+    | { el?: HTMLDivElement; triggerEl: HTMLDivElement }
+  ),
+) => {
   if (opts.triggerEl) {
     opts.triggerEl.addEventListener(
       "click",
@@ -67,7 +70,7 @@ const createHandler = (opts: {
       { signal: opts.signal },
     );
   } else {
-    opts.el.addEventListener(
+    opts.el?.addEventListener(
       "click",
       (e) => {
         const checkEl = closestFromEvent(e, `.${style.checkboxContainer}`);
@@ -92,8 +95,9 @@ const createHandler = (opts: {
 
   const update = () => {
     if (!opts.initialState) return;
+    const container = opts.el ?? opts.triggerEl;
     const initial = opts.initialState();
-    const checkboxEl = opts.el.querySelector(
+    const checkboxEl = container?.querySelector(
       `.${style.checkboxContainer}`,
     ) as HTMLDivElement;
     if (!checkboxEl) return;

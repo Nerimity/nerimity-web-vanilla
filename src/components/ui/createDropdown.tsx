@@ -6,7 +6,8 @@ import style from "./createDropdown.module.css";
 
 const createDropdown = (opts: {
   signal: AbortSignal;
-  initialSelectedId: () => string;
+  initialSelectedId: () => string | null | undefined;
+  placeholder?: string;
   items: () => any[];
   onChange: (id: string) => void;
   class?: string;
@@ -18,16 +19,18 @@ const createDropdown = (opts: {
   let el = (<div class={opts.class}>{mainContainer}</div>) as HTMLDivElement;
 
   const selectedId = opts.initialSelectedId;
-  const selectedIdToIndex = () =>
-    opts
-      .items()
-      .findIndex((item: HTMLDivElement) => item.dataset.id === selectedId());
 
   const rerenderSelected = () => {
+    const id = selectedId();
+    const items = opts.items();
+    const item =
+      id != null
+        ? items.find((item: HTMLDivElement) => item.dataset.id === id)
+        : undefined;
     mainContainer.replaceChildren(
-      opts.items()[selectedIdToIndex()] ?? (
+      item ?? (
         <Dropdown.Item id="">
-          <Dropdown.Label>{""}</Dropdown.Label>
+          <Dropdown.Label>{opts.placeholder ?? ""}</Dropdown.Label>
         </Dropdown.Item>
       ),
     );
@@ -66,9 +69,13 @@ const createDropdown = (opts: {
 
       popupEl.style.minWidth = `${mainRect.width}px`;
 
-      const selectedEl = popupEl.querySelector(
-        `[data-id="${selectedId()}"]`,
-      ) as HTMLDivElement;
+      const displayedId = (mainContainer.firstElementChild as HTMLElement)
+        ?.dataset.id;
+      const selectedEl = displayedId
+        ? (popupEl.querySelector(
+            `[data-id="${CSS.escape(displayedId)}"]`,
+          ) as HTMLDivElement)
+        : null;
       if (selectedEl) {
         selectedEl.dataset.selected = "true";
 
