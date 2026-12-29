@@ -40,6 +40,7 @@ interface LocalStorageData {
   voiceMicConstraints: { echo: boolean; noise: boolean; gain: boolean };
   inputDeviceId: string;
   outputDeviceId: string;
+  voiceInputMode: "OPEN" | "VOICE_ACTIVITY" | "PTT";
 }
 
 export type LocalStorageKeys = keyof LocalStorageData;
@@ -57,6 +58,7 @@ const defaultValues: Partial<LocalStorageData> = {
   },
   voiceMicConstraints: { echo: true, noise: true, gain: true },
   voiceUseTurnServers: true,
+  voiceInputMode: "VOICE_ACTIVITY",
 };
 
 export const getLocalItem = <T extends keyof LocalStorageData>(

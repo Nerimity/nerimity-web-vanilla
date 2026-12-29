@@ -4,6 +4,7 @@ import { Notice } from "../../../components/Notice";
 import { SettingsBlock } from "../../../components/SettingsBlock";
 import { Checkbox } from "../../../components/ui/checkbox";
 import { Dropdown } from "../../../components/ui/createDropdown";
+import { Radiobox } from "../../../components/ui/radiobox";
 import { getLocalItem, setLocalItem } from "../../../utils/localStorage";
 import { type SettingsContext } from "./Settings";
 
@@ -16,6 +17,11 @@ const getStrings = () => ({
   noiseSuppression: t`Noise Suppression`,
   autoGainControl: t`Auto Gain Control`,
   CFTurnServers: t`Cloudflare TURN Servers`,
+  inputMode: t`Input Mode`,
+
+  openMic: t`Open Mic`,
+  voiceActivity: t`Voice Activity`,
+  pushToTalk: t`Push To Talk`,
 });
 
 const callSettingsPage = (context: SettingsContext) => {
@@ -30,6 +36,7 @@ const callSettingsPage = (context: SettingsContext) => {
       />
       <OutputBlock signal={signal} />
       <InputBlock signal={signal} />
+      <InputModeBlock signal={signal} />
       <CFTurnServers signal={signal} />
     </div>
   ) as HTMLDivElement;
@@ -162,6 +169,72 @@ const InputBlock = (props: { signal: AbortSignal }) => {
       })}
     </Block.Group>
   ) as HTMLDivElement;
+
+  return el;
+};
+
+type InputMode = "OPEN" | "VOICE_ACTIVITY" | "PTT";
+
+const getInputModes = () => {
+  const strings = getStrings();
+  return [
+    { id: "OPEN", label: strings.openMic },
+    { id: "VOICE_ACTIVITY", label: strings.voiceActivity },
+    { id: "PTT", label: strings.pushToTalk },
+  ] as const;
+};
+
+const InputModeBlock = (props: { signal: AbortSignal }) => {
+  const strings = getStrings();
+
+  const Block = SettingsBlock;
+
+  const currentInputMode = () => getLocalItem("voiceInputMode");
+
+  const InputModes = getInputModes();
+
+  const radioBoxContainer = (
+    <Block.Root>
+      <></>
+    </Block.Root>
+  ) as HTMLDivElement;
+
+  const rerender = () => {
+    radioBoxContainer.replaceChildren(
+      <>
+        {InputModes.map((m) => (
+          <Radiobox.Group id="modes">
+            <Radiobox.Root data-id={m.id} checked={currentInputMode() === m.id}>
+              <Radiobox.Box />
+              <Radiobox.Label>{m.label}</Radiobox.Label>
+            </Radiobox.Root>
+          </Radiobox.Group>
+        ))}
+      </>,
+    );
+  };
+  rerender();
+
+  const el = (
+    <Block.Group>
+      <Block.Root>
+        <Block.Icon name="mic_gear" />
+        <Block.Details title={strings.inputMode} />
+      </Block.Root>
+      {radioBoxContainer}
+    </Block.Group>
+  ) as HTMLDivElement;
+
+  Radiobox.createHandler({
+    signal: props.signal,
+    el: el,
+
+    onChange(event) {
+      const id = event.el.dataset.id as InputMode;
+      setLocalItem("voiceInputMode", id);
+      rerender();
+    },
+  });
 
   return el;
 };

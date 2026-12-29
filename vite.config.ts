@@ -25,6 +25,7 @@ export default defineConfig({
     devRerenderHighlighter(),
     googleFontsLocal({
       icons: [
+        "mic_gear",
         "cloud",
         "speaker",
         "record_voice_over",
