@@ -354,6 +354,7 @@ async function onServerJoined(payload: {
   memberPresences: RawUserPresence[];
   voiceChannelUsers: any[];
 }) {
+  voiceStore.setVoiceUsers(payload.voiceChannelUsers);
   serverStore.setServer(payload.server);
   channelStore.setChannels(payload.channels, false);
   serverRoleStore.setRoles(payload.roles, false);

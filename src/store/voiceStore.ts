@@ -85,8 +85,10 @@ type VoiceUsersMap = Collection<string, ChannelUsersMap>;
 function createVoiceStore() {
   const voiceUsers = new Collection() as VoiceUsersMap;
   let joinedChannelId: string | null;
+  let pendingChannelId: string | null = null;
 
   const setVoiceUsers = (rawVoices: RawVoice[]) => {
+    destroyAll();
     voiceUsers.clear();
     for (let i = 0; i < rawVoices.length; i++) {
       const raw = rawVoices[i]!;
@@ -109,22 +111,35 @@ function createVoiceStore() {
       voiceUsers.set(raw.channelId, channelVoiceUsers);
     }
 
-    const voiceUser = new VoiceUser(raw);
+    const existing = channelVoiceUsers.get(raw.userId);
+    if (existing) destroyPeer(existing);
 
+    const voiceUser = new VoiceUser(raw);
     channelVoiceUsers.set(raw.userId, voiceUser);
+
+    const isSelf = raw.userId === accountStore.currentUser?.id;
+    if (isSelf && raw.channelId === pendingChannelId) {
+      joinedChannelId = raw.channelId;
+    }
+    if (!isSelf && raw.channelId === joinedChannelId) {
+      voiceUser.peer = createPeer(voiceUser, true);
+    }
+
     storeEmitter.emit("voice:joined", voiceUser);
   };
-
   const removeVoiceUser = (channelId: string, userId: string) => {
-    let channelVoiceUsers = voiceUsers.get(channelId);
-    if (!channelVoiceUsers) return;
-    const voiceUser = channelVoiceUsers.get(userId);
-    if (!voiceUser) return;
+    const channelVoiceUsers = voiceUsers.get(channelId);
+    const voiceUser = channelVoiceUsers?.get(userId);
+    if (!channelVoiceUsers || !voiceUser) return;
+
+    destroyPeer(voiceUser);
     channelVoiceUsers.delete(userId);
-    if (!channelVoiceUsers.size) {
-      voiceUsers.delete(channelId);
-    }
-    if (userId === accountStore.currentUser?.id) {
+    if (!channelVoiceUsers.size) voiceUsers.delete(channelId);
+
+    if (
+      userId === accountStore.currentUser?.id &&
+      channelId === joinedChannelId
+    ) {
       destroyAll();
       joinedChannelId = null;
     }
@@ -139,28 +154,36 @@ function createVoiceStore() {
   const joinCall = async (channelId: string) => {
     if (joining) return;
     joining = true;
-    await loadSimplePeer();
-
-    if (getLocalItem("voiceUseTurnServers", true)) {
-      await postGenerateCredential();
+    pendingChannelId = channelId;
+    try {
+      await loadSimplePeer();
+      if (getLocalItem("voiceUseTurnServers", true)) {
+        await postGenerateCredential();
+      }
+      const [, err] = await postJoinVoice(channelId, socket.socketId);
+      if (err) return alert({ message: err.message });
+      joinedChannelId = channelId;
+      storeEmitter.emit("voice:self_joined", { channelId });
+    } finally {
+      joining = false;
+      pendingChannelId = null;
     }
+  };
 
-    const [, err] = await postJoinVoice(channelId, socket.socketId);
-    joining = false;
-    if (err) {
-      return alert({ message: err.message });
-    }
-    joinedChannelId = channelId;
-    storeEmitter.emit("voice:self_joined", { channelId });
+  const destroyPeer = (voiceUser: VoiceUser) => {
+    const peer = voiceUser.peer;
+    if (!peer) return;
+    voiceUser.peer = undefined;
+    voiceUser.state = VoiceState.Connecting;
+    peer.destroy();
   };
 
   const destroyAll = () => {
     voiceUsers.array().forEach((u) =>
       u.array().forEach((voiceUser) => {
-        if (voiceUser.peer) {
-          voiceUser.peer?.destroy();
-          voiceUser.peer = undefined;
-        }
+        if (!voiceUser.peer) return;
+        destroyPeer(voiceUser);
+        storeEmitter.emit("voice:updateUser", voiceUser);
       }),
     );
   };
@@ -194,7 +217,8 @@ function createVoiceStore() {
 
     peer.on("error", (err) => console.error(voiceUser.user?.username, err));
     peer.on("close", () => {
-      console.log("disconnected to", voiceUser.user?.username);
+      if (voiceUser.peer !== peer) return;
+      voiceUser.peer = undefined;
       voiceUser.state = VoiceState.Connecting;
       storeEmitter.emit("voice:updateUser", voiceUser);
     });
@@ -207,8 +231,11 @@ function createVoiceStore() {
     channelId: string;
     signal: any;
   }) => {
-    if (!joinedChannelId) return;
-    if (joinedChannelId !== opts.channelId) return;
+    if (
+      opts.channelId !== joinedChannelId &&
+      opts.channelId !== pendingChannelId
+    )
+      return;
     const channelVoiceUsers = voiceUsers.get(opts.channelId);
     const voiceUser = channelVoiceUsers?.get(opts.userId);
     if (!voiceUser) return;
