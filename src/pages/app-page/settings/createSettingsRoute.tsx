@@ -167,7 +167,7 @@ const createSettingsRoute = ({ leftDrawer, content }: RouteContext) => {
   };
 
   const renderHeader = (show?: boolean) => {
-    if (!show) {
+    if (show === false) {
       headerContainerEl.replaceChildren();
       return;
     }
