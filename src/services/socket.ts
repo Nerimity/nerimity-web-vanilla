@@ -3,6 +3,7 @@ import type SimplePeer from "@thaunknown/simple-peer";
 import { wsUrl } from "../config";
 import { accountStore } from "../store/accountStore";
 import { serverStore } from "../store/serverStore";
+import { voiceStore } from "../store/voiceStore";
 import { getLocalItem } from "../utils/localStorage";
 import { socketEventHandler } from "./socketEvents";
 
@@ -173,6 +174,7 @@ function createSocket() {
       accountStore.setAuthenticated(false);
       accountStore.setConnected(false);
       scheduleReconnect();
+      voiceStore.leaveCall("connection_lost");
     };
 
     ws.onerror = () => {};

@@ -14,6 +14,7 @@ import { storeEmitter } from "../utils/EventEmitter";
 import { LazySimplePeer, loadSimplePeer } from "../utils/LazySimplePeer";
 import { getLocalItem } from "../utils/localStorage";
 import { accountStore } from "./accountStore";
+import { channelStore } from "./channelStore";
 import { userStore } from "./userStore";
 
 export const voiceStore = createVoiceStore();
@@ -146,6 +147,32 @@ function createVoiceStore() {
     storeEmitter.emit("voice:left", voiceUser);
   };
 
+  const removeVoiceUsersByServerId = (serverId: string) => {
+    const joinedChannelBelongsToServer =
+      !!joinedChannelId &&
+      channelStore.channels.get(joinedChannelId)?.serverId === serverId;
+
+    voiceUsers.forEach((channelVoiceUsers, channelId) => {
+      if (channelStore.channels.get(channelId)?.serverId !== serverId) return;
+
+      channelVoiceUsers.forEach((voiceUser, userId) => {
+        destroyPeer(voiceUser);
+        channelVoiceUsers.delete(userId);
+        storeEmitter.emit("voice:left", voiceUser);
+      });
+      if (!channelVoiceUsers.size) voiceUsers.delete(channelId);
+    });
+
+    if (joinedChannelBelongsToServer) joinedChannelId = null;
+  };
+
+  const removeVoiceUserByServerId = (serverId: string, userId: string) => {
+    voiceUsers.forEach((_, channelId) => {
+      if (channelStore.channels.get(channelId)?.serverId !== serverId) return;
+      removeVoiceUser(channelId, userId);
+    });
+  };
+
   const getVoiceUsersByChannelId = (channelId: string) => {
     return voiceUsers.get(channelId)?.array() || ([] as VoiceUser[]);
   };
@@ -188,8 +215,20 @@ function createVoiceStore() {
     );
   };
 
-  const leaveCall = async (channelId: string) => {
+  const rejoinCall = () => {
+    if (!joinedChannelId) return;
+    return joinCall(joinedChannelId);
+  };
+
+  const leaveCall = async (reason?: "connection_lost") => {
     destroyAll();
+    if (!joinedChannelId) return;
+    if (reason === "connection_lost") {
+      return;
+    }
+    const channelId = joinedChannelId;
+    const currentUserId = accountStore.currentUser?.id;
+    if (currentUserId) removeVoiceUser(channelId, currentUserId);
     const [, err] = await postLeaveVoice(channelId);
     destroyAll();
     if (err) {
@@ -251,11 +290,14 @@ function createVoiceStore() {
       return joinedChannelId;
     },
     handleSignalReceived,
+    rejoinCall,
     joinCall,
     leaveCall,
     getVoiceUsersByChannelId,
     setVoiceUsers,
     createVoiceUser,
     removeVoiceUser,
+    removeVoiceUsersByServerId,
+    removeVoiceUserByServerId,
   };
 }

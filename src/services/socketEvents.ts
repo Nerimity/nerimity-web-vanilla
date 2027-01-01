@@ -186,6 +186,7 @@ function onAuthenticated(payload: any) {
   accountStore.setSessionId(payload.sessionId);
 
   showWarnModal();
+  voiceStore.rejoinCall();
 }
 
 function onUserPresenceUpdate(payload: {
@@ -372,6 +373,7 @@ async function onServerJoined(payload: {
 function onServerLeft(payload: { serverId: string }) {
   if (payload.serverId === serverStore.currentServerId) router.navigate("/app");
 
+  voiceStore.removeVoiceUsersByServerId(payload.serverId);
   serverStore.remove(payload.serverId);
   channelStore.removeAllServerChannels(payload.serverId);
   serverRoleStore.removeAll(payload.serverId);
@@ -509,6 +511,7 @@ function onServerMemberJoined(payload: {
   serverMemberStore.setMember(payload.member);
 }
 function onServerMemberLeft(payload: { userId: string; serverId: string }) {
+  voiceStore.removeVoiceUserByServerId(payload.serverId, payload.userId);
   serverMemberStore.remove(payload.serverId, payload.userId);
 }
 

@@ -10,15 +10,6 @@ import { Link } from "./ui/link";
 
 import style from "./CallHeader.module.css";
 
-// call
-// call_end
-
-// headset_mic
-// headset_off
-
-// mic
-// mic_off
-
 export const CallHeader = (props: { signal: AbortSignal }) => {
   const participantsEl = (
     <div class={style.participantList}></div>
@@ -106,6 +97,7 @@ export const CallHeader = (props: { signal: AbortSignal }) => {
   };
   update();
 
+  storeEmitter.on("voice:self_joined", () => update(), props.signal);
   storeEmitter.on("navigate:channelId", () => update(), props.signal);
   storeEmitter.on("ws:authStateUpdate", () => update(), props.signal);
   storeEmitter.on(
@@ -137,7 +129,7 @@ export const CallHeader = (props: { signal: AbortSignal }) => {
   leaveCallButton.addEventListener(
     "click",
     () => {
-      voiceStore.leaveCall(channelStore.currentChannelId!);
+      voiceStore.leaveCall();
     },
     { signal: props.signal },
   );

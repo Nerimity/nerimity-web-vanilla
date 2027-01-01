@@ -205,13 +205,20 @@ export const createAppHeader = () => {
   );
 
   storeEmitter.on(
-    ["channel:updated", "server:member_update", "server:update_role"],
+    [
+      "channel:updated",
+      "server:member_update",
+      "server:update_role",
+      "ws:authStateUpdate",
+    ],
     (event) => {
       const channel = channelStore.currentChannel();
       if (!channel) return;
-      if (event.serverId !== channel?.serverId) return;
-      if ("id" in event) {
-        if (event.id !== channel?.id) return;
+      if (typeof event === "object") {
+        if (event.serverId !== channel?.serverId) return;
+        if ("id" in event) {
+          if (event.id !== channel?.id) return;
+        }
       }
       const callBtn =
         headerContainer.querySelector<HTMLDivElement>("[data-action=call]")!;
