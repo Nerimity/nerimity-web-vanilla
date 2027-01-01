@@ -289,7 +289,7 @@ export const createServerInfoDrawer = (props: {
       vt.updateItems();
       return;
     }
-    vt = createVirtualList({
+    vt = createVirtualList<Categorized, CategoryType>({
       id: (i) => (i.type === CategoryType.member ? i.member.userId : i.role.id),
       items: () => categorizedMembersMemoized.value().result,
       type: {

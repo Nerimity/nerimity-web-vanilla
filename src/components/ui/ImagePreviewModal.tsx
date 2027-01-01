@@ -184,7 +184,7 @@ const createImagePreviewModal = (opts: {
 
 function copyClipboard(imgSrc: string) {
   const img = new Image();
-  img.crossOrigin = "Anonymous";
+  img.crossOrigin = "anonymous";
   img.src = imgSrc;
 
   img.onload = () => {
