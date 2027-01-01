@@ -177,7 +177,6 @@ const createMessagePane = ({ content: contentEl }: RouteContext) => {
 
     const channelId = channelStore.currentChannelId;
     if (!channelId) return;
-    if (!accountStore.authenticated) return;
     const messages = messageStore.messages.get(channelId);
     if (!messages) return logs.replaceChildren();
 
