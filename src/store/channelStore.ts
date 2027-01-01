@@ -148,6 +148,7 @@ export interface ChannelProperty {
   replyingMessages?: Message[];
   attachment?: AttachmentProperty;
   selectedBotCommand?: RawBotCommand;
+  stale?: boolean;
 
   slowDownMode?: {
     ttl: number;
@@ -336,6 +337,11 @@ function createChannelStore() {
       updated: property,
     });
   };
+  const staleAll = () => {
+    properties.forEach((property, channelId) => {
+      properties.set(channelId, { ...property, stale: true });
+    });
+  };
   const updateSelectedBotCommand = (
     channelId: string,
     botCommand?: RawBotCommand,
@@ -498,6 +504,7 @@ function createChannelStore() {
     getProperty,
     currentChannelProperty,
     setProperty,
+    staleAll,
     setChannel,
     hasNotification,
     dismissNotification,

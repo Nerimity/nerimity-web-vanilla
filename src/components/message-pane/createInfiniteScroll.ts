@@ -19,6 +19,7 @@ interface InfiniteScrollParams {
   }) => Promise<void>;
   scrollToBottom: (force?: boolean) => void;
   shouldShowBottomSkel: () => boolean;
+  shouldLoadBottom?: () => boolean;
 }
 
 export const createInfiniteScroll = (params: InfiniteScrollParams) => {
@@ -33,6 +34,7 @@ export const createInfiniteScroll = (params: InfiniteScrollParams) => {
     rerender,
     scrollToBottom,
     shouldShowBottomSkel,
+    shouldLoadBottom,
   } = params;
 
   const handleStillObserving = debounce(() => {
@@ -89,6 +91,7 @@ export const createInfiniteScroll = (params: InfiniteScrollParams) => {
     loadNew?: boolean,
     force?: boolean,
   ) => {
+    if (shouldLoadBottom && !shouldLoadBottom()) return;
     skeletonsBottom.classList.toggle("hide", !shouldShowBottomSkel());
 
     const channelId = channelStore.currentChannelId;

@@ -92,6 +92,7 @@ const createMessagePane = ({ content: contentEl }: RouteContext) => {
   el.appendChild(hoverActions.hoverActionEl);
 
   let isScrolledToBottom = false;
+  let suppressBottomLoad = false;
 
   const setIsScrolledToBottom = (value: boolean) => {
     if (isScrolledToBottom === value) return;
@@ -100,6 +101,7 @@ const createMessagePane = ({ content: contentEl }: RouteContext) => {
   };
 
   const updateScrolledToBottom = () => {
+    suppressBottomLoad = false;
     setIsScrolledToBottom(
       scrollContainer.scrollTop + scrollContainer.clientHeight >=
         scrollContainer.scrollHeight - SCROLLED_BOTTOM_THRESHOLD,
@@ -227,6 +229,36 @@ const createMessagePane = ({ content: contentEl }: RouteContext) => {
       dismissNotification();
     });
   };
+  const refreshStaleChannel = async () => {
+    const channelId = channelStore.currentChannelId;
+    if (!channelId) return;
+    const property = channelStore.getProperty(channelId, false);
+    if (!property?.stale || property.canLoadBottom) return;
+    if (!accountStore.authenticated) return;
+
+    channelStore.setProperty(channelId, { loading: true });
+    const newMessages = await messageStore.loadMessages(channelId, {
+      force: true,
+    });
+    if (!newMessages) {
+      channelStore.setProperty(channelId, {
+        stale: false,
+        loading: false,
+      });
+      await rerender({ updateLastSeenMarker: true });
+      scrollToBottom(true);
+      return;
+    }
+
+    channelStore.setProperty(channelId, {
+      stale: false,
+      loading: false,
+      canLoadTop: true,
+      canLoadBottom: false,
+    });
+    await rerender({ updateLastSeenMarker: true });
+    scrollToBottom(true);
+  };
   const { onBottomSkeletonIntersect } = createInfiniteScroll({
     el: scrollContainer,
     logs,
@@ -236,6 +268,7 @@ const createMessagePane = ({ content: contentEl }: RouteContext) => {
     rerender,
     scrollToBottom,
     shouldShowBottomSkel,
+    shouldLoadBottom: () => !suppressBottomLoad,
   });
 
   const imageEmbedResizer = createImageEmbedResizer(scrollContainer);
@@ -289,6 +322,7 @@ const createMessagePane = ({ content: contentEl }: RouteContext) => {
       logs.replaceChildren();
       skeletonsBottom.classList.toggle(style.hide!, !shouldShowBottomSkel());
       scrollToBottom(true);
+      refreshStaleChannel();
       onBottomSkeletonIntersect(true);
     },
     signal,
@@ -399,8 +433,18 @@ const createMessagePane = ({ content: contentEl }: RouteContext) => {
   );
   storeEmitter.on(
     "ws:authStateUpdate",
-    (state) => {
+    async (state) => {
       if (!state) return;
+      const channelId = channelStore.currentChannelId;
+      const property = channelId
+        ? channelStore.getProperty(channelId, false)
+        : null;
+      if (property?.stale && property.canLoadBottom) {
+        suppressBottomLoad = true;
+        return;
+      }
+      await refreshStaleChannel();
+      if (property?.stale) return;
       onBottomSkeletonIntersect(true);
     },
     signal,
