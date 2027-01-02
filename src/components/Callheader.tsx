@@ -58,7 +58,7 @@ export const CallHeader = (props: { signal: AbortSignal }) => {
     }
     el.style.display = "flex";
 
-    let callJoined = voiceStore.joinedChannelId === channelId;
+    let callJoined = voiceStore.state.joinedChannelId === channelId;
 
     if (callJoined) {
       toggleMicButton.style.display = "flex";

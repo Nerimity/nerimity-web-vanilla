@@ -58,11 +58,21 @@ const VoiceState = {
 
 type VoiceState = (typeof VoiceState)[keyof typeof VoiceState];
 
+type RemoteStream = {
+  stream: MediaStream;
+  tracks: MediaStreamTrack[];
+};
+
 export class VoiceUser {
   serverId?: string;
   channelId: string;
   userId: string;
   state: VoiceState;
+  remoteStreams: RemoteStream[] = [];
+  audio?: HTMLAudioElement;
+
+  micStream?: MediaStream;
+  videoStream?: MediaStream;
 
   peer?: SimplePeerInstance;
 
@@ -85,8 +95,12 @@ type VoiceUsersMap = Collection<string, ChannelUsersMap>;
 
 function createVoiceStore() {
   const voiceUsers = new Collection() as VoiceUsersMap;
-  let joinedChannelId: string | null;
-  let pendingChannelId: string | null = null;
+
+  const state = {
+    deafened: false,
+    joinedChannelId: null as string | null,
+    pendingChannelId: null as string | null,
+  };
 
   const setVoiceUsers = (rawVoices: RawVoice[]) => {
     destroyAll();
@@ -105,6 +119,18 @@ function createVoiceStore() {
     }
   };
 
+  const getVoiceUser = (channelId: string, userId: string) => {
+    const channelVoiceUsers = voiceUsers.get(channelId);
+    if (!channelVoiceUsers) return null;
+    return channelVoiceUsers.get(userId) || null;
+  };
+
+  const getJoinedVoiceUser = (userId: string) => {
+    const joinedChannelId = state.joinedChannelId;
+    if (!joinedChannelId) return null;
+    return getVoiceUser(joinedChannelId, userId);
+  };
+
   const createVoiceUser = (raw: RawVoice) => {
     let channelVoiceUsers = voiceUsers.get(raw.channelId);
     if (!channelVoiceUsers) {
@@ -119,10 +145,10 @@ function createVoiceStore() {
     channelVoiceUsers.set(raw.userId, voiceUser);
 
     const isSelf = raw.userId === accountStore.currentUser?.id;
-    if (isSelf && raw.channelId === pendingChannelId) {
-      joinedChannelId = raw.channelId;
+    if (isSelf && raw.channelId === state.pendingChannelId) {
+      state.joinedChannelId = raw.channelId;
     }
-    if (!isSelf && raw.channelId === joinedChannelId) {
+    if (!isSelf && raw.channelId === state.joinedChannelId) {
       voiceUser.peer = createPeer(voiceUser, true);
     }
 
@@ -139,18 +165,18 @@ function createVoiceStore() {
 
     if (
       userId === accountStore.currentUser?.id &&
-      channelId === joinedChannelId
+      channelId === state.joinedChannelId
     ) {
       destroyAll();
-      joinedChannelId = null;
+      state.joinedChannelId = null;
     }
     storeEmitter.emit("voice:left", voiceUser);
   };
 
   const removeVoiceUsersByServerId = (serverId: string) => {
     const joinedChannelBelongsToServer =
-      !!joinedChannelId &&
-      channelStore.channels.get(joinedChannelId)?.serverId === serverId;
+      !!state.joinedChannelId &&
+      channelStore.channels.get(state.joinedChannelId)?.serverId === serverId;
 
     voiceUsers.forEach((channelVoiceUsers, channelId) => {
       if (channelStore.channels.get(channelId)?.serverId !== serverId) return;
@@ -163,7 +189,7 @@ function createVoiceStore() {
       if (!channelVoiceUsers.size) voiceUsers.delete(channelId);
     });
 
-    if (joinedChannelBelongsToServer) joinedChannelId = null;
+    if (joinedChannelBelongsToServer) state.joinedChannelId = null;
   };
 
   const removeVoiceUserByServerId = (serverId: string, userId: string) => {
@@ -180,8 +206,9 @@ function createVoiceStore() {
   let joining = false;
   const joinCall = async (channelId: string) => {
     if (joining) return;
+    destroyAll();
     joining = true;
-    pendingChannelId = channelId;
+    state.pendingChannelId = channelId;
     try {
       await loadSimplePeer();
       if (getLocalItem("voiceUseTurnServers", true)) {
@@ -189,15 +216,17 @@ function createVoiceStore() {
       }
       const [, err] = await postJoinVoice(channelId, socket.socketId);
       if (err) return alert({ message: err.message });
-      joinedChannelId = channelId;
+      state.joinedChannelId = channelId;
       storeEmitter.emit("voice:self_joined", { channelId });
     } finally {
       joining = false;
-      pendingChannelId = null;
+      state.pendingChannelId = null;
     }
   };
 
   const destroyPeer = (voiceUser: VoiceUser) => {
+    voiceUser.remoteStreams = [];
+    if (voiceUser.audio) voiceUser.audio.srcObject = null;
     const peer = voiceUser.peer;
     if (!peer) return;
     voiceUser.peer = undefined;
@@ -216,17 +245,17 @@ function createVoiceStore() {
   };
 
   const rejoinCall = () => {
-    if (!joinedChannelId) return;
-    return joinCall(joinedChannelId);
+    if (!state.joinedChannelId) return;
+    return joinCall(state.joinedChannelId);
   };
 
   const leaveCall = async (reason?: "connection_lost") => {
     destroyAll();
-    if (!joinedChannelId) return;
+    if (!state.joinedChannelId) return;
     if (reason === "connection_lost") {
       return;
     }
-    const channelId = joinedChannelId;
+    const channelId = state.joinedChannelId;
     const currentUserId = accountStore.currentUser?.id;
     if (currentUserId) removeVoiceUser(channelId, currentUserId);
     const [, err] = await postLeaveVoice(channelId);
@@ -258,8 +287,14 @@ function createVoiceStore() {
     peer.on("close", () => {
       if (voiceUser.peer !== peer) return;
       voiceUser.peer = undefined;
+      voiceUser.remoteStreams = [];
       voiceUser.state = VoiceState.Connecting;
       storeEmitter.emit("voice:updateUser", voiceUser);
+    });
+
+    peer.on("track", (track, stream) => {
+      console.log("track received", track, stream);
+      handleTrackReceived(voiceUser, track, stream);
     });
 
     return peer;
@@ -271,8 +306,8 @@ function createVoiceStore() {
     signal: any;
   }) => {
     if (
-      opts.channelId !== joinedChannelId &&
-      opts.channelId !== pendingChannelId
+      opts.channelId !== state.joinedChannelId &&
+      opts.channelId !== state.pendingChannelId
     )
       return;
     const channelVoiceUsers = voiceUsers.get(opts.channelId);
@@ -285,9 +320,108 @@ function createVoiceStore() {
     voiceUser.peer = peer;
   };
 
+  const getActiveRemoteStream = (userId: string, kind: "audio" | "video") => {
+    const voiceUser = getJoinedVoiceUser(userId);
+    if (!voiceUser) return null;
+
+    if (kind === "audio") {
+      return voiceUser.remoteStreams?.find((stream) =>
+        stream.tracks.every((track) => track.kind === "audio"),
+      )?.stream;
+    }
+
+    return voiceUser.remoteStreams?.find((stream) =>
+      stream.tracks.find((track) => track.kind === "video"),
+    )?.stream;
+  };
+
+  const handleTrackReceived = (
+    voiceUser: VoiceUser,
+    track: MediaStreamTrack,
+    stream: MediaStream,
+  ) => {
+    const userId = voiceUser.userId;
+    let remote = voiceUser.remoteStreams.find((r) => r.stream.id === stream.id);
+
+    if (!remote) {
+      const entry: RemoteStream = { stream, tracks: [] };
+      voiceUser.remoteStreams.push(entry);
+      remote = entry;
+
+      stream.onremovetrack = (event) => {
+        // const activeAudioStream = getActiveRemoteStream(userId, "audio");
+
+        // if (activeAudioStream?.id === stream.id) {
+        //   console.log("audio");
+        // }
+
+        entry.tracks = entry.tracks.filter((t) => t.id !== event.track.id);
+        if (!entry.tracks.length) {
+          voiceUser.remoteStreams = voiceUser.remoteStreams.filter(
+            (r) => r !== entry,
+          );
+        }
+        storeEmitter.emit("voice:updateUser", voiceUser);
+      };
+    }
+
+    remote.tracks.push(track);
+
+    const activeAudio = getActiveRemoteStream(userId, "audio");
+
+    if (activeAudio) {
+      const audio = voiceUser.audio || new Audio();
+
+      if (audio.srcObject !== activeAudio) {
+        const outputDeviceId = getLocalItem("outputDeviceId");
+        if (outputDeviceId) {
+          audio.setSinkId(outputDeviceId).catch(console.error);
+        }
+        audio.srcObject = activeAudio;
+        audio.play().catch(console.error);
+      }
+      voiceUser.audio = audio;
+    }
+    storeEmitter.emit("voice:updateUser", voiceUser);
+  };
+
+  // const getMicStream = async () => {
+  //   const deviceId = getLocalItem("inputDeviceId")!;
+  //   const constraints = getLocalItem("voiceMicConstraints")!;
+
+  //   const audioConstraints: MediaTrackConstraints = {
+  //     echoCancellation: constraints.echo,
+  //     noiseSuppression: constraints.noise,
+  //     autoGainControl: constraints.gain,
+  //   };
+
+  //   return navigator.mediaDevices.getUserMedia({
+  //     video: false,
+  //     audio: {
+  //       ...audioConstraints,
+  //       ...(deviceId ? { deviceId: { exact: deviceId } } : {}),
+  //     },
+  //   });
+  // };
+
+  // const addStreamToPeers = (stream: MediaStream) => {
+  //   const channelId = joinedChannelId;
+  //   if (!channelId) return;
+  //   const voiceUsers = getVoiceUsersByChannelId(channelId);
+  //   voiceUsers.forEach((v) => v.peer?.addStream(stream));
+  // };
+
+  // const enableMic = async () => {
+  //   if (micStream) return;
+
+  //   const stream = await getMicStream();
+
+  //   micStream = stream;
+  // };
+
   return {
-    get joinedChannelId() {
-      return joinedChannelId;
+    get state() {
+      return state;
     },
     handleSignalReceived,
     rejoinCall,
